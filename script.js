@@ -29,7 +29,15 @@ CONFIG.projects.forEach((project, index) => {
     </div>
     <div class="project-art"><div class="project-icon">${ICONS[project.icon]}</div></div>
   `;
-  card.addEventListener("click", () => project.name === "LinkASD" ? (window.location.href = "linkasd.html") : openProject(project));
+  card.addEventListener("click", () => {
+    const projectPage = {
+      LinkASD: "linkasd.html",
+      PingASD: "pingasd.html",
+      ASDboost: "asdboost.html",
+      ASDmonitoring: "asdmonitoring.html"
+    }[project.name];
+    if (projectPage) window.location.href = projectPage;
+  });
   grid.appendChild(card);
 });
 
