@@ -14,8 +14,8 @@ body { margin: 0; min-height: 100vh; overflow-x: hidden; background: var(--bg); 
 .ambient-one { background: #6758ff; top: -260px; right: -100px; }
 .ambient-two { background: #4b76ff; bottom: -300px; left: -180px; }
 .nav { width: min(1180px, calc(100% - 48px)); height: 92px; margin: auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-.brand { display: inline-flex; align-items: center; color: var(--text); text-decoration: none; }
-.brand-logo { width: 94px; height: 40px; object-fit: contain; object-position: left center; border-radius: 6px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(158,140,255,.48); border-radius: 10px; background: linear-gradient(145deg, rgba(158,140,255,.22), rgba(75,118,255,.08)); color: var(--text); font: 800 16px "Manrope", sans-serif; letter-spacing: -.08em; } .brand-wordmark { font: 700 14px "Manrope", sans-serif; letter-spacing: -.04em; } .brand-wordmark strong { color: var(--accent); font-weight: 800; }
 .github-link { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; text-decoration: none; transition: color .2s; }
 .github-link:hover { color: white; }
 .github-link svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
@@ -71,4 +71,4 @@ footer p { color: #777f90; font-size: 12px; }
 .button-secondary { border: 1px solid var(--line); color: white; }
 .button[hidden] { display: none; }
 @media (max-width: 800px) { .nav, .hero, .projects, footer { width: min(100% - 32px, 1180px); } .nav { height: 76px; } .hero { min-height: 480px; } .hero h1 { font-size: clamp(48px, 15vw, 72px); } .project-grid { grid-template-columns: 1fr; } .project-card { min-height: 280px; } .detail-card { grid-template-columns: 1fr; } .detail-visual { min-height: 220px; } .detail-content { padding: 38px 28px; } }
-@media (max-width: 520px) { .github-link span { display: none; } .brand-logo { width: 82px; } .hero-copy { font-size: 16px; } .section-heading p { display: none; } .project-card { grid-template-columns: 1fr 125px; } .project-card-info { padding: 22px; } .project-card h3 { font-size: 20px; } .detail-actions { flex-direction: column; } .button { width: 100%; } }
+@media (max-width: 520px) { .github-link span { display: none; } .brand-mark { width: 30px; height: 30px; } .brand-wordmark { font-size: 13px; } .hero-copy { font-size: 16px; } .section-heading p { display: none; } .project-card { grid-template-columns: 1fr 125px; } .project-card-info { padding: 22px; } .project-card h3 { font-size: 20px; } .detail-actions { flex-direction: column; } .button { width: 100%; } }
