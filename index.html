@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>Aizz SolDev Project</title>
+  <meta name="description" content="Kumpulan project karya Aizz SolDev.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <nav class="nav" aria-label="Navigasi utama">
+    <a class="brand" href="#" aria-label="Kembali ke beranda">
+      <span class="brand-mark">A</span>
+      <span>AIZZ <b>SOLDEV</b></span>
+    </a>
+    <a class="github-link" href="https://github.com/aizz-SolDev" target="_blank" rel="noopener">
+      <span>GitHub</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> INDEPENDENT SOFTWARE LAB</div>
+      <h1>Membangun tools<br><em>yang berguna.</em></h1>
+      <p class="hero-copy">Eksplorasi project, aplikasi desktop, dan eksperimen software buatan Aizz SolDev.</p>
+      <a class="scroll-link" href="#projects">LIHAT PROJECT <span>↓</span></a>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="section-heading">
+        <div>
+          <span class="section-index">01</span>
+          <h2>Selected projects</h2>
+        </div>
+        <p><strong id="projectCount">4</strong> project tersedia</p>
+      </div>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#"><span class="brand-mark">A</span><span>AIZZ <b>SOLDEV</b></span></a>
+    <p>© <span id="year"></span> Aizz SolDev</p>
+  </footer>
+
+  <dialog id="projectDialog">
+    <article class="detail-card">
+      <button class="dialog-close" id="closeDialog" aria-label="Tutup detail">×</button>
+      <div class="detail-visual" id="detailVisual">
+        <div class="detail-orb"></div>
+        <span class="detail-symbol" id="detailSymbol">A</span>
+      </div>
+      <div class="detail-content">
+        <span class="detail-label" id="detailLanguage">Project</span>
+        <h2 id="detailTitle"></h2>
+        <p id="detailDescription"></p>
+        <div class="detail-actions">
+          <a id="detailGithub" class="button button-primary" href="#" target="_blank" rel="noopener">Lihat di GitHub <span>↗</span></a>
+          <a id="detailDownload" class="button button-secondary" href="#" target="_blank" rel="noopener">Download <span>↓</span></a>
+        </div>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
