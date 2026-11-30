@@ -14,13 +14,15 @@
 - Checked all five HTML pages for missing local `href`/`src` references; none were missing.
 - Served the `Web` folder locally and confirmed the homepage, LinkASD page, stylesheet, script, and progress handoff return HTTP 200.
 - `git diff --check` passed.
-- Verified the currently published homepage and LinkASD page remain available with HTTP 200.
-- Publishing the new workflow was blocked because the current GitHub CLI authorization lacks the `workflow` scope. The Pages source was restored to the existing `main` root deployment to keep the live site working.
+- Granted the GitHub CLI `workflow` scope and pushed the folder reorganization.
+- Verified the Pages workflow successfully builds from `Web` and deploys to the existing website URL.
+- Confirmed the live homepage, LinkASD page, stylesheet, script, and progress file all return HTTP 200 at their existing root URLs.
 
 ### Deployment status
 
-- Folder move and workflow are committed locally in `002c910` but are not published to GitHub.
-- GitHub Pages continues serving the previously published site from the `main` root. Publishing the new `Web` source requires authorizing the `workflow` scope, then pushing and verifying the Pages workflow.
+- Folder move and workflow are published on `main` in commit `88df0aa`.
+- GitHub Pages workflow `46350390353` completed successfully using `Web` as its source.
+- The canonical website URL remains `https://aizz-soldev.github.io/`.
 
 ## Previous update — 2026-11-30
 
