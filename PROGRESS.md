@@ -35,8 +35,9 @@
 
 ### Deployment status
 
-- Changes are ready for the configured GitHub Pages target: `https://aizz-soldev.github.io/`.
-- Publish and Pages-build verification are pending.
+- Published to `main` in commit `c2cc091`.
+- GitHub Pages workflow `46347200611` completed successfully.
+- Verified the live homepage, LinkASD page, `linkasd.css`, and `linkasd.js` all return HTTP 200 with the new content.
 
 ## Previous update — 2026-11-30
 
