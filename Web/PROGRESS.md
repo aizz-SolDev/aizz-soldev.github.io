@@ -17,11 +17,12 @@
 - Granted the GitHub CLI `workflow` scope and pushed the folder reorganization.
 - Verified the Pages workflow successfully builds from `Web` and deploys to the existing website URL.
 - Confirmed the live homepage, LinkASD page, stylesheet, script, and progress file all return HTTP 200 at their existing root URLs.
+- A follow-up Pages deployment verified the root URLs after the initial root-source build briefly served stale content.
 
 ### Deployment status
 
-- Folder move and workflow are published on `main` in commit `88df0aa`.
-- GitHub Pages workflow `46350390353` completed successfully using `Web` as its source.
+- Folder move and workflow are published on `main` in commit `88df0aa`; the final progress handoff is in `117814a`.
+- GitHub Pages workflow `46350493817` completed successfully using `Web` as its source.
 - The canonical website URL remains `https://aizz-soldev.github.io/`.
 
 ## Previous update — 2026-11-30
