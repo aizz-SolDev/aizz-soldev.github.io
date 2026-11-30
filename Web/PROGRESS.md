@@ -4,6 +4,26 @@
 
 ### Completed
 
+- Organized the project so `Coding` is the parent folder and all website source, assets, and project documentation live under `Coding\Web`.
+- Kept repository-level Git configuration and GitHub Actions deployment workflow at the repository root.
+- Added a GitHub Pages workflow that builds from `Web` and publishes that folder's contents, preserving the existing public website URLs.
+- Added a root README that points to the `Web` project folder and kept the detailed README and progress handoff alongside the site source.
+
+### Validation
+
+- Checked all five HTML pages for missing local `href`/`src` references; none were missing.
+- Served the `Web` folder locally and confirmed the homepage, LinkASD page, stylesheet, script, and progress handoff return HTTP 200.
+- `git diff --check` passed.
+- Pending: verify the GitHub Pages workflow and live website after publishing.
+
+### Deployment status
+
+- Folder move and Pages workflow are pending publication and GitHub Actions verification.
+
+## Previous update — 2026-11-30
+
+### Completed
+
 - Built the LinkASD product page with a frosted-glass sticky section header, responsive layout, and shared Indonesian/English and light/dark controls.
 - Added the requested origin story and sections for an interactive preview, feature status, version notes, product comparison, USB/Wi-Fi setup, performance caveats, controls, downloads, support, and FAQ.
 - Added working USB/Wi-Fi and Home/Back/Recent preview controls; clearly label the preview as a mock rather than a live device stream.

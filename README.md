@@ -1,12 +1,5 @@
-# Aizz SolDev Project
+# Aizz SolDev Website
 
-Website portofolio project milik [aizz-SolDev](https://github.com/aizz-SolDev).
+Source website ada di folder [`Web`](./Web/). GitHub Pages builds and deploys that folder using the workflow in [`.github/workflows/pages.yml`](./.github/workflows/pages.yml).
 
-Project:
-
-- LinkASD
-- PingASD
-- ASDboost
-- ASDmonitoring
-
-Update nama dan deskripsi project melalui `config.js`.
+See [`Web/README.md`](./Web/README.md) for project details.
