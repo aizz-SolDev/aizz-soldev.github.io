@@ -3,132 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d16">
-  <meta name="description" content="LinkASD menampilkan dan mengendalikan Android dari Windows melalui USB atau Wi-Fi.">
-  <title>LinkASD - Aizz SolDev</title>
+  <meta name="theme-color" content="#081018">
+  <meta name="description" content="SolDev Mirror / LinkASD: tampilkan dan kendalikan Android dari Windows lewat USB atau Wi-Fi.">
+  <title>LinkASD — SolDev Mirror</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#090d16; --panel:#111824; --panel-2:#151f2e; --line:rgba(177,205,229,.12); --text:#f4f7fb; --muted:#9aa6b7; --cyan:#74d8d1; --blue:#78baff; --violet:#9c8cff; --green:#83ddb2; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; overflow-x:hidden; background:radial-gradient(circle at 82% 9%,rgba(91,136,255,.15),transparent 23rem),var(--bg); color:var(--text); font:16px/1.65 "DM Sans",sans-serif; }
-    a { color:inherit; text-decoration:none; }
-    button { font:inherit; }
-    .wrap { width:min(1180px,calc(100% - 48px)); margin:auto; }
-    .nav { height:86px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
-    .brand { display:flex; align-items:center; gap:11px; font:800 14px "Manrope",sans-serif; }
-    .brand img { width:34px; height:34px; border-radius:9px; }
-    .nav-actions { display:flex; align-items:center; gap:22px; }
-    .nav-actions a { color:var(--muted); font-size:13px; transition:.2s; }
-    .nav-actions a:hover { color:white; }
-    .nav-cta { padding:9px 13px; border:1px solid var(--line); border-radius:9px; color:white!important; }
-    .hero { min-height:650px; display:grid; grid-template-columns:.86fr 1.14fr; align-items:center; gap:54px; padding:72px 0 64px; }
-    .eyebrow { display:flex; align-items:center; gap:9px; color:var(--cyan); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
-    .eyebrow::before { content:""; width:25px; height:1px; background:var(--cyan); }
-    h1,h2,h3,p { margin-top:0; }
-    h1 { max-width:680px; margin:18px 0 20px; font:800 clamp(52px,7vw,88px)/.92 "Manrope",sans-serif; letter-spacing:-.065em; }
-    h1 span { color:var(--muted); }
-    .lead { max-width:560px; color:#b0bac7; font-size:18px; }
-    .actions { display:flex; flex-wrap:wrap; gap:11px; margin:28px 0 22px; }
-    .button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 16px; border:1px solid var(--line); border-radius:10px; font-weight:750; font-size:14px; }
-    .button.primary { border:0; background:linear-gradient(120deg,#9de4de,#77b9ff); color:#08111a; }
-    .meta { display:flex; flex-wrap:wrap; gap:8px; }
-    .meta span { padding:6px 9px; border:1px solid var(--line); border-radius:30px; color:#b8c3d2; font-size:11px; }
-    .console { position:relative; min-height:520px; display:grid; place-items:center; }
-    .console::before { content:""; position:absolute; width:420px; height:420px; border-radius:50%; background:rgba(72,150,255,.12); filter:blur(35px); }
-    .app-window { position:relative; z-index:1; width:min(620px,100%); border:1px solid rgba(183,211,235,.16); border-radius:19px; background:linear-gradient(145deg,rgba(21,31,46,.97),rgba(9,14,23,.97)); box-shadow:0 32px 90px rgba(0,0,0,.46); overflow:hidden; }
-    .app-head { height:47px; display:flex; align-items:center; justify-content:space-between; padding:0 15px; border-bottom:1px solid var(--line); color:#b1bcc9; font-size:11px; }
-    .window-dots { display:flex; gap:5px; }
-    .window-dots i { width:7px; height:7px; border-radius:50%; background:#586477; }
-    .window-dots i:first-child { background:#7ed8c9; }
-    .app-body { display:grid; grid-template-columns:1fr 1.25fr; min-height:398px; }
-    .device-pane { display:grid; place-items:center; border-right:1px solid var(--line); background:radial-gradient(circle at 50% 42%,rgba(94,165,255,.18),transparent 42%); }
-    .phone { width:148px; height:300px; padding:9px; border:2px solid #7e91a8; border-radius:27px; background:linear-gradient(160deg,#315f80,#111827); box-shadow:0 18px 35px rgba(0,0,0,.38); transition:.45s; transform-origin:center; }
-    .phone-screen { height:100%; border-radius:18px; padding:18px 13px 12px; background:linear-gradient(160deg,#d2dbe4 0%,#7b93a9 34%,#17293a 35%,#0d1824 100%); display:flex; flex-direction:column; justify-content:space-between; }
-    .phone-time { color:white; font-size:22px; font-weight:800; }
-    .phone-status { display:flex; justify-content:space-between; color:white; font-size:8px; }
-    .phone-controls { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
-    .phone-controls i { height:24px; border:1px solid rgba(255,255,255,.16); border-radius:6px; background:rgba(255,255,255,.08); }
-    .control-pane { padding:17px; }
-    .control-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:13px; }
-    .status-pill { display:flex; align-items:center; gap:7px; color:var(--green); font-size:10px; }
-    .status-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
-    .connect-tabs { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin-bottom:11px; }
-    .connect-tabs button { height:39px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; }
-    .connect-tabs button.active { border-color:rgba(116,216,209,.42); background:rgba(116,216,209,.09); color:white; }
-    .setting-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
-    .setting { min-height:70px; border:1px solid var(--line); border-radius:9px; padding:10px; background:rgba(255,255,255,.018); }
-    .setting small { display:block; color:#7f8a99; font-size:9px; text-transform:uppercase; }
-    .setting strong { display:block; margin-top:6px; font-size:11px; }
-    .live-row { height:56px; display:flex; align-items:center; justify-content:space-between; margin-top:9px; border:1px solid var(--line); border-radius:9px; padding:10px; }
-    .signal { display:flex; align-items:flex-end; gap:3px; height:19px; }
-    .signal i { width:3px; border-radius:2px; background:var(--cyan); }
-    .signal i:nth-child(1){height:7px}.signal i:nth-child(2){height:12px}.signal i:nth-child(3){height:18px}
-    section { padding:82px 0; border-top:1px solid var(--line); }
-    .section-head { max-width:680px; margin-bottom:34px; }
-    .section-head h2 { margin:11px 0 10px; font:800 clamp(38px,5vw,62px)/1 "Manrope",sans-serif; letter-spacing:-.055em; }
-    .section-head p { color:var(--muted); }
-    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-    .feature { min-height:260px; display:flex; flex-direction:column; justify-content:flex-end; border:1px solid var(--line); border-radius:16px; padding:24px; background:linear-gradient(150deg,rgba(24,35,51,.78),rgba(10,15,24,.86)); }
-    .feature-icon { width:48px; height:48px; display:grid; place-items:center; margin-bottom:auto; border:1px solid rgba(116,216,209,.18); border-radius:12px; background:rgba(116,216,209,.07); color:var(--cyan); }
-    .feature h3 { margin:0 0 7px; font:800 19px "Manrope",sans-serif; }
-    .feature p { margin:0; color:var(--muted); font-size:14px; }
-    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-    .step { border-top:1px solid #5f809b; padding:20px 20px 10px 0; }
-    .step-num { color:var(--cyan); font:700 11px "Manrope",sans-serif; }
-    .step h3 { margin:12px 0 7px; font-size:18px; }
-    .step p { color:var(--muted); font-size:14px; }
-    .stats { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:15px; background:rgba(255,255,255,.018); }
-    .stat { min-height:150px; display:flex; flex-direction:column; justify-content:center; padding:24px; border-right:1px solid var(--line); }
-    .stat:last-child { border-right:0; }
-    .stat strong { font:800 clamp(28px,4vw,42px)/1 "Manrope",sans-serif; letter-spacing:-.05em; }
-    .stat span { margin-top:9px; color:var(--muted); font-size:12px; }
-    .compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .compare-card { border:1px solid var(--line); border-radius:14px; padding:22px; }
-    .compare-card h3 { margin-bottom:16px; }
-    .compare-card ul { margin:0; padding:0; list-style:none; }
-    .compare-card li { display:flex; gap:9px; padding:9px 0; border-top:1px solid var(--line); color:#bac4d1; font-size:14px; }
-    .compare-card li::before { content:"✓"; color:var(--cyan); }
-    footer { min-height:150px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
-    @media(max-width:900px) {
-      .hero { grid-template-columns:1fr; min-height:auto; }
-      .console { min-height:480px; }
-      .feature-grid { grid-template-columns:1fr 1fr; }
-      .stats { grid-template-columns:1fr 1fr; }
-      .stat:nth-child(2) { border-right:0; }
-      .stat:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+    :root {
+      color-scheme: dark;
+      --bg: #081018;
+      --panel: #101b25;
+      --panel-raised: #14232e;
+      --line: rgba(188, 218, 234, .12);
+      --text: #f2f7fa;
+      --muted: #9baab5;
+      --soft: #cad7dd;
+      --cyan: #79ded0;
+      --blue: #86bff0;
+      --gold: #f1d29a;
     }
-    @media(max-width:620px) {
-      .wrap { width:calc(100% - 32px); }
-      .nav { height:74px; }
-      .nav-actions a:not(.nav-cta) { display:none; }
-      .hero { gap:30px; padding:50px 0; }
-      h1 { font-size:52px; }
-      .lead { font-size:16px; }
-      .console { min-height:420px; }
-      .app-window { max-width:390px; }
-      .app-body { grid-template-columns:1fr 1.15fr; min-height:330px; }
-      .phone { width:108px; height:220px; }
-      .setting-grid { grid-template-columns:1fr; }
-      .setting:nth-child(n+3) { display:none; }
-      .feature-grid,.steps,.compare { grid-template-columns:1fr; }
-      .feature { min-height:220px; }
-      .stats { grid-template-columns:1fr 1fr; }
-      footer { align-items:flex-start; flex-direction:column; justify-content:center; gap:12px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 82% 7%, rgba(52,126,145,.14), transparent 34rem),
+        radial-gradient(ellipse at 8% 44%, rgba(45,93,123,.1), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 "DM Sans", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 14px "Manrope", sans-serif; }
+    .brand img { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 10px; object-fit: cover; }
+    .brand b { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 12px; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links .nav-cta { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
+    .nav-links .nav-cta:hover { border-color: rgba(121,222,208,.42); color: var(--cyan); }
+    .hero {
+      min-height: 640px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: 42px;
+      padding: 62px 0 72px;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--cyan); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { width: 24px; height: 1px; background: var(--cyan); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 620px; margin: 19px 0 20px; font: 800 clamp(48px, 5vw, 66px)/.98 "Manrope", sans-serif; letter-spacing: -.065em; }
+    h1 span { color: #a4b8c2; }
+    .lead { max-width: 510px; margin-bottom: 0; color: #b0bec6; font-size: 17px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 27px 0 21px; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; font-weight: 750; transition: transform .2s, border-color .2s; }
+    .button:hover { transform: translateY(-2px); border-color: rgba(121,222,208,.42); }
+    .button.primary { border: 0; background: linear-gradient(120deg, #a5eee1, #85bff2); color: #07131b; }
+    .button.secondary { color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tags span { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: #c0cdd3; font-size: 10px; }
+    .hero-visual { position: relative; min-width: 0; padding: 18px 0; }
+    .visual-glow { position: absolute; inset: 14% 6%; border-radius: 50%; background: rgba(58,181,178,.18); filter: blur(80px); }
+    .app-window { position: relative; overflow: hidden; border: 1px solid rgba(180,218,232,.18); border-radius: 19px; background: linear-gradient(145deg, rgba(20,35,46,.98), rgba(8,16,24,.98)); box-shadow: 0 35px 100px rgba(0,0,0,.4); }
+    .app-topbar { height: 49px; display: flex; align-items: center; justify-content: space-between; padding: 0 17px; border-bottom: 1px solid var(--line); color: #90a2ac; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+    .app-topbar b { color: var(--cyan); font-size: 8px; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #536873; }
+    .window-dots i:first-child { background: var(--cyan); }
+    .app-main { min-height: 355px; display: grid; grid-template-columns: .86fr 1.14fr; }
+    .device-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; padding: 20px 12px; border-right: 1px solid var(--line); background: radial-gradient(circle at 50% 45%, rgba(79,170,192,.15), transparent 62%); }
+    .phone { width: 124px; height: 236px; padding: 7px; border: 1px solid #728795; border-radius: 25px; background: linear-gradient(140deg, #607e8e, #182630 42%); box-shadow: 0 18px 34px rgba(0,0,0,.35); }
+    .phone-screen { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 11px 9px 8px; overflow: hidden; border-radius: 19px; background: linear-gradient(155deg, #9bb9bd, #345569 48%, #101b27 49%); }
+    .phone-status { display: flex; justify-content: space-between; color: white; font-size: 7px; font-weight: 700; }
+    .phone-art { width: 74px; height: 74px; display: grid; place-items: center; align-self: center; position: relative; border: 1px solid rgba(255,255,255,.34); border-radius: 25px; background: linear-gradient(145deg, rgba(211,248,237,.7), rgba(61,132,161,.3)); }
+    .phone-art strong { z-index: 1; color: white; font: 800 17px "Manrope", sans-serif; letter-spacing: -.08em; }
+    .phone-art i { position: absolute; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); }
+    .phone-dock { display: flex; justify-content: center; gap: 6px; }
+    .phone-dock i { width: 14px; height: 14px; border-radius: 5px; background: rgba(224,247,247,.7); }
+    .phone-dock i:nth-child(2) { background: #7fd8c7; }
+    .phone-dock i:nth-child(3) { background: #84bbed; }
+    .gesture { width: 39px; height: 3px; align-self: center; border-radius: 9px; background: rgba(255,255,255,.85); }
+    .preview-label { color: #93a6af; font-size: 8px; letter-spacing: .12em; }
+    .control-panel { display: flex; flex-direction: column; justify-content: center; padding: 20px; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+    .panel-heading strong { font: 700 12px "Manrope", sans-serif; }
+    .demo-badge { padding: 4px 7px; border: 1px solid rgba(121,222,208,.2); border-radius: 999px; color: var(--cyan); font-size: 8px; letter-spacing: .08em; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 11px; }
+    .mode-switch button { min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 10px; transition: .2s; }
+    .mode-switch button[aria-pressed="true"] { border-color: rgba(121,222,208,.38); background: rgba(121,222,208,.08); color: var(--text); }
+    .mode-switch button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .preview-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .setting { min-height: 61px; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.018); }
+    .setting small { display: block; color: #8799a3; font-size: 8px; text-transform: uppercase; }
+    .setting strong { display: block; margin-top: 5px; color: #e4edf0; font-size: 10px; }
+    .mode-detail { min-height: 53px; display: flex; flex-direction: column; justify-content: center; gap: 2px; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+    .mode-detail small { color: #8497a0; font-size: 8px; letter-spacing: .08em; }
+    .mode-detail strong { color: #dce8eb; font-size: 9px; font-weight: 500; line-height: 1.45; }
+    .app-bottom { min-height: 39px; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; border-top: 1px solid var(--line); color: #8799a3; font-size: 8px; }
+    .app-bottom span:first-child { color: #d1dfe3; }
+    section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 700px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 12px 0 10px; font: 800 clamp(34px, 4.7vw, 55px)/1.04 "Manrope", sans-serif; letter-spacing: -.055em; }
+    .section-heading p { max-width: 580px; margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .feature-card { min-height: 230px; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(150deg, rgba(24,39,50,.78), rgba(10,18,26,.88)); }
+    .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; margin-bottom: auto; border: 1px solid rgba(121,222,208,.18); border-radius: 11px; background: rgba(121,222,208,.07); color: var(--cyan); font-size: 17px; }
+    .feature-card h3 { margin: 20px 0 6px; font: 800 16px "Manrope", sans-serif; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .feature-card p code { color: #c6d9df; font: 11px "DM Sans", sans-serif; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .step { padding: 20px 17px 4px 0; border-top: 1px solid rgba(121,222,208,.4); }
+    .step-number { color: var(--cyan); font: 800 9px "Manrope", sans-serif; letter-spacing: .12em; }
+    .step h3 { margin: 11px 0 6px; font: 700 16px "Manrope", sans-serif; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+    .connection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .connection-card { padding: 21px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.015); }
+    .connection-card .connection-label { color: var(--cyan); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+    .connection-card h3 { margin: 8px 0 7px; font: 800 20px "Manrope", sans-serif; }
+    .connection-card p { min-height: 42px; margin-bottom: 12px; color: var(--muted); font-size: 12px; }
+    .connection-card ul { margin: 0; padding: 0; list-style: none; }
+    .connection-card li { display: flex; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); color: #bfccd2; font-size: 11px; }
+    .connection-card li::before { color: var(--cyan); content: "↗"; }
+    .status-panel { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(120deg, rgba(20,35,46,.82), rgba(11,20,28,.8)); }
+    .status-panel h3 { margin: 0 0 6px; font: 800 18px "Manrope", sans-serif; }
+    .status-panel p { max-width: 720px; margin: 0; color: var(--muted); font-size: 12px; }
+    .status-pill { max-width: 220px; padding: 8px 11px; border: 1px solid rgba(241,210,154,.25); border-radius: 999px; color: var(--gold); font-size: 9px; text-align: center; }
+    .closing { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px; border: 1px solid rgba(121,222,208,.16); border-radius: 16px; background: radial-gradient(ellipse at 85% 50%, rgba(58,181,178,.12), transparent 24rem), var(--panel); }
+    .closing h2 { margin: 0 0 5px; font: 800 22px "Manrope", sans-serif; }
+    .closing p { margin: 0; color: var(--muted); font-size: 12px; }
+    footer { min-height: 120px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    footer a { color: #dce9ec; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 12px; padding: 52px 0 64px; }
+      .hero-copy { max-width: 650px; }
+      .hero-visual { width: min(100%, 700px); justify-self: center; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { height: 70px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .brand { gap: 8px; font-size: 12px; }
+      .brand img { width: 30px; height: 30px; }
+      .hero { padding: 42px 0 50px; }
+      h1 { font-size: clamp(45px, 13vw, 60px); }
+      .lead { font-size: 15px; }
+      .hero-visual { padding: 8px 0 20px; }
+      .app-topbar { height: 43px; padding: 0 11px; font-size: 7px; }
+      .app-main { min-height: 310px; grid-template-columns: .8fr 1.2fr; }
+      .phone { width: 99px; height: 196px; }
+      .control-panel { padding: 12px 10px; }
+      .panel-heading strong { font-size: 10px; }
+      .setting { min-height: 51px; padding: 7px; }
+      .setting small { font-size: 7px; }
+      .setting strong { font-size: 9px; }
+      .mode-detail { min-height: 57px; padding: 7px; }
+      .mode-detail strong { font-size: 8px; }
+      section { padding: 58px 0; }
+      .section-heading h2 { font-size: 35px; }
+      .feature-grid, .steps, .connection-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: 195px; }
+      .connection-card p { min-height: 0; }
+      .status-panel { grid-template-columns: 1fr; gap: 14px; padding: 19px; }
+      .status-pill { justify-self: start; }
+      .closing { align-items: flex-start; flex-direction: column; padding: 20px; }
+      footer { min-height: 100px; align-items: flex-start; flex-direction: column; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <header class="wrap nav">
-    <a class="brand" href="./" aria-label="Aizz SolDev">
+    <a class="brand" href="./" aria-label="Kembali ke halaman awal Aizz SolDev">
       <img src="asd-logo.jpg" alt="">
-      <span>Aizz <b style="color:#78baff">SolDev</b></span>
+      <span>Aizz <b>SolDev</b></span>
     </a>
-    <nav class="nav-actions" aria-label="Navigasi">
-      <a href="#features">Fitur</a>
+    <nav class="nav-links" aria-label="Navigasi LinkASD">
+      <a href="#fitur">Fitur</a>
       <a href="#cara-pakai">Cara pakai</a>
+      <a href="#status">Status</a>
       <a class="nav-cta" href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
@@ -136,86 +205,97 @@
   <main>
     <section class="wrap hero" style="border:0">
       <div>
-        <div class="eyebrow">Android mirroring for Windows</div>
-        <h1>LinkASD <span>untuk PC.</span></h1>
-        <p class="lead">Tampilkan layar Android dan kendalikan perangkat langsung dari Windows dengan koneksi USB atau Wi-Fi.</p>
+        <div class="eyebrow">PROJECT 01 <span>·</span> WINDOWS UTILITY</div>
+        <h1>Android di PC.<br><span>Kendali dari desktop.</span></h1>
+        <p class="lead">LinkASD — bagian dari SolDev Mirror — menampilkan layar Android di desktop Windows dan memberi kontrol lewat mouse, keyboard, maupun gesture.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener">Lihat repository ↗</a>
-          <a class="button" href="#cara-pakai">Mulai menggunakan ↓</a>
+          <a class="button primary" href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener">Lihat project di GitHub <span>↗</span></a>
+          <a class="button secondary" href="#fitur">Jelajahi fitur <span>↓</span></a>
         </div>
-        <div class="meta">
-          <span>Windows 10/11</span>
-          <span>Android</span>
-          <span>USB / Wi-Fi</span>
-          <span>Open source</span>
+        <div class="tags" aria-label="Platform dan koneksi">
+          <span>Android</span><span>Windows</span><span>USB / Wi-Fi</span><span>Open source</span>
         </div>
       </div>
 
-      <div class="console" aria-label="Pratinjau aplikasi LinkASD">
-        <div class="app-window">
-          <div class="app-head">
-            <span>LINKASD / WINDOW 01</span>
-            <span class="window-dots"><i></i><i></i><i></i></span>
+      <div class="hero-visual" id="preview">
+        <div class="visual-glow"></div>
+        <div class="app-window" aria-label="Pratinjau simulasi tampilan SolDev Mirror">
+          <div class="app-topbar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>SOLDEV MIRROR <b>· UI PREVIEW</b></span>
           </div>
-          <div class="app-body">
-            <div class="device-pane">
-              <div class="phone" id="demoPhone">
+          <div class="app-main">
+            <div class="device-preview">
+              <div class="phone" aria-hidden="true">
                 <div class="phone-screen">
-                  <div>
-                    <div class="phone-time">09:41</div>
-                    <div class="phone-status"><span>5G</span><span>● 92%</span></div>
-                  </div>
-                  <div class="phone-controls"><i></i><i></i><i></i></div>
+                  <div class="phone-status"><span>09:41</span><span>● ● ●</span></div>
+                  <div class="phone-art"><strong>ASD</strong><i></i></div>
+                  <div class="phone-dock"><i></i><i></i><i></i><i></i></div>
+                  <div class="gesture"></div>
                 </div>
               </div>
+              <span class="preview-label">SIMULASI TAMPILAN ANDROID</span>
             </div>
-            <div class="control-pane">
-              <div class="control-head">
-                <strong style="font-size:12px">Pratinjau interaktif</strong>
-                <span class="status-pill">TERHUBUNG</span>
+            <div class="control-panel">
+              <div class="panel-heading"><strong>Connection</strong><span class="demo-badge">DEMO UI</span></div>
+              <div class="mode-switch" role="group" aria-label="Pilih mode koneksi pratinjau">
+                <button type="button" class="mode-button" data-mode="usb" aria-pressed="true">Kabel USB</button>
+                <button type="button" class="mode-button" data-mode="wifi" aria-pressed="false">Wi-Fi</button>
               </div>
-              <div class="connect-tabs" id="connectTabs">
-                <button class="active" data-mode="cable">Kabel USB</button>
-                <button data-mode="wifi">Wi-Fi</button>
+              <div class="preview-settings">
+                <div class="setting"><small>Perangkat</small><strong>Android</strong></div>
+                <div class="setting"><small>Kontrol</small><strong>Mouse + keyboard</strong></div>
+                <div class="setting"><small>Input</small><strong>Tap & gesture</strong></div>
+                <div class="setting"><small>Mode</small><strong id="previewMode">USB debugging</strong></div>
               </div>
-              <div class="setting-grid">
-                <div class="setting"><small>Kualitas</small><strong id="quality">60 FPS</strong></div>
-                <div class="setting"><small>Orientasi</small><strong>Portrait</strong></div>
-                <div class="setting"><small>Mouse</small><strong>Aktif</strong></div>
-                <div class="setting"><small>Keyboard</small><strong>Aktif</strong></div>
-              </div>
-              <div class="live-row">
-                <div><small style="display:block;color:#7f8a99;font-size:9px">SINYAL PERANGKAT</small><strong style="font-size:11px" id="latency">4 ms</strong></div>
-                <div class="signal"><i></i><i></i><i></i></div>
+              <div class="mode-detail" aria-live="polite">
+                <small id="modeTitle">SAMBUNGKAN DENGAN USB</small>
+                <strong id="modeDescription">Aktifkan USB debugging pada perangkat Android.</strong>
               </div>
             </div>
           </div>
+          <div class="app-bottom"><span>Pratinjau antarmuka · bukan koneksi langsung</span><span>Windows desktop</span></div>
         </div>
       </div>
     </section>
 
-    <section id="features">
+    <section id="fitur">
       <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Didesain untuk produktivitas</div>
-          <h2>Satu layar. Kendali penuh.</h2>
-          <p>LinkASD menghubungkan Android ke Windows dengan tampilan yang ringan dan kontrol yang terasa langsung.</p>
+        <div class="section-heading">
+          <div class="eyebrow">DIBUAT UNTUK ANDROID</div>
+          <h2>Satu layar, banyak cara berinteraksi.</h2>
+          <p>Fitur LinkASD mengikuti kapabilitas yang sudah ada di repository—tanpa angka performa atau janji yang belum terverifikasi.</p>
         </div>
         <div class="feature-grid">
-          <article class="feature">
-            <div class="feature-icon">▣</div>
-            <h3>Mirroring Android</h3>
-            <p>Lihat layar perangkat langsung di jendela desktop dengan alur mirroring berbasis scrcpy.</p>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">▣</div>
+            <h3>Streaming layar Android</h3>
+            <p>Menampilkan stream perangkat ke jendela desktop melalui scrcpy-server dan pipeline video aplikasi.</p>
           </article>
-          <article class="feature">
-            <div class="feature-icon">⌁</div>
-            <h3>USB atau Wi-Fi</h3>
-            <p>Pilih koneksi kabel untuk respons tinggi atau Wi-Fi agar perangkat dapat bergerak bebas.</p>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⌁</div>
+            <h3>Kabel atau nirkabel</h3>
+            <p>Hubungkan dengan USB, atau gunakan Android Wireless debugging, pairing, dan penemuan perangkat mDNS.</p>
           </article>
-          <article class="feature">
-            <div class="feature-icon">⌨</div>
-            <h3>Kendali dari PC</h3>
-            <p>Gunakan mouse dan keyboard Windows untuk berinteraksi dengan perangkat Android.</p>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⌨</div>
+            <h3>Kontrol dari desktop</h3>
+            <p>Kirim input tap, drag, dan swipe memakai mouse serta keyboard Windows.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">↔</div>
+            <h3>Navigasi gesture</h3>
+            <p>Gunakan kontrol Home, Back, Recent, dan swipe melalui gesture bar aplikasi.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">▤</div>
+            <h3>Panel yang bisa diatur</h3>
+            <p>Atur tema, fit layar, crop, video, dan opsi pratinjau dari panel settings.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">◉</div>
+            <h3>Mode mock untuk tes</h3>
+            <p>Coba antarmuka dan alur stream sintetis tanpa harus menyambungkan HP.</p>
           </article>
         </div>
       </div>
@@ -223,68 +303,88 @@
 
     <section id="cara-pakai">
       <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Mulai dalam tiga langkah</div>
-          <h2>Sambungkan. Jalankan. Kendalikan.</h2>
+        <div class="section-heading">
+          <div class="eyebrow">MULAI MENGGUNAKAN</div>
+          <h2>Siapkan. Sambungkan. Kendalikan.</h2>
+          <p>Detail setup dan persyaratan terbaru ada di dokumentasi repository, supaya langkahnya tetap mengikuti versi project.</p>
         </div>
         <div class="steps">
-          <article class="step"><span class="step-num">01 / SIAPKAN</span><h3>Periksa prasyarat</h3><p>Pastikan Android dan Windows sudah memenuhi persyaratan versi terbaru di README.</p></article>
-          <article class="step"><span class="step-num">02 / HUBUNGKAN</span><h3>Pilih koneksi</h3><p>Hubungkan lewat USB atau siapkan koneksi Wi-Fi sesuai panduan proyek.</p></article>
-          <article class="step"><span class="step-num">03 / MULAI</span><h3>Jalankan LinkASD</h3><p>Buka aplikasi desktop lalu kendalikan perangkat dari jendela Windows.</p></article>
+          <article class="step"><span class="step-number">01 / PERSIAPAN</span><h3>Siapkan perangkat</h3><p>Gunakan Windows dan aktifkan USB debugging atau Wireless debugging pada Android.</p></article>
+          <article class="step"><span class="step-number">02 / KONEKSI</span><h3>Pilih jalur sambungan</h3><p>Pakai USB untuk koneksi kabel, atau ikuti panduan ADB Wi-Fi untuk memasangkan perangkat di jaringan.</p></article>
+          <article class="step"><span class="step-number">03 / MIRRORING</span><h3>Jalankan SolDev Mirror</h3><p>Pilih perangkat, mulai sesi, lalu gunakan layar dan kontrol Android langsung dari desktop.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="koneksi">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">PILIHAN KONEKSI</div>
+          <h2>Gunakan yang paling cocok.</h2>
+        </div>
+        <div class="connection-grid">
+          <article class="connection-card">
+            <span class="connection-label">KONEKSI KABEL</span>
+            <h3>USB</h3>
+            <p>Mulai dengan koneksi langsung dari Android ke Windows.</p>
+            <ul><li>Aktifkan USB debugging di Developer options.</li><li>Sambungkan perangkat, lalu pilih dari daftar device.</li></ul>
+          </article>
+          <article class="connection-card">
+            <span class="connection-label">KONEKSI NIRKABEL</span>
+            <h3>Wi-Fi / ADB</h3>
+            <p>Pakai wireless debugging atau ADB melalui jaringan lokal.</p>
+            <ul><li>Android 11+: pairing dan koneksi Wireless debugging.</li><li>Android 9/10: siapkan ADB TCP melalui USB terlebih dahulu.</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="status">
+      <div class="wrap">
+        <div class="status-panel">
+          <div>
+            <h3>Status project</h3>
+            <p>Fokus utama LinkASD saat ini adalah mirroring Android. Jalur iOS masih eksperimental dan belum diverifikasi menggunakan iPhone nyata, jadi belum ditampilkan sebagai fitur siap pakai.</p>
+          </div>
+          <span class="status-pill">Android · fokus utama</span>
         </div>
       </div>
     </section>
 
     <section>
-      <div class="wrap">
-        <div class="stats">
-          <div class="stat"><strong>USB</strong><span>Koneksi respons tinggi</span></div>
-          <div class="stat"><strong>Wi-Fi</strong><span>Koneksi nirkabel</span></div>
-          <div class="stat"><strong>PC</strong><span>Mouse dan keyboard</span></div>
-          <div class="stat"><strong>Open</strong><span>Kode sumber terbuka</span></div>
+      <div class="wrap closing">
+        <div>
+          <h2>Ingin lihat cara kerjanya lebih detail?</h2>
+          <p>Buka repository untuk panduan setup, status fitur, dan source code terbaru.</p>
         </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Pilihan koneksi</div>
-          <h2>Sesuaikan dengan kebutuhanmu.</h2>
-        </div>
-        <div class="compare">
-          <article class="compare-card">
-            <h3>Kabel USB</h3>
-            <ul><li>Respons lebih konsisten</li><li>Ideal untuk penggunaan aktif</li><li>Stabil untuk sesi panjang</li></ul>
-          </article>
-          <article class="compare-card">
-            <h3>Wi-Fi</h3>
-            <ul><li>Tanpa kabel pengganggu</li><li>Fleksibel di satu jaringan</li><li>Praktis untuk penggunaan cepat</li></ul>
-          </article>
-        </div>
+        <a class="button primary" href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener">Buka repository <span>↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <a class="brand" href="./"><img src="asd-logo.jpg" alt=""><span>Aizz <b style="color:#78baff">SolDev</b></span></a>
-    <span>© <span id="year"></span> Aizz SolDev · LinkASD</span>
+    <a class="brand" href="./" aria-label="Kembali ke halaman awal Aizz SolDev"><img src="asd-logo.jpg" alt=""><span>Aizz <b>SolDev</b></span></a>
+    <span>© <span id="year"></span> Aizz SolDev · LinkASD / SolDev Mirror</span>
   </footer>
 
   <script>
     document.querySelector("#year").textContent = new Date().getFullYear();
-    const tabs = document.querySelectorAll("#connectTabs button");
-    const phone = document.querySelector("#demoPhone");
-    const quality = document.querySelector("#quality");
-    const latency = document.querySelector("#latency");
-    tabs.forEach((tab) => tab.addEventListener("click", () => {
-      tabs.forEach((item) => item.classList.remove("active"));
-      tab.classList.add("active");
-      const wifi = tab.dataset.mode === "wifi";
-      quality.textContent = wifi ? "45 FPS" : "60 FPS";
-      latency.textContent = wifi ? "12 ms" : "4 ms";
-      phone.style.transform = wifi ? "scale(.96) rotate(-1deg)" : "scale(1) rotate(0)";
-    }));
+    const modeButtons = document.querySelectorAll(".mode-button");
+    const previewMode = document.querySelector("#previewMode");
+    const modeTitle = document.querySelector("#modeTitle");
+    const modeDescription = document.querySelector("#modeDescription");
+
+    modeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const wifi = button.dataset.mode === "wifi";
+        modeButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        previewMode.textContent = wifi ? "Wireless debugging" : "USB debugging";
+        modeTitle.textContent = wifi ? "SAMBUNGKAN MELALUI WI-FI" : "SAMBUNGKAN DENGAN USB";
+        modeDescription.textContent = wifi
+          ? "Pair perangkat Android, lalu sambungkan lewat jaringan lokal."
+          : "Aktifkan USB debugging pada perangkat Android.";
+      });
+    });
   </script>
 </body>
 </html>

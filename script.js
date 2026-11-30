@@ -24,6 +24,7 @@ CONFIG.projects.forEach((project, index) => {
       <p>${project.description}</p>
       <div class="project-meta">
         <span class="project-language"><i></i>${project.language}</span>
+        <span class="project-status ${project.name === "LinkASD" ? "status-ready" : ""}">${project.status}</span>
         <span class="project-arrow">↗</span>
       </div>
     </div>

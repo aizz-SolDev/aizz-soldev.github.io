@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b12">
-  <title>Aizz SolDev Project</title>
-  <meta name="description" content="Kumpulan project karya Aizz SolDev.">
+  <meta name="theme-color" content="#09131b">
+  <title>Aizz SolDev — Project Hub</title>
+  <meta name="description" content="Kumpulan project dan tools buatan Aizz SolDev.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   <div class="ambient ambient-two"></div>
 
   <nav class="nav" aria-label="Navigasi utama">
-    <a class="brand" href="#" aria-label="Aizz SolDev — kembali ke beranda">
+    <a class="brand" href="#top" aria-label="Aizz SolDev — kembali ke atas">
       <img class="brand-mark" src="asd-logo.jpg" alt="" aria-hidden="true"><span class="brand-wordmark">Aizz <strong>SolDev</strong></span>
     </a>
     <a class="github-link" href="https://github.com/aizz-SolDev" target="_blank" rel="noopener">
@@ -25,29 +25,71 @@
     </a>
   </nav>
 
-  <main>
+  <main id="top">
     <section class="hero">
-      <div class="eyebrow"><span></span> INDEPENDENT SOFTWARE LAB</div>
-      <h1>Membangun tools<br><em>yang berguna.</em></h1>
-      <p class="hero-copy">Eksplorasi project, aplikasi desktop, dan eksperimen software buatan Aizz SolDev.</p>
-      <a class="scroll-link" href="#projects">LIHAT PROJECT <span>↓</span></a>
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> AIZZ SOLDEV <i>·</i> PROJECT HUB</div>
+        <h1>Tools yang dibuat<br>untuk <em>dipakai.</em></h1>
+        <p class="hero-copy">Kumpulan aplikasi dan eksperimen software buatan Aizz SolDev — dirancang untuk membantu aktivitas sehari-hari di Windows.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Jelajahi project <span>↓</span></a>
+          <a class="button button-quiet" href="https://github.com/aizz-SolDev" target="_blank" rel="noopener">Buka GitHub <span>↗</span></a>
+        </div>
+        <div class="hero-facts" aria-label="Ringkasan project">
+          <div><strong>04</strong><span>project</span></div>
+          <div><strong>01</strong><span>detail tersedia</span></div>
+          <div><strong>Windows</strong><span>fokus platform</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-preview" aria-label="Pratinjau project LinkASD">
+        <div class="preview-glow"></div>
+        <div class="preview-window">
+          <div class="preview-topbar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>PROJECT PREVIEW <b>01 / 04</b></span>
+          </div>
+          <div class="preview-screen">
+            <div class="preview-phone-wrap">
+              <div class="preview-phone">
+                <div class="preview-phone-screen">
+                  <div class="phone-status"><span>09:41</span><span>● ● ●</span></div>
+                  <div class="phone-wallpaper"><span>ASD</span><i></i></div>
+                  <div class="phone-dock"><i></i><i></i><i></i><i></i></div>
+                  <div class="phone-gesture"></div>
+                </div>
+              </div>
+              <span class="preview-caption">ANDROID · MOCK PREVIEW</span>
+            </div>
+            <div class="preview-info">
+              <span class="preview-kicker">FEATURED PROJECT</span>
+              <h2>LinkASD</h2>
+              <p>Mirror Android dan kendalikan dari desktop Windows.</p>
+              <div class="preview-tags"><span>USB</span><span>Wi-Fi</span><span>Open source</span></div>
+              <a href="linkasd.html">Lihat detail project <span>↗</span></a>
+            </div>
+          </div>
+          <div class="preview-foot"><span><i></i> Android → Windows</span><span>SolDev Mirror</span></div>
+        </div>
+        <div class="preview-float"><span>PROJECT</span><strong>LinkASD</strong><small>Windows utility</small></div>
+      </aside>
     </section>
 
     <section class="projects" id="projects">
       <div class="section-heading">
         <div>
-          <span class="section-index">01</span>
-          <h2>Selected projects</h2>
+          <span class="section-index">01 <i> / PROJECTS</i></span>
+          <h2>Yang sedang dibangun.</h2>
         </div>
-        <p><strong id="projectCount">4</strong> project tersedia</p>
+        <p><strong id="projectCount">4</strong> project di hub</p>
       </div>
       <div class="project-grid" id="projectGrid"></div>
     </section>
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="https://github.com/aizz-SolDev" aria-label="Aizz SolDev"><img class="brand-mark" src="asd-logo.jpg" alt="" aria-hidden="true"><span class="brand-wordmark">Aizz <strong>SolDev</strong></span></a>
-    <p>© <span id="year"></span> Aizz SolDev</p>
+    <a class="brand footer-brand" href="#top" aria-label="Kembali ke atas"><img class="brand-mark" src="asd-logo.jpg" alt="" aria-hidden="true"><span class="brand-wordmark">Aizz <strong>SolDev</strong></span></a>
+    <p>Independent software lab <span>·</span> © <span id="year"></span> Aizz SolDev</p>
   </footer>
 
   <dialog id="projectDialog">
