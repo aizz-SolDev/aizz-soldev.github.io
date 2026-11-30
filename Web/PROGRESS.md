@@ -14,11 +14,13 @@
 - Checked all five HTML pages for missing local `href`/`src` references; none were missing.
 - Served the `Web` folder locally and confirmed the homepage, LinkASD page, stylesheet, script, and progress handoff return HTTP 200.
 - `git diff --check` passed.
-- Pending: verify the GitHub Pages workflow and live website after publishing.
+- Verified the currently published homepage and LinkASD page remain available with HTTP 200.
+- Publishing the new workflow was blocked because the current GitHub CLI authorization lacks the `workflow` scope. The Pages source was restored to the existing `main` root deployment to keep the live site working.
 
 ### Deployment status
 
-- Folder move and Pages workflow are pending publication and GitHub Actions verification.
+- Folder move and workflow are committed locally in `002c910` but are not published to GitHub.
+- GitHub Pages continues serving the previously published site from the `main` root. Publishing the new `Web` source requires authorizing the `workflow` scope, then pushing and verifying the Pages workflow.
 
 ## Previous update — 2026-11-30
 
