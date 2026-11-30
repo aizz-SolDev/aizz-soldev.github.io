@@ -12,39 +12,48 @@ document.querySelector(".github-link").href = CONFIG.githubProfile;
 document.querySelector("#year").textContent = new Date().getFullYear();
 document.querySelector("#projectCount").textContent = CONFIG.projects.length;
 
-CONFIG.projects.forEach((project, index) => {
-  const card = document.createElement("button");
-  card.className = "project-card";
-  card.type = "button";
-  card.style.setProperty("--glow", project.glow);
-  card.innerHTML = `
-    <div class="project-card-info">
-      <span class="project-number">0${index + 1}</span>
-      <h3>${project.name}</h3>
-      <p>${project.description}</p>
-      <div class="project-meta">
-        <span class="project-language"><i></i>${project.language}</span>
-        <span class="project-status ${project.name === "LinkASD" ? "status-ready" : ""}">${project.status}</span>
-        <span class="project-arrow">↗</span>
+function renderProjects(language = document.documentElement.lang) {
+  const locale = language === "en" ? "en" : "id";
+  grid.replaceChildren();
+
+  CONFIG.projects.forEach((project, index) => {
+    const card = document.createElement("button");
+    card.className = "project-card";
+    card.type = "button";
+    card.style.setProperty("--glow", project.glow);
+    card.innerHTML = `
+      <div class="project-card-info">
+        <span class="project-number">0${index + 1}</span>
+        <h3>${project.name}</h3>
+        <p>${project.description[locale]}</p>
+        <div class="project-meta">
+          <span class="project-language"><i></i>${project.language}</span>
+          <span class="project-status ${project.name === "LinkASD" ? "status-ready" : ""}">${project.status[locale]}</span>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </div>
       </div>
-    </div>
-    <div class="project-art"><div class="project-icon">${ICONS[project.icon]}</div></div>
-  `;
-  card.addEventListener("click", () => {
-    const projectPage = {
-      LinkASD: "linkasd.html",
-      PingASD: "pingasd.html",
-      ASDboost: "asdboost.html",
-      ASDmonitoring: "asdmonitoring.html"
-    }[project.name];
-    if (projectPage) window.location.href = projectPage;
+      <div class="project-art" aria-hidden="true"><div class="project-icon">${ICONS[project.icon]}</div></div>
+    `;
+    card.addEventListener("click", () => {
+      const projectPage = {
+        LinkASD: "linkasd.html",
+        PingASD: "pingasd.html",
+        ASDboost: "asdboost.html",
+        ASDmonitoring: "asdmonitoring.html"
+      }[project.name];
+      if (projectPage) window.location.href = projectPage;
+    });
+    grid.appendChild(card);
   });
-  grid.appendChild(card);
-});
+}
+
+renderProjects();
+document.addEventListener("site-language-change", (event) => renderProjects(event.detail.language));
 
 function openProject(project) {
+  const locale = document.documentElement.lang === "en" ? "en" : "id";
   document.querySelector("#detailTitle").textContent = project.name;
-  document.querySelector("#detailDescription").textContent = project.description;
+  document.querySelector("#detailDescription").textContent = project.description[locale];
   document.querySelector("#detailLanguage").textContent = project.language;
   document.querySelector("#detailIcon").innerHTML = ICONS[project.icon];
   document.querySelector("#detailVisual").style.setProperty("--detail-glow", project.glow);
