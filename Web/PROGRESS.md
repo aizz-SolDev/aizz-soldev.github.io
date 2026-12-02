@@ -1,5 +1,21 @@
 # Project Progress
 
+## UI density follow-up — 2026-12-02
+
+### Findings and changes
+
+- The desktop homepage's 740px hero pushed the project list to about y=824 at 1440×900. Reduced the hero to 640px, tightened its spacing, and adjusted the title to two lines; the project list now begins at y=724.
+- Removed the duplicate “04 project pages” fact from the homepage; the project count and platform focus remain.
+- Reduced excess top and section spacing on the project detail pages and LinkASD page. The LinkASD headline now fits in two lines on desktop instead of four, with a smaller mobile size.
+- Scaled LinkASD's decorative orbit artwork on narrow screens so it no longer creates horizontal page overflow; the comparison table remains independently scrollable.
+
+### Validation
+
+- Browser-tested all five pages at 320, 390, 768, 1024, and 1440px. No page-level horizontal overflow was found.
+- At 1440px, the homepage hero is 640px high and the project section starts at y=724. LinkASD's desktop hero is 590px high with a two-line heading; at 390px its hero is 824px high with a three-line heading.
+- Confirmed homepage project cards render as links with the expected release/information statuses after loading the current scripts.
+- `git diff --check` passed; deployment is pending.
+
 ## Visual regression follow-up — 2026-12-02
 
 ### Finding and fix
