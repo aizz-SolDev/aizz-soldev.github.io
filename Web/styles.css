@@ -377,6 +377,21 @@ footer p span { padding: 0 5px; color: #5e747e; }
 .nav-links a { color: var(--muted); font-size: 11px; text-decoration: none; transition: color .18s; }
 .nav-links a:hover { color: var(--text); }
 .nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav.glass-nav {
+  min-height: 58px;
+  padding: 6px 10px 6px 12px;
+}
+.nav.glass-nav .brand-mark { width: 30px; height: 30px; }
+.nav.glass-nav .theme-toggle { width: 30px; height: 30px; }
+.nav.glass-nav .language-switch button { min-width: 25px; padding: 3px 5px; }
+.nav.glass-nav .github-link { padding: 7px 10px; font-size: 12px; }
+.nav.glass-nav .nav-links { gap: 16px; }
+@media (min-width: 901px) {
+  .nav.glass-nav { width: min(1040px, calc(100% - 48px)); }
+}
+@media (max-width: 325px) {
+  .nav.glass-nav .github-link { display: none; }
+}
 .theme-toggle {
   width: 35px;
   height: 35px;
