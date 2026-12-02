@@ -290,7 +290,7 @@ body {
 .section-heading p { padding-bottom: 3px; }
 .project-grid { gap: 14px; padding-top: 20px; }
 .project-card {
-  min-height: 276px;
+  min-height: 220px;
   grid-template-columns: 1fr 145px;
   border-color: rgba(188,218,234,.12);
   border-radius: 16px;
@@ -299,7 +299,7 @@ body {
 .project-card:hover { border-color: rgba(121,222,208,.38); background: rgba(23,39,50,.9); }
 .project-card-info { padding: 24px; }
 .project-number { color: #81929b; }
-.project-card h3 { font-size: 22px; }
+.project-card h3 { margin: 14px 0 8px; font-size: 22px; }
 .project-card p { height: auto; min-height: 42px; margin-bottom: 14px; font-size: 14px; }
 .project-meta { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
 .project-language { margin-right: auto; }
@@ -550,10 +550,10 @@ footer p span { padding: 0 5px; color: #5e747e; }
 .hero-cinematic {
   position: relative;
   isolation: isolate;
-  min-height: min(640px, calc(100svh - 92px));
+  min-height: min(520px, calc(100svh - 92px));
   grid-template-columns: 1.1fr .9fr;
   gap: 32px;
-  padding-top: 20px;
+  padding: 32px 0;
 }
 .hero-cinematic::before {
   position: absolute;
@@ -773,6 +773,8 @@ footer p span { padding: 0 5px; color: #5e747e; }
 .cinema-caption a b { color: #e6b874; font-size: 14px; }
 .cinema-caption a:hover { color: #f1c987; }
 .hero-cinematic + .projects { margin-top: 8px; }
+.hero-cinematic + .projects .section-index { color: #e6b874; }
+:root[data-theme="light"] .hero-cinematic + .projects .section-index { color: var(--accent); }
 .project-card { transition-duration: .25s; }
 .project-card:focus-visible { outline-offset: 4px; }
 @keyframes phone-float {
@@ -780,7 +782,7 @@ footer p span { padding: 0 5px; color: #5e747e; }
   50% { transform: translateY(-9px) rotate(1deg); }
 }
 @media (max-width: 900px) {
-  .hero-cinematic { min-height: 0; grid-template-columns: 1fr; gap: 12px; padding-top: 32px; }
+  .hero-cinematic { min-height: 0; grid-template-columns: 1fr; gap: 12px; padding: 32px 0 52px; }
   .hero-cinematic::before { inset: -20px -20px 0; }
   .hero-cinematic .hero-content { max-width: 720px; }
   .hero-cinematic .hero-preview { width: min(100%, 720px); }

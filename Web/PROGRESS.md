@@ -1,5 +1,19 @@
 # Project Progress
 
+## Homepage section consistency follow-up — 2026-12-02
+
+### Finding and fix
+
+- The 640px desktop hero left a 109px gap between its project facts and the project section, while `margin: auto` pushed each project title about 86px below its number. This made the hero and project cards feel disconnected.
+- Reduced the desktop hero to its content-driven height (534px at 1440px), brought the project section up to y=610, and aligned card titles 14px below their numbers. Cards now use a 220px desktop minimum height; longer content can still expand them.
+- Matched the project section index to the hero's warm accent in dark mode, while retaining the accessible theme accent in light mode.
+
+### Validation
+
+- Browser-tested Indonesian homepage layouts at 320, 390, 800, 802, 900, 901, 1024, and 1440px. No horizontal overflow; all project-card metadata remains inside its card.
+- At 1440px, the hero is 534px high, the project section starts at y=610, and project cards are 220px high.
+- Confirmed light mode uses its theme accent for the project section index. `git diff --check` passed.
+
 ## Home navigation density follow-up — 2026-12-02
 
 - Made the homepage's desktop navigation content-sized instead of stretching across the page: at 1440px, the panel is 473px wide and 58px high, with compact gaps between the logo, links, controls, and GitHub.
