@@ -2,8 +2,8 @@
 
 ## Home navigation density follow-up — 2026-12-02
 
-- Made the homepage's desktop navigation more compact: its panel is now 1040px wide and 58px high, down from 1180px and 66px. Reduced logo, control, and link padding sizes as well.
-- On mobile, the navigation is 71px high at 390px. At 320px, it now fits in two rows (69px rather than 122px); the redundant header GitHub icon is hidden at this width while the hero GitHub button remains available.
+- Made the homepage's desktop navigation content-sized instead of stretching across the page: at 1440px, the panel is 473px wide and 58px high, with compact gaps between the logo, links, controls, and GitHub.
+- On mobile, the navigation is 71px high at 390px. At 320px, it fits in two rows (69px rather than 122px); the redundant header GitHub icon is hidden at this width while the hero GitHub button remains available.
 - Browser-tested 320, 330, 390, 768, 1024, and 1440px widths with no horizontal overflow.
 
 ## UI density follow-up — 2026-12-02

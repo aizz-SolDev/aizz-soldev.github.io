@@ -387,7 +387,13 @@ footer p span { padding: 0 5px; color: #5e747e; }
 .nav.glass-nav .github-link { padding: 7px 10px; font-size: 12px; }
 .nav.glass-nav .nav-links { gap: 16px; }
 @media (min-width: 901px) {
-  .nav.glass-nav { width: min(1040px, calc(100% - 48px)); }
+  .nav.glass-nav {
+    width: max-content;
+    max-width: calc(100% - 48px);
+    gap: clamp(14px, 1.8vw, 22px);
+  }
+  .nav.glass-nav .nav-links { margin-inline: 0; }
+  .nav.glass-nav .nav-actions { margin-right: 0; }
 }
 @media (max-width: 325px) {
   .nav.glass-nav .github-link { display: none; }
