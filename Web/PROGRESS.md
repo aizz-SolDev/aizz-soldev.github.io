@@ -18,7 +18,9 @@
 
 ### Deployment status
 
-- This update is included in the commit that triggers GitHub Pages deployment.
+- Homepage redesign published on `main` in commit `31aff0c`.
+- GitHub Pages workflow `46914091262` completed successfully.
+- Live homepage and LinkASD page both returned HTTP 200 with the expected content.
 
 ## Latest update — 2026-11-30
 
