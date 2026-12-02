@@ -1,5 +1,17 @@
 # Project Progress
 
+## Visual regression follow-up — 2026-12-02
+
+### Finding and fix
+
+- Inspected the live ASDboost page after a report of overlapping text. The shared `.eyebrow span` rule was applying the 7px decorative-dot dimensions to the label text as well, forcing the words into a narrow vertical stack over the heading.
+- Scoped the shared dot styling to `.eyebrow > span:first-child`; the label now retains its natural width and sits above the heading.
+
+### Validation
+
+- Visually checked the homepage and all four project pages in a browser.
+- Tested all five pages at 320px, 390px, 768px, and 1440px widths with the latest stylesheets loaded. No horizontal overflow or eyebrow/heading overlap was detected.
+
 ## Three-perspective site audit — 2026-12-02
 
 ### Findings addressed

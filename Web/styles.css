@@ -45,7 +45,7 @@ body { margin: 0; min-height: 100vh; overflow-x: hidden; background: var(--bg); 
 .github-link svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .hero { width: min(1180px, calc(100% - 48px)); min-height: 520px; margin: auto; display: flex; flex-direction: column; justify-content: center; }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; color: #aeb4c2; font-size: 11px; font-weight: 700; letter-spacing: .18em; }
-.eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+.eyebrow > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
 .hero h1 { max-width: 780px; margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(56px, 8vw, 92px); line-height: .96; letter-spacing: -.065em; }
 .hero h1 em { color: #848b9d; font-style: normal; }
 .hero-copy { max-width: 490px; margin: 28px 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
@@ -127,7 +127,7 @@ body {
 }
 .hero-content { position: relative; z-index: 1; }
 .eyebrow { color: var(--accent); }
-.eyebrow span { background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+.eyebrow > span:first-child { background: var(--accent); box-shadow: 0 0 18px var(--accent); }
 .eyebrow i { color: #62727f; font-style: normal; }
 .hero h1 {
   max-width: 640px;
