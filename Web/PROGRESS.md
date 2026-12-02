@@ -14,7 +14,12 @@
 - Browser-tested all five pages at 320, 390, 768, 1024, and 1440px. No page-level horizontal overflow was found.
 - At 1440px, the homepage hero is 640px high and the project section starts at y=724. LinkASD's desktop hero is 590px high with a two-line heading; at 390px its hero is 824px high with a three-line heading.
 - Confirmed homepage project cards render as links with the expected release/information statuses after loading the current scripts.
-- `git diff --check` passed; deployment is pending.
+- `git diff --check` passed. All five live pages and the sitemap returned HTTP 200; the live responsive matrix also passed at all five tested widths.
+
+### Deployment status
+
+- Published on `main` in commit `7b7bdf3`. GitHub Pages workflow `46923635574` completed successfully.
+- Rechecked the live homepage and LinkASD hero geometry after deployment.
 
 ## Visual regression follow-up — 2026-12-02
 
