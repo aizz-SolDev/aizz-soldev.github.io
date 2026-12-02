@@ -1,5 +1,26 @@
 # Project Progress
 
+## Three-perspective site audit — 2026-12-02
+
+### Findings addressed
+
+- **UI/UX:** Replaced the PingASD, ASDboost, and ASDmonitoring “Coming Soon” dead ends with focused project pages and working repository/release links. Project cards are now semantic links with accurate status labels. Added skip links, language-aware navigation labels, and shared theme/language controls to the project pages.
+- **Readability:** Increased the size of LinkASD’s explanatory copy and controls, made its section navigation wrap into a visible two-row grid on narrow screens, and corrected the narrow-screen heading size for ASDmonitoring.
+- **Content and writing:** Checked project descriptions against their public GitHub repositories and release pages. Ping Checker and AeroBoost have published Windows releases; LinkASD does not currently have a public release; ASDmonitoring’s repository does not yet publish feature documentation. Replaced generalized open-source marketing copy with a more precise portfolio description.
+- **Accuracy and caution:** Summarized Ping Checker’s documented features, made AeroBoost’s system/network changes explicit without repeating unverified safety or performance guarantees, and kept ASDmonitoring’s feature description intentionally limited to verifiable repository information.
+- **Technical/SEO:** Added canonical, description, and Open Graph metadata to the project pages and included all five site pages in the sitemap. No dependencies or third-party scripts were added.
+
+### Validation
+
+- Checked all five HTML pages for a single H1, unique IDs, skip links, metadata, local references, valid in-page anchors, and safe `target="_blank"` links; validated the sitemap XML.
+- Browser-tested all five pages at 320px, 390px, 768px, and 1440px widths. No horizontal page overflow was observed.
+- Tested Indonesian/English switching, theme persistence, project-card destinations/statuses, and LinkASD’s USB/Wi-Fi and Home/Back/Recent demo controls.
+- Confirmed all local pages, `robots.txt`, and `sitemap.xml` return HTTP 200; `git diff --check` passed.
+
+### Deployment status
+
+- Changes are ready for publication to `main`; GitHub Pages deployment will be checked after publishing.
+
 ## Latest update — 2026-12-02
 
 ### Completed

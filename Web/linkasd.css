@@ -288,12 +288,14 @@ tbody tr:last-child td { border-bottom: 0; }
 .footer > a:last-child { color: var(--accent); }
 .toast { position: fixed; z-index: 50; right: 22px; bottom: 22px; max-width: min(360px, calc(100% - 32px)); padding: 13px 16px; border: 1px solid var(--glass-border); border-radius: 13px; background: var(--panel-strong); box-shadow: var(--shadow); color: var(--text); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s,transform .2s; backdrop-filter: blur(22px); }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
+.skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; transform: translateY(-140%); padding: 10px 14px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 700; }
+.skip-link:focus { transform: translateY(0); }
 :root[data-theme="light"] .feature-card, :root[data-theme="light"] .download-card, :root[data-theme="light"] .connection-card, :root[data-theme="light"] .performance-card, :root[data-theme="light"] .shortcut-card, :root[data-theme="light"] .faq-item, :root[data-theme="light"] .version-note { background: rgba(255,255,255,.78); }
 :root[data-theme="light"] .art-phone-screen, :root[data-theme="light"] .demo-phone-screen { color: #fff; }
 @media (max-width: 1100px) {
   .glass-bar { gap: 12px; }
   .section-links { justify-content: flex-start; }
-  .section-links a { font-size: 9px; }
+  .section-links a { font-size: 11px; }
   .hero { gap: 30px; }
 }
 @media (max-width: 900px) {
@@ -315,7 +317,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .brand img { width: 28px; height: 28px; }
   .brand small { font-size: 8px; }
   .section-links { gap: 6px; }
-  .section-links a { font-size: 8px; }
+  .section-links a { font-size: 11px; }
   .hero { padding-block: 43px 37px; }
   h1 { font-size: clamp(43px, 12vw, 60px); }
   .lead { font-size: 14px; }
@@ -343,8 +345,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .demo-settings > div { min-height: 58px; }
   .feature-grid, .performance-grid { grid-template-columns: 1fr 1fr; }
   .feature-card { min-height: 215px; padding: 14px; }
-  .feature-card h3 { font-size: 13px; }
-  .feature-card p { font-size: 9px; }
+  .feature-card h3 { font-size: 14px; }
   .connection-grid, .download-layout, .shortcut-grid { grid-template-columns: 1fr; }
   .connection-card { min-height: 0; }
   .table-caption { flex-wrap: wrap; }
@@ -364,4 +365,40 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+.section-links a { padding-inline: 3px; font-size: 12px; }
+.section-heading p { font-size: 14px; }
+.hero-tags span { font-size: 11px; }
+.button { font-size: 13px; }
+.hero-release, .quick-stat span, .table-footnote, .release-status, .footer { font-size: 12px; }
+.demo-toolbar, .demo-foot { font-size: 12px; }
+.demo-chip, .feature-state, .table-badge, .status-tag, .performance-card > span { font-size: 11px; }
+.demo-settings small { font-size: 11px; }
+.demo-settings strong { font-size: 12px; }
+.demo-info { font-size: 12px; }
+.segmented-control button, .demo-nav button { font-size: 12px; }
+.feature-card p, .version-note p, .connection-card p, .connection-card li,
+.performance-card p, .performance-note, .shortcut-card p, .download-card p,
+.faq-item p, .about-strip p { font-size: 14px; line-height: 1.6; }
+.table-caption strong { font-size: 13px; }
+.table-caption > span:last-child, th { font-size: 11px; }
+td { font-size: 13px; }
+.shortcut-key { font-size: 11px; }
+.shortcut-card h3 { font-size: 12px; }
+.text-link, .download-count-label { font-size: 12px; }
+.faq-item summary { font-size: 14px; }
+.footer { line-height: 1.5; }
+@media (max-width: 620px) {
+  .orbit-one { width: min(350px, calc(100vw - 40px)); height: min(350px, calc(100vw - 40px)); }
+  .orbit-two { width: min(280px, calc(100vw - 80px)); height: min(280px, calc(100vw - 80px)); }
+  .section-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    overflow: visible;
+    white-space: normal;
+  }
+  .section-links a { padding: 6px 3px; text-align: center; }
+  .button { font-size: 12px; }
 }

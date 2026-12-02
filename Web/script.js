@@ -17,9 +17,10 @@ function renderProjects(language = document.documentElement.lang) {
   grid.replaceChildren();
 
   CONFIG.projects.forEach((project, index) => {
-    const card = document.createElement("button");
+    const card = document.createElement("a");
     card.className = "project-card";
-    card.type = "button";
+    card.href = project.page;
+    card.setAttribute("aria-label", `${project.name}: ${project.description[locale]}`);
     card.style.setProperty("--glow", project.glow);
     card.innerHTML = `
       <div class="project-card-info">
@@ -28,21 +29,12 @@ function renderProjects(language = document.documentElement.lang) {
         <p>${project.description[locale]}</p>
         <div class="project-meta">
           <span class="project-language"><i></i>${project.language}</span>
-          <span class="project-status ${project.name === "LinkASD" ? "status-ready" : ""}">${project.status[locale]}</span>
+          <span class="project-status ${project.statusClass || ""}">${project.status[locale]}</span>
           <span class="project-arrow" aria-hidden="true">↗</span>
         </div>
       </div>
       <div class="project-art" aria-hidden="true"><div class="project-icon">${ICONS[project.icon]}</div></div>
     `;
-    card.addEventListener("click", () => {
-      const projectPage = {
-        LinkASD: "linkasd.html",
-        PingASD: "pingasd.html",
-        ASDboost: "asdboost.html",
-        ASDmonitoring: "asdmonitoring.html"
-      }[project.name];
-      if (projectPage) window.location.href = projectPage;
-    });
     grid.appendChild(card);
   });
 }

@@ -1,24 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09131b">
+  <meta name="description" content="Informasi ASDmonitoring dari Aizz SolDev. Dokumentasi fitur proyek belum dipublikasikan di repositori.">
   <title>ASDmonitoring | Aizz SolDev</title>
+  <link rel="canonical" href="https://aizz-soldev.github.io/asdmonitoring.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aizz SolDev">
+  <meta property="og:title" content="ASDmonitoring | Aizz SolDev">
+  <meta property="og:description" content="Dokumentasi fitur ASDmonitoring belum dipublikasikan di repositori.">
+  <meta property="og:url" content="https://aizz-soldev.github.io/asdmonitoring.html">
+  <meta property="og:image" content="https://aizz-soldev.github.io/asd-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="asd-logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="project-page">
+  <a class="skip-link" href="#main" data-copy-id="Lewati ke konten utama" data-copy-en="Skip to main content">Lewati ke konten utama</a>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
-  <nav class="nav" aria-label="Navigasi utama">
-    <a class="brand" href="./" aria-label="Aizz SolDev - kembali ke beranda">
+  <nav class="nav" aria-label="Navigasi utama" data-aria-id="Navigasi utama" data-aria-en="Main navigation">
+    <a class="brand" href="./" aria-label="Aizz SolDev - kembali ke beranda" data-aria-id="Aizz SolDev - kembali ke beranda" data-aria-en="Aizz SolDev - back to home">
       <img class="brand-mark" src="asd-logo.jpg" alt="" aria-hidden="true"><span class="brand-wordmark">Aizz <strong>SolDev</strong></span>
     </a>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap" aria-pressed="false" title="Ganti tema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+      <div class="language-switch" role="group" aria-label="Pilih bahasa" data-aria-id="Pilih bahasa" data-aria-en="Choose language">
+        <button type="button" data-language="id" aria-pressed="true">ID</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </nav>
-  <main class="hero">
-    <div class="eyebrow"><span></span> UTILITY PROJECT</div>
-    <h1>ASDmonitoring</h1>
-    <p class="hero-copy">Coming Soon</p>
-    <a class="scroll-link" href="./">← KEMBALI KE BERANDA</a>
+  <main class="project-detail" id="main">
+    <section aria-labelledby="project-title">
+      <div class="eyebrow"><span></span><span data-copy-id="STATUS PROYEK" data-copy-en="PROJECT STATUS">STATUS PROYEK</span></div>
+      <h1 id="project-title">ASDmonitoring <em data-copy-id="Informasi terbatas." data-copy-en="Limited information.">Informasi terbatas.</em></h1>
+      <p class="project-lead" data-copy-id="Repositori publik proyek ini saat ini hanya mencantumkan file VERSION.txt. Dokumentasi fitur dan penjelasan produk belum tersedia, jadi halaman ini tidak membuat klaim spesifikasi yang belum dapat diverifikasi." data-copy-en="The public project repository currently lists only a VERSION.txt file. Feature documentation and product details are not available, so this page avoids unverified specifications.">Repositori publik proyek ini saat ini hanya mencantumkan file VERSION.txt. Dokumentasi fitur dan penjelasan produk belum tersedia, jadi halaman ini tidak membuat klaim spesifikasi yang belum dapat diverifikasi.</p>
+      <div class="project-actions">
+        <a class="button button-primary" href="https://github.com/aizz-SolDev/monitoring-app" target="_blank" rel="noopener"><span data-copy-id="Lihat repository" data-copy-en="View repository">Lihat repository</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-quiet" href="https://github.com/aizz-SolDev/monitoring-app/commits/main" target="_blank" rel="noopener"><span data-copy-id="Lihat aktivitas terbaru" data-copy-en="View recent activity">Lihat aktivitas terbaru</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="project-note"><strong data-copy-id="Status dokumentasi:" data-copy-en="Documentation status:">Status dokumentasi:</strong> <span data-copy-id="Belum ada README, daftar fitur, atau petunjuk penggunaan yang dipublikasikan di repositori saat audit dilakukan. Kunjungi repositori untuk melihat perubahan terbaru." data-copy-en="No README, feature list, or usage instructions were published in the repository at the time of this review. Visit the repository for updates.">Belum ada README, daftar fitur, atau petunjuk penggunaan yang dipublikasikan di repositori saat audit dilakukan. Kunjungi repositori untuk melihat perubahan terbaru.</span></p>
+      <a class="project-back" href="./" data-copy-id="← Kembali ke semua project" data-copy-en="← Back to all projects">← Kembali ke semua project</a>
+    </section>
   </main>
+  <script src="appearance.js"></script>
 </body>
 </html>

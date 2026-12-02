@@ -8,46 +8,52 @@ const CONFIG = {
         en: "Mirror Android to Windows over USB or Wi-Fi, then control it from your desktop."
       },
       language: "Python",
-      status: { id: "Detail tersedia", en: "Details available" },
+      status: { id: "Belum ada rilis", en: "No release yet" },
       icon: "phone",
       glow: "rgba(90, 196, 255, .55)",
-      github: "https://github.com/aizz-SolDev/Phone_ASD"
+      github: "https://github.com/aizz-SolDev/Phone_ASD",
+      page: "linkasd.html"
     },
     {
       name: "PingASD",
       description: {
-        id: "Pantau ping game, koneksi ISP, dan bandwidth di Windows.",
-        en: "Monitor game ping, ISP connectivity, and bandwidth on Windows."
+        id: "Cek ping target game/web, IP publik, ISP, dan bandwidth di Windows.",
+        en: "Check game and web latency, public IP, ISP, and bandwidth on Windows."
       },
       language: "C#",
-      status: { id: "Segera hadir", en: "Coming soon" },
+      status: { id: "Rilis tersedia", en: "Release available" },
+      statusClass: "status-ready",
       icon: "network",
       glow: "rgba(177, 124, 255, .55)",
-      github: "https://github.com/aizz-SolDev/game-ping-checker"
+      github: "https://github.com/aizz-SolDev/game-ping-checker",
+      page: "pingasd.html"
     },
     {
       name: "ASDboost",
       description: {
-        id: "Tool Windows untuk optimasi game dan pemantauan sistem.",
-        en: "A Windows tool for game optimization and system monitoring."
+        id: "AeroBoost: kontrol performa game dan HUD pemantauan sistem Windows.",
+        en: "AeroBoost: game-performance controls and a Windows system-monitoring HUD."
       },
       language: "Windows",
-      status: { id: "Segera hadir", en: "Coming soon" },
+      status: { id: "Rilis tersedia", en: "Release available" },
+      statusClass: "status-ready",
       icon: "bolt",
       glow: "rgba(85, 230, 181, .52)",
-      github: "https://github.com/aizz-SolDev/aeroboost"
+      github: "https://github.com/aizz-SolDev/aeroboost",
+      page: "asdboost.html"
     },
     {
       name: "ASDmonitoring",
       description: {
-        id: "Aplikasi ringan untuk memantau data dan performa sistem.",
-        en: "A lightweight app for monitoring system data and performance."
+        id: "Halaman proyek ada; dokumentasi fitur belum dipublikasikan.",
+        en: "The project page exists, but feature documentation is not yet published."
       },
       language: "Utility",
-      status: { id: "Segera hadir", en: "Coming soon" },
+      status: { id: "Info terbatas", en: "Limited information" },
       icon: "laptop",
       glow: "rgba(255, 177, 91, .52)",
-      github: "https://github.com/aizz-SolDev/monitoring-app"
+      github: "https://github.com/aizz-SolDev/monitoring-app",
+      page: "asdmonitoring.html"
     }
   ]
 };

@@ -1,24 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ASDboost | Aizz SolDev</title>
+  <meta name="theme-color" content="#09131b">
+  <meta name="description" content="ASDboost (AeroBoost) adalah utilitas Windows untuk kontrol performa game dan pemantauan sistem. Tinjau dokumentasi dan kode sumber sebelum digunakan.">
+  <title>ASDboost — AeroBoost for Windows | Aizz SolDev</title>
+  <link rel="canonical" href="https://aizz-soldev.github.io/asdboost.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aizz SolDev">
+  <meta property="og:title" content="ASDboost — AeroBoost for Windows">
+  <meta property="og:description" content="Kontrol performa game dan HUD pemantauan sistem Windows. Tinjau dokumentasi dan kode sumber sebelum digunakan.">
+  <meta property="og:url" content="https://aizz-soldev.github.io/asdboost.html">
+  <meta property="og:image" content="https://aizz-soldev.github.io/asd-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="asd-logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="project-page">
+  <a class="skip-link" href="#main" data-copy-id="Lewati ke konten utama" data-copy-en="Skip to main content">Lewati ke konten utama</a>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
-  <nav class="nav" aria-label="Navigasi utama">
-    <a class="brand" href="./" aria-label="Aizz SolDev - kembali ke beranda">
+  <nav class="nav" aria-label="Navigasi utama" data-aria-id="Navigasi utama" data-aria-en="Main navigation">
+    <a class="brand" href="./" aria-label="Aizz SolDev - kembali ke beranda" data-aria-id="Aizz SolDev - kembali ke beranda" data-aria-en="Aizz SolDev - back to home">
       <img class="brand-mark" src="asd-logo.jpg" alt="" aria-hidden="true"><span class="brand-wordmark">Aizz <strong>SolDev</strong></span>
     </a>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap" aria-pressed="false" title="Ganti tema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+      <div class="language-switch" role="group" aria-label="Pilih bahasa" data-aria-id="Pilih bahasa" data-aria-en="Choose language">
+        <button type="button" data-language="id" aria-pressed="true">ID</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </nav>
-  <main class="hero">
-    <div class="eyebrow"><span></span> WINDOWS PROJECT</div>
-    <h1>ASDboost</h1>
-    <p class="hero-copy">Coming Soon</p>
-    <a class="scroll-link" href="./">← KEMBALI KE BERANDA</a>
+  <main class="project-detail" id="main">
+    <section aria-labelledby="project-title">
+      <div class="eyebrow"><span></span><span data-copy-id="WINDOWS · UTILITAS PERFORMA" data-copy-en="WINDOWS · PERFORMANCE UTILITY">WINDOWS · UTILITAS PERFORMA</span></div>
+      <h1 id="project-title">ASDboost <em>AeroBoost</em></h1>
+      <p class="project-lead" data-copy-id="AeroBoost adalah utilitas Windows yang menggabungkan kontrol performa game dengan HUD pemantauan sistem. Deskripsi fitur di halaman ini merangkum dokumentasi repositori, bukan hasil pengujian independen." data-copy-en="AeroBoost is a Windows utility combining game-performance controls and a system-monitoring HUD. Feature descriptions here summarize the repository documentation, not independent test results.">AeroBoost adalah utilitas Windows yang menggabungkan kontrol performa game dengan HUD pemantauan sistem. Deskripsi fitur di halaman ini merangkum dokumentasi repositori, bukan hasil pengujian independen.</p>
+      <div class="project-actions">
+        <a class="button button-primary" href="https://github.com/aizz-SolDev/aeroboost" target="_blank" rel="noopener"><span data-copy-id="Baca dokumentasi dan source" data-copy-en="Read docs and source">Baca dokumentasi dan source</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-quiet" href="https://github.com/aizz-SolDev/aeroboost/releases/latest" target="_blank" rel="noopener"><span data-copy-id="Lihat rilis di GitHub" data-copy-en="View GitHub release">Lihat rilis di GitHub</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-facts" aria-label="Informasi proyek" data-aria-id="Informasi proyek" data-aria-en="Project information">
+        <span>Windows</span><span data-copy-id="Rilis tersedia di GitHub" data-copy-en="Release available on GitHub">Rilis tersedia di GitHub</span><span data-copy-id="Kode dan petunjuk di repositori" data-copy-en="Source and instructions in repository">Kode dan petunjuk di repositori</span>
+      </div>
+      <p class="project-note caution"><strong data-copy-id="Perhatian sebelum menjalankan:" data-copy-en="Before running:">Perhatian sebelum menjalankan:</strong> <span data-copy-id="Dokumentasi repositori menyebut perubahan skema daya dan pengaturan sistem/jaringan. Situs ini belum menguji keamanan, kompatibilitas, ataupun pemulihan pengaturan di semua perangkat. Baca kode sumber dan petunjuk terbaru, serta cadangkan pengaturan penting sebelum mencoba." data-copy-en="The repository documentation mentions power-plan changes and system/network tweaks. This site has not tested their safety, compatibility, or settings restoration on every device. Review the current source and instructions, and back up important settings before trying the app.">Dokumentasi repositori menyebut perubahan skema daya dan pengaturan sistem/jaringan. Situs ini belum menguji keamanan, kompatibilitas, ataupun pemulihan pengaturan di semua perangkat. Baca kode sumber dan petunjuk terbaru, serta cadangkan pengaturan penting sebelum mencoba.</span></p>
+    </section>
+    <section class="project-detail-section" aria-labelledby="features-title">
+      <h2 id="features-title" data-copy-id="Fitur yang dijelaskan repository." data-copy-en="Features described by the repository.">Fitur yang dijelaskan repository.</h2>
+      <div class="project-feature-grid">
+        <article class="project-feature">
+          <h3 data-copy-id="Gaming Boost dan power plan" data-copy-en="Gaming Boost and power plans">Gaming Boost dan power plan</h3>
+          <p data-copy-id="README menjelaskan pemilihan skema daya dan upaya memulihkan pengaturan awal saat boost dimatikan atau aplikasi ditutup. Verifikasi perilakunya sebelum digunakan." data-copy-en="The README describes power-plan selection and an attempt to restore the previous setting when boost is disabled or the app closes. Verify the behavior before use.">README menjelaskan pemilihan skema daya dan upaya memulihkan pengaturan awal saat boost dimatikan atau aplikasi ditutup. Verifikasi perilakunya sebelum digunakan.</p>
+        </article>
+        <article class="project-feature">
+          <h3 data-copy-id="HUD dan pemantauan" data-copy-en="HUD and monitoring">HUD dan pemantauan</h3>
+          <p data-copy-id="Repositori mencantumkan metrik CPU, GPU, memori, disk, dan jaringan serta HUD mini untuk layar game." data-copy-en="The repository lists CPU, GPU, memory, disk, and network metrics, plus a mini HUD for gaming screens.">Repositori mencantumkan metrik CPU, GPU, memori, disk, dan jaringan serta HUD mini untuk layar game.</p>
+        </article>
+        <article class="project-feature">
+          <h3 data-copy-id="Tweak sistem dan jaringan" data-copy-en="System and network tweaks">Tweak sistem dan jaringan</h3>
+          <p data-copy-id="Dokumentasi juga menyebut perubahan pengaturan Windows dan jaringan. Dampaknya dapat berbeda menurut perangkat; lihat kode serta mekanisme pemulihannya sebelum menjalankan." data-copy-en="The documentation also mentions Windows and network-setting changes. Effects can vary by device; review the source and restoration steps before running it.">Dokumentasi juga menyebut perubahan pengaturan Windows dan jaringan. Dampaknya dapat berbeda menurut perangkat; lihat kode serta mekanisme pemulihannya sebelum menjalankan.</p>
+        </article>
+        <article class="project-feature">
+          <h3 data-copy-id="Release dan catatan" data-copy-en="Release and notes">Release dan catatan</h3>
+          <p data-copy-id="File rilis tersedia melalui GitHub. Baca catatan rilis untuk perubahan, persyaratan, dan petunjuk terbaru sebelum mengunduh." data-copy-en="A release file is available through GitHub. Read the release notes for current changes, requirements, and instructions before downloading.">File rilis tersedia melalui GitHub. Baca catatan rilis untuk perubahan, persyaratan, dan petunjuk terbaru sebelum mengunduh.</p>
+        </article>
+      </div>
+      <a class="project-back" href="./" data-copy-id="← Kembali ke semua project" data-copy-en="← Back to all projects">← Kembali ke semua project</a>
+    </section>
   </main>
+  <script src="appearance.js"></script>
 </body>
 </html>

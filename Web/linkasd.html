@@ -22,13 +22,14 @@
   <link rel="stylesheet" href="linkasd.css">
 </head>
 <body>
+  <a class="skip-link" href="#main" data-copy-id="Lewati ke konten utama" data-copy-en="Skip to main content">Lewati ke konten utama</a>
   <header class="site-header wrap">
-    <nav class="glass-bar" aria-label="Navigasi LinkASD">
-      <a class="brand" href="./" aria-label="Kembali ke halaman awal Aizz SolDev">
+    <nav class="glass-bar" aria-label="Navigasi LinkASD" data-aria-id="Navigasi LinkASD" data-aria-en="LinkASD navigation">
+      <a class="brand" href="./" aria-label="Kembali ke halaman awal Aizz SolDev" data-aria-id="Kembali ke halaman awal Aizz SolDev" data-aria-en="Back to the Aizz SolDev home page">
         <img src="asd-logo.jpg" alt="">
         <span>LinkASD <small>by</small> <b>Aizz SolDev</b></span>
       </a>
-      <div class="section-links" aria-label="Bagian halaman">
+      <div class="section-links" role="group" aria-label="Bagian halaman" data-aria-id="Bagian halaman" data-aria-en="Page sections">
         <a href="#preview" data-copy-id="Pratinjau" data-copy-en="Preview">Pratinjau</a>
         <a href="#features" data-copy-id="Fitur" data-copy-en="Features">Fitur</a>
         <a href="#updates" data-copy-id="Pembaruan" data-copy-en="Updates">Pembaruan</a>
@@ -42,7 +43,7 @@
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap" aria-pressed="false" title="Ganti tema">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </button>
-        <div class="language-switch" role="group" aria-label="Pilih bahasa">
+        <div class="language-switch" role="group" aria-label="Pilih bahasa" data-aria-id="Pilih bahasa" data-aria-en="Choose language">
           <button type="button" data-language="id" aria-pressed="true">ID</button>
           <button type="button" data-language="en" aria-pressed="false">EN</button>
         </div>
@@ -50,7 +51,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="wrap hero" id="top">
       <div class="hero-copy-block">
         <div class="eyebrow"><span></span> AIZZ SOLDEV <i>·</i> ANDROID DESKTOP TOOL</div>
@@ -61,7 +62,7 @@
           <a class="button button-glass" href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener"><span data-copy-id="Lihat di GitHub" data-copy-en="View on GitHub">Lihat di GitHub</span><span aria-hidden="true">↗</span></a>
           <button class="button button-glass" type="button" data-support-button><span data-copy-id="Dukung di Saweria" data-copy-en="Support on Saweria">Dukung di Saweria</span><span aria-hidden="true">♡</span></button>
         </div>
-        <div class="hero-tags" aria-label="Platform dan koneksi">
+        <div class="hero-tags" role="group" aria-label="Platform dan koneksi" data-aria-id="Platform dan koneksi" data-aria-en="Platforms and connections">
           <span>Windows</span><span>Android</span><span>USB / Wi-Fi</span><span>GPL-3.0</span>
         </div>
         <div class="hero-release">
@@ -70,7 +71,7 @@
         </div>
       </div>
 
-      <div class="hero-art" aria-label="Ilustrasi LinkASD">
+      <div class="hero-art" aria-label="Ilustrasi LinkASD" data-aria-id="Ilustrasi LinkASD" data-aria-en="LinkASD illustration">
         <div class="art-glow"></div>
         <div class="art-orbit orbit-one"></div>
         <div class="art-orbit orbit-two"></div>
@@ -98,7 +99,7 @@
       </div>
     </section>
 
-    <section class="wrap quick-stats" aria-label="Ringkasan LinkASD">
+    <section class="wrap quick-stats" aria-label="Ringkasan LinkASD" data-aria-id="Ringkasan LinkASD" data-aria-en="LinkASD overview">
       <div class="quick-stat"><strong id="downloadCount">—</strong><span data-copy-id="unduhan rilis resmi" data-copy-en="official release downloads">unduhan rilis resmi</span></div>
       <div class="quick-stat"><strong>USB <i>+</i> Wi-Fi</strong><span data-copy-id="pilihan koneksi Android" data-copy-en="Android connection modes">pilihan koneksi Android</span></div>
       <div class="quick-stat"><strong>Open source</strong><span data-copy-id="kode sumber GPL-3.0" data-copy-en="GPL-3.0 source code">kode sumber GPL-3.0</span></div>
@@ -132,7 +133,7 @@
           </div>
           <div class="demo-panel">
             <div class="demo-panel-title"><strong data-copy-id="Connection" data-copy-en="Connection">Connection</strong><span id="demoConnectionStatus">USB</span></div>
-            <div class="segmented-control" role="group" aria-label="Pilih koneksi simulasi">
+            <div class="segmented-control" role="group" aria-label="Pilih koneksi simulasi" data-aria-id="Pilih koneksi simulasi" data-aria-en="Choose demo connection">
               <button type="button" data-demo-mode="usb" aria-pressed="true" data-copy-id="Kabel USB" data-copy-en="USB cable">Kabel USB</button>
               <button type="button" data-demo-mode="wifi" aria-pressed="false">Wi-Fi</button>
             </div>
@@ -143,14 +144,14 @@
               <div><small data-copy-id="Status demo" data-copy-en="Demo status">Status demo</small><strong id="demoModeLabel" data-copy-id="USB debugging" data-copy-en="USB debugging">USB debugging</strong></div>
             </div>
             <div class="demo-info" id="demoConnectionHint" aria-live="polite" data-copy-id="Aktifkan USB debugging pada perangkat Android untuk memulai koneksi." data-copy-en="Enable USB debugging on your Android device to start a connection.">Aktifkan USB debugging pada perangkat Android untuk memulai koneksi.</div>
-            <div class="demo-nav" role="group" aria-label="Simulasi tombol navigasi">
+            <div class="demo-nav" role="group" aria-label="Simulasi tombol navigasi" data-aria-id="Simulasi tombol navigasi" data-aria-en="Navigation button demo">
               <button type="button" data-demo-screen="home" data-copy-id="Home" data-copy-en="Home">Home</button>
               <button type="button" data-demo-screen="back" data-copy-id="Back" data-copy-en="Back">Back</button>
               <button type="button" data-demo-screen="recent" data-copy-id="Recent" data-copy-en="Recent">Recent</button>
             </div>
           </div>
         </div>
-        <div class="demo-foot"><span data-copy-id="Mode pratinjau — tidak mengakses perangkat." data-copy-en="Preview mode — no device is accessed.">Mode pratinjau — tidak mengakses perangkat.</span><a href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener"><span data-copy-id="Lihat source code" data-copy-en="View source code">Lihat source code</span> ↗</a></div>
+        <div class="demo-foot"><span data-copy-id="Mode pratinjau — tidak mengakses perangkat." data-copy-en="Preview mode — no device is accessed.">Mode pratinjau — tidak mengakses perangkat.</span><a href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener"><span data-copy-id="Lihat kode sumber" data-copy-en="View source code">Lihat kode sumber</span> ↗</a></div>
       </div>
     </section>
 
@@ -158,7 +159,7 @@
       <div class="section-heading">
         <div class="eyebrow"><span></span> <span data-copy-id="DIBUAT UNTUK DIGUNAKAN" data-copy-en="MADE FOR EVERYDAY USE">DIBUAT UNTUK DIGUNAKAN</span></div>
         <h2 data-copy-id="Lebih dari sekadar tampilan layar." data-copy-en="More than a screen on your PC.">Lebih dari sekadar tampilan layar.</h2>
-        <p data-copy-id="Fitur berikut tercatat di repository SolDev Mirror. Detail dan statusnya ditulis apa adanya, termasuk bagian yang masih dalam pengembangan." data-copy-en="These capabilities are documented in the SolDev Mirror repository. Their status is shown as-is, including work that is still in progress.">Fitur berikut tercatat di repository SolDev Mirror. Detail dan statusnya ditulis apa adanya, termasuk bagian yang masih dalam pengembangan.</p>
+        <p data-copy-id="Fitur berikut tercatat di repositori SolDev Mirror. Detail dan statusnya ditulis apa adanya, termasuk bagian yang masih dalam pengembangan." data-copy-en="These capabilities are documented in the SolDev Mirror repository. Their status is shown as-is, including work that is still in progress.">Fitur berikut tercatat di repositori SolDev Mirror. Detail dan statusnya ditulis apa adanya, termasuk bagian yang masih dalam pengembangan.</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card glass-card"><span class="feature-number">01</span><div class="feature-icon">▣</div><span class="feature-state" data-copy-id="ANDROID · TERSEDIA" data-copy-en="ANDROID · AVAILABLE">ANDROID · TERSEDIA</span><h3 data-copy-id="Streaming Android" data-copy-en="Android mirroring">Streaming Android</h3><p data-copy-id="Tampilkan stream perangkat di jendela desktop melalui scrcpy-server dan pipeline video SolDev Mirror." data-copy-en="View your device stream in a desktop window through scrcpy-server and the SolDev Mirror video pipeline.">Tampilkan stream perangkat di jendela desktop melalui scrcpy-server dan pipeline video SolDev Mirror.</p></article>
@@ -174,10 +175,10 @@
       <div class="section-heading">
         <div class="eyebrow"><span></span> NEW FEATURES / UPDATES</div>
         <h2 data-copy-id="Yang sudah tersedia, dan yang masih dirintis." data-copy-en="What's ready, and what's still in progress.">Yang sudah tersedia, dan yang masih dirintis.</h2>
-        <p data-copy-id="Repository belum memiliki tag atau rilis versi publik. Karena itu, belum ada perbandingan versi lama-ke-baru yang bisa diverifikasi; tabel ini merangkum status build saat ini." data-copy-en="The repository has no public version tags or releases yet. There is no verified old-to-new version comparison to show, so this table summarizes the current build instead.">Repository belum memiliki tag atau rilis versi publik. Karena itu, belum ada perbandingan versi lama-ke-baru yang bisa diverifikasi; tabel ini merangkum status build saat ini.</p>
+        <p data-copy-id="Repositori belum memiliki tag atau rilis versi publik. Karena itu, belum ada perbandingan versi lama-ke-baru yang bisa diverifikasi; tabel ini merangkum status build saat ini." data-copy-en="The repository has no public version tags or releases yet. There is no verified old-to-new version comparison to show, so this table summarizes the current build instead.">Repositori belum memiliki tag atau rilis versi publik. Karena itu, belum ada perbandingan versi lama-ke-baru yang bisa diverifikasi; tabel ini merangkum status build saat ini.</p>
       </div>
       <div class="table-shell glass-card">
-        <div class="table-caption"><span class="table-badge">CURRENT BUILD</span><strong data-copy-id="Status fitur LinkASD" data-copy-en="LinkASD feature status">Status fitur LinkASD</strong><span data-copy-id="Berdasarkan dokumentasi repository" data-copy-en="Based on repository documentation">Berdasarkan dokumentasi repository</span></div>
+        <div class="table-caption"><span class="table-badge">CURRENT BUILD</span><strong data-copy-id="Status fitur LinkASD" data-copy-en="LinkASD feature status">Status fitur LinkASD</strong><span data-copy-id="Berdasarkan dokumentasi repositori" data-copy-en="Based on repository documentation">Berdasarkan dokumentasi repositori</span></div>
         <div class="table-scroll">
           <table>
             <thead><tr><th data-copy-id="Area" data-copy-en="Area">Area</th><th data-copy-id="Status" data-copy-en="Status">Status</th><th data-copy-id="Catatan untuk pengguna" data-copy-en="User notes">Catatan untuk pengguna</th></tr></thead>
@@ -248,7 +249,7 @@
       <div class="section-heading">
         <div class="eyebrow"><span></span> QUICK CONTROLS</div>
         <h2 data-copy-id="Navigasi tanpa kehilangan alur." data-copy-en="Stay in your flow.">Navigasi tanpa kehilangan alur.</h2>
-        <p data-copy-id="Kontrol yang tersedia di project saat ini—tanpa menambahkan shortcut keyboard yang belum terdokumentasi." data-copy-en="Controls documented in the current project—without inventing undocumented keyboard shortcuts.">Kontrol yang tersedia di project saat ini—tanpa menambahkan shortcut keyboard yang belum terdokumentasi.</p>
+        <p data-copy-id="Kontrol yang tersedia di proyek saat ini—tanpa menambahkan shortcut keyboard yang belum terdokumentasi." data-copy-en="Controls documented in the current project—without inventing undocumented keyboard shortcuts.">Kontrol yang tersedia di proyek saat ini—tanpa menambahkan shortcut keyboard yang belum terdokumentasi.</p>
       </div>
       <div class="shortcut-grid">
         <article class="shortcut-card glass-card"><span class="shortcut-key">HOME</span><div><h3 data-copy-id="Kembali ke layar utama" data-copy-en="Go to the home screen">Kembali ke layar utama</h3><p data-copy-id="Aksi navigasi tersedia dari gesture bar desktop." data-copy-en="Available from the desktop gesture bar.">Aksi navigasi tersedia dari gesture bar desktop.</p></div></article>
@@ -262,7 +263,7 @@
       <div class="section-heading centered">
         <div class="eyebrow"><span></span> DOWNLOAD / SOURCE</div>
         <h2><span data-copy-id="Dapatkan" data-copy-en="Get">Dapatkan</span> <em>LinkASD.</em></h2>
-        <p data-copy-id="Rilis installer Windows belum tersedia di GitHub. Untuk saat ini, source code dan langkah build ada di repository; tombol unduh akan aktif saat paket rilis dipublikasikan." data-copy-en="A Windows installer has not been published on GitHub yet. For now, the source code and build steps are in the repository; the download button will activate when a release package is published.">Rilis installer Windows belum tersedia di GitHub. Untuk saat ini, source code dan langkah build ada di repository; tombol unduh akan aktif saat paket rilis dipublikasikan.</p>
+        <p data-copy-id="Rilis installer Windows belum tersedia di GitHub. Untuk saat ini, kode sumber dan langkah build ada di repositori; tombol unduh akan aktif saat paket rilis dipublikasikan." data-copy-en="A Windows installer has not been published on GitHub yet. For now, the source code and build steps are in the repository; the download button will activate when a release package is published.">Rilis installer Windows belum tersedia di GitHub. Untuk saat ini, kode sumber dan langkah build ada di repositori; tombol unduh akan aktif saat paket rilis dipublikasikan.</p>
       </div>
       <div class="download-layout">
         <article class="download-card glass-card">
@@ -270,7 +271,7 @@
           <h3 data-copy-id="Installer LinkASD" data-copy-en="LinkASD installer">Installer LinkASD</h3>
           <p id="downloadDetail" data-copy-id="Belum ada installer yang diterbitkan. Lihat README untuk instruksi menyiapkan dependency dan membuat build lokal." data-copy-en="No installer has been published yet. See the README for dependency setup and local build instructions.">Belum ada installer yang diterbitkan. Lihat README untuk instruksi menyiapkan dependency dan membuat build lokal.</p>
           <a class="button button-primary download-button is-disabled" id="downloadButton" href="#download" aria-disabled="true" data-copy-id="Unduh untuk Windows" data-copy-en="Download for Windows">Unduh untuk Windows</a>
-          <a class="text-link" href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener"><span data-copy-id="Buka source & panduan build" data-copy-en="Open source & build guide">Buka source & panduan build</span> ↗</a>
+          <a class="text-link" href="https://github.com/aizz-SolDev/Phone_ASD" target="_blank" rel="noopener"><span data-copy-id="Buka kode sumber & panduan build" data-copy-en="Open source & build guide">Buka kode sumber & panduan build</span> ↗</a>
         </article>
         <article class="download-card release-card glass-card">
           <span class="feature-state" data-copy-id="DUKUNG PENGEMBANG" data-copy-en="SUPPORT DEVELOPMENT">DUKUNG PENGEMBANG</span>
@@ -290,7 +291,7 @@
       </div>
       <div class="faq-list">
         <details class="faq-item glass-card"><summary data-copy-id="Apakah installer Windows sudah bisa diunduh?" data-copy-en="Can I download the Windows installer now?">Apakah installer Windows sudah bisa diunduh?</summary><p data-copy-id="Belum ada paket rilis di GitHub. Kamu bisa melihat source code dan panduan build di repository." data-copy-en="There is no release package on GitHub yet. You can view the source and build guide in the repository.">Belum ada paket rilis di GitHub. Kamu bisa melihat source code dan panduan build di repository.</p></details>
-        <details class="faq-item glass-card"><summary data-copy-id="Android apa saja yang bisa terhubung?" data-copy-en="Which Android devices can connect?">Android apa saja yang bisa terhubung?</summary><p data-copy-id="Project memakai ADB dan scrcpy-server. Persyaratan tepatnya dapat mengikuti versi Android dan setup perangkat; baca README untuk panduan terkini." data-copy-en="The project uses ADB and scrcpy-server. Exact requirements can depend on Android version and device setup; see the README for current guidance.">Project memakai ADB dan scrcpy-server. Persyaratan tepatnya dapat mengikuti versi Android dan setup perangkat; baca README untuk panduan terkini.</p></details>
+        <details class="faq-item glass-card"><summary data-copy-id="Android apa saja yang bisa terhubung?" data-copy-en="Which Android devices can connect?">Android apa saja yang bisa terhubung?</summary><p data-copy-id="Proyek ini memakai ADB dan scrcpy-server. Persyaratan dapat bergantung pada versi Android dan penyiapan perangkat; baca README untuk panduan terkini." data-copy-en="The project uses ADB and scrcpy-server. Exact requirements can depend on Android version and device setup; see the README for current guidance.">Proyek ini memakai ADB dan scrcpy-server. Persyaratan dapat bergantung pada versi Android dan penyiapan perangkat; baca README untuk panduan terkini.</p></details>
         <details class="faq-item glass-card"><summary data-copy-id="Bisakah tersambung tanpa kabel?" data-copy-en="Can I connect wirelessly?">Bisakah tersambung tanpa kabel?</summary><p data-copy-id="Ya, lewat Wireless debugging pada Android 11+ atau ADB TCP pada Android 9/10. Perangkat dan PC perlu berada di jaringan lokal yang memungkinkan koneksi." data-copy-en="Yes, using Wireless debugging on Android 11+ or ADB TCP on Android 9/10. The phone and PC need a local network that allows the connection.">Ya, lewat Wireless debugging pada Android 11+ atau ADB TCP pada Android 9/10. Perangkat dan PC perlu berada di jaringan lokal yang memungkinkan koneksi.</p></details>
         <details class="faq-item glass-card"><summary data-copy-id="Apakah dukungan iOS sudah siap?" data-copy-en="Is iOS support ready?">Apakah dukungan iOS sudah siap?</summary><p data-copy-id="Belum. Jalur iOS masih eksperimental dan belum diverifikasi pada iPhone nyata, jadi fokus penggunaan saat ini adalah Android." data-copy-en="Not yet. The iOS path is experimental and has not been verified on a real iPhone; Android is the current focus.">Belum. Jalur iOS masih eksperimental dan belum diverifikasi pada iPhone nyata, jadi fokus penggunaan saat ini adalah Android.</p></details>
         <details class="faq-item glass-card"><summary data-copy-id="Bagaimana cara melaporkan masalah?" data-copy-en="How do I report an issue?">Bagaimana cara melaporkan masalah?</summary><p data-copy-id="Buka tab Issues di repository GitHub, sertakan langkah reproduksi dan informasi Windows/Android yang relevan." data-copy-en="Open the Issues tab in the GitHub repository and include reproduction steps and relevant Windows/Android details.">Buka tab Issues di repository GitHub, sertakan langkah reproduksi dan informasi Windows/Android yang relevan.</p></details>
@@ -299,8 +300,8 @@
     </section>
 
     <section class="section wrap about-strip">
-      <div><span class="eyebrow"><span></span> AIZZ SOLDEV</span><h2 data-copy-id="Dibangun dari kebutuhan. Dibagikan untuk membantu." data-copy-en="Built from a need. Shared to help.">Dibangun dari kebutuhan. Dibagikan untuk membantu.</h2><p data-copy-id="LinkASD adalah bagian dari kumpulan tools independen Aizz SolDev." data-copy-en="LinkASD is part of Aizz SolDev's collection of independent tools.">LinkASD adalah bagian dari kumpulan tools independen Aizz SolDev.</p></div>
-      <a class="button button-glass" href="./"><span data-copy-id="Kembali ke project hub" data-copy-en="Back to the project hub">Kembali ke project hub</span> ↗</a>
+      <div><span class="eyebrow"><span></span> AIZZ SOLDEV</span><h2 data-copy-id="Dibangun dari kebutuhan. Dibagikan untuk membantu." data-copy-en="Built from a need. Shared to help.">Dibangun dari kebutuhan. Dibagikan untuk membantu.</h2><p data-copy-id="LinkASD adalah bagian dari kumpulan alat independen Aizz SolDev." data-copy-en="LinkASD is part of Aizz SolDev's collection of independent tools.">LinkASD adalah bagian dari kumpulan alat independen Aizz SolDev.</p></div>
+      <a class="button button-glass" href="./"><span data-copy-id="Kembali ke hub proyek" data-copy-en="Back to the project hub">Kembali ke hub proyek</span> ↗</a>
     </section>
   </main>
 
