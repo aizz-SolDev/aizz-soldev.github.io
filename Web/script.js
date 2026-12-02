@@ -10,7 +10,6 @@ const dialog = document.querySelector("#projectDialog");
 const closeDialog = document.querySelector("#closeDialog");
 document.querySelector(".github-link").href = CONFIG.githubProfile;
 document.querySelector("#year").textContent = new Date().getFullYear();
-document.querySelector("#projectCount").textContent = CONFIG.projects.length;
 
 function renderProjects(language = document.documentElement.lang) {
   const locale = language === "en" ? "en" : "id";

@@ -1,5 +1,25 @@
 # Project Progress
 
+## Homepage design consistency follow-up — 2026-12-03
+
+### Reference scan and findings
+
+- Visually checked the iPhone Link hero and feature section: its dark grid, blue accents, strong typography, and card surfaces carry through the page as one system.
+- The 1917 reference did not render in the browser, but its public HTML/CSS confirms a full-viewport, media-led experience. Used its cinematic atmosphere as inspiration without copying assets or code.
+- The homepage mixed a warm cinematic hero with cool, generic project cards, switched backgrounds abruptly, repeated the project count, and had low-contrast hero text in light mode.
+
+### Changes
+
+- Carried a subtle grid and lighting treatment through the hero-to-project transition; warmed the project-card surfaces, borders, and numbering to match the hero. Teal remains for technical/status signals.
+- Removed the repeated section count and its now-unneeded JavaScript assignment so project rendering continues normally.
+- Added light-theme hero text, button, fact, and grid colors to restore contrast and keep the transition coherent.
+
+### Validation
+
+- Browser-tested Indonesian layouts at 320, 390, 800, 802, 900, 901, 1024, and 1440px with no horizontal overflow. All four cards render and their metadata remains inside each card.
+- Confirmed both language toggles, dark/light theme colors, and no duplicate count element. At 1440px, the hero is 534px high, projects begin at y=610, and cards are 220px high.
+- `git diff --check` passed.
+
 ## Homepage section consistency follow-up — 2026-12-02
 
 ### Finding and fix
