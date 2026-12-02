@@ -13,6 +13,7 @@
 - Carried a subtle grid and lighting treatment through the hero-to-project transition; warmed the project-card surfaces, borders, and numbering to match the hero. Teal remains for technical/status signals.
 - Removed the repeated section count and its now-unneeded JavaScript assignment so project rendering continues normally.
 - Added light-theme hero text, button, fact, and grid colors to restore contrast and keep the transition coherent.
+- Versioned the homepage CSS/JS URLs after live testing exposed a stale cached script that still expected the removed count element.
 
 ### Validation
 
