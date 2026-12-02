@@ -1,5 +1,25 @@
 # Project Progress
 
+## Latest update — 2026-12-02
+
+### Completed
+
+- Refreshed the homepage hero with an original, cinematic LinkASD scene inspired by the mood of the 1917 reference, without reusing its media or assets.
+- Kept the project hub content and made the featured product path more prominent.
+- Preserved the existing LinkASD product page structure for the product-focused content: preview, feature status, updates, downloads, and FAQ.
+- Added a subtle, reduced-motion-aware device animation and corrected horizontal overflow at mobile and desktop widths.
+
+### Validation
+
+- Checked the homepage in a browser at 390px mobile and 1440px desktop widths; document width matches viewport at both sizes.
+- Confirmed Indonesian/English switching, theme toggle, and the featured LinkASD link work.
+- Confirmed the LinkASD page still loads with its feature and FAQ sections.
+- `git diff --check` and local anchor validation passed.
+
+### Deployment status
+
+- This update is included in the commit that triggers GitHub Pages deployment.
+
 ## Latest update — 2026-11-30
 
 ### Completed
