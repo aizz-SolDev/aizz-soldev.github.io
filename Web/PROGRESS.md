@@ -19,7 +19,7 @@
 
 ### Deployment status
 
-- Changes are ready for publication to `main`; GitHub Pages deployment will be checked after publishing.
+- Published to `main` in commit `8eacf92`. GitHub Pages workflow `46917989937` completed successfully; the homepage, all four project pages, and sitemap returned HTTP 200 on the live site.
 
 ## Latest update — 2026-12-02
 
