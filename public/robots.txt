@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://aizz-soldev.github.io/sitemap.xml
