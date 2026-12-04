@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account with active profile reference, subscription trial tier, and weekly interview usage tracking.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "activeProfileId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["basic", "go", "profesional"]
+        },
+        "trialStartedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "weeklyUsedSeconds": {
+          "type": "number"
+        },
+        "weekWindowStartAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "activeProfileId",
+        "planTier",
+        "trialStartedAt",
+        "weeklyUsedSeconds",
+        "weekWindowStartAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InterviewProfile": {
+      "title": "InterviewProfile",
+      "description": "User interview context profile manually created or auto-extracted from uploaded CV/resume.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "targetRole": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "backgroundSummary": {
+          "type": "string",
+          "maxLength": 6000
+        },
+        "speakingTone": {
+          "type": "string",
+          "enum": ["santai-profesional", "formal-eksekutif", "ringkas-poin"]
+        },
+        "sourceFileName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "targetRole",
+        "backgroundSummary",
+        "speakingTone",
+        "sourceFileName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SessionQAItem": {
+      "title": "SessionQAItem",
+      "description": "Saved interviewer question transcript and AI teleprompter answer.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "detectedLanguage": {
+          "type": "string",
+          "enum": ["id", "en"]
+        },
+        "questionTranscript": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "answerText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000
+        },
+        "profileName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "detectedLanguage",
+        "questionTranscript",
+        "answerText",
+        "profileName",
+        "createdAt"
+      ]
+    },
+    "SupportReport": {
+      "title": "SupportReport",
+      "description": "Bug report, feature request, or support message submitted by the user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["bug", "feature", "account"]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "appVersion": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "category",
+        "subject",
+        "message",
+        "appVersion",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account metadata, subscription plan tier, and weekly usage quota."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/InterviewProfile" },
+      "description": "User CV and interview role presets."
+    },
+    "/users/{userId}/history/{qaId}": {
+      "schema": { "$ref": "#/entities/SessionQAItem" },
+      "description": "Interview question and answer history owned by the user."
+    },
+    "/users/{userId}/supportReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SupportReport" },
+      "description": "User-submitted bug reports and support requests."
+    }
+  }
+}

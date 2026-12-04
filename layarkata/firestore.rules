@@ -1,0 +1,284 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidPlanTier(tier) {
+      return tier in ['basic', 'go', 'profesional'];
+    }
+
+    function isValidSpeakingTone(tone) {
+      return tone in ['santai-profesional', 'formal-eksekutif', 'ringkas-poin'];
+    }
+
+    function isValidUserAccount(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'activeProfileId',
+          'planTier',
+          'trialStartedAt',
+          'weeklyUsedSeconds',
+          'weekWindowStartAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'activeProfileId',
+          'planTier',
+          'trialStartedAt',
+          'weeklyUsedSeconds',
+          'weekWindowStartAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.email is string && data.email.size() >= 1 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() <= 120
+        && isValidId(data.activeProfileId)
+        && isValidPlanTier(data.planTier)
+        && data.trialStartedAt is timestamp
+        && data.weeklyUsedSeconds is number
+        && data.weeklyUsedSeconds >= 0
+        && data.weeklyUsedSeconds <= 1000000
+        && data.weekWindowStartAt is timestamp
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInterviewProfile(data, userId, profileId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'name',
+          'targetRole',
+          'backgroundSummary',
+          'speakingTone',
+          'sourceFileName',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'name',
+          'targetRole',
+          'backgroundSummary',
+          'speakingTone',
+          'sourceFileName',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == profileId
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.targetRole is string && data.targetRole.size() <= 150
+        && data.backgroundSummary is string && data.backgroundSummary.size() <= 6000
+        && isValidSpeakingTone(data.speakingTone)
+        && data.sourceFileName is string && data.sourceFileName.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSessionQAItem(data, userId, qaId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'detectedLanguage',
+          'questionTranscript',
+          'answerText',
+          'profileName',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'detectedLanguage',
+          'questionTranscript',
+          'answerText',
+          'profileName',
+          'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.id == qaId
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.detectedLanguage in ['id', 'en']
+        && data.questionTranscript is string
+        && data.questionTranscript.size() >= 1
+        && data.questionTranscript.size() <= 2000
+        && data.answerText is string
+        && data.answerText.size() >= 1
+        && data.answerText.size() <= 6000
+        && data.profileName is string && data.profileName.size() <= 120
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSupportReport(data, userId, reportId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'category',
+          'subject',
+          'message',
+          'appVersion',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'category',
+          'subject',
+          'message',
+          'appVersion',
+          'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.id == reportId
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.category in ['bug', 'feature', 'account']
+        && data.subject is string
+        && data.subject.size() >= 1
+        && data.subject.size() <= 150
+        && data.message is string
+        && data.message.size() >= 1
+        && data.message.size() <= 3000
+        && data.appVersion is string
+        && data.appVersion.size() <= 20
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().trialStartedAt == request.time
+        && incoming().weekWindowStartAt == request.time
+        && incoming().weeklyUsedSeconds == 0;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().trialStartedAt == existing().trialStartedAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Select active profile
+          incoming().diff(existing()).affectedKeys().hasOnly(['activeProfileId', 'updatedAt'])
+          // Action: Switch plan during free trial
+          || incoming().diff(existing()).affectedKeys().hasOnly(['planTier', 'updatedAt'])
+          // Action: Update weekly usage seconds or reset weekly window
+          || incoming().diff(existing()).affectedKeys().hasOnly(['weeklyUsedSeconds', 'weekWindowStartAt', 'updatedAt'])
+          // Action: Update display name / email sync
+          || incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      match /profiles/{profileId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(profileId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(profileId)
+          && isValidInterviewProfile(incoming(), userId, profileId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(profileId)
+          && isValidInterviewProfile(incoming(), userId, profileId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'targetRole',
+            'backgroundSummary',
+            'speakingTone',
+            'sourceFileName',
+            'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(profileId);
+      }
+
+      match /history/{qaId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(qaId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(qaId)
+          && isValidSessionQAItem(incoming(), userId, qaId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(qaId);
+      }
+
+      match /supportReports/{reportId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(reportId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(reportId)
+          && isValidSupportReport(incoming(), userId, reportId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(reportId);
+      }
+    }
+  }
+}

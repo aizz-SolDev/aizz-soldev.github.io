@@ -1,0 +1,6 @@
+{
+  "name": "LayarKata",
+  "description": "Asisten teleprompter interview real-time berbasis AI yang merekam suara pewawancara, mentranskripsikan pertanyaan, dan menampilkan jawaban natural di jendela mengambang.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
