@@ -1,10 +1,11 @@
-import { InterviewProfile } from "../types/interview";
+import { InterviewProfile, ResponseSpeedMode } from "../types/interview";
+import { auth } from "./firebase";
 
 export interface StreamInterviewParams {
   audioBase64?: string;
   mimeType?: string;
   manualQuestionText?: string;
-  responseSpeed?: "fast" | "balanced";
+  responseSpeed?: ResponseSpeedMode;
   profile?: InterviewProfile;
   recentHistory?: Array<{ question: string; answer: string }>;
   signal?: AbortSignal;
@@ -36,9 +37,19 @@ export function blobToBase64(blob: Blob): Promise<string> {
 export async function streamInterviewAnswer(
   params: StreamInterviewParams
 ): Promise<void> {
+  const user = auth.currentUser;
+  if (!user) {
+    params.onError?.("Silakan masuk dengan Google untuk menggunakan fitur AI.");
+    return;
+  }
+  const idToken = await user.getIdToken();
+
   const response = await fetch("/api/interview/stream-answer", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${idToken}`,
+    },
     signal: params.signal,
     body: JSON.stringify({
       audioBase64: params.audioBase64,

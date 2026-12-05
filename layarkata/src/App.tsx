@@ -21,7 +21,9 @@ import { AudioControlPanel } from "./components/AudioControlPanel";
 import { GuideView } from "./components/GuideView";
 import { HelpView } from "./components/HelpView";
 import { HistoryView } from "./components/HistoryView";
+import { LayarKataLogo } from "./components/LayarKataLogo";
 import { LoginGate } from "./components/LoginGate";
+import { PracticeInterviewView } from "./components/PracticeInterviewView";
 import { ProfileManagerView } from "./components/ProfileManagerView";
 import { SubscriptionView } from "./components/SubscriptionView";
 import { TeleprompterStage } from "./components/TeleprompterStage";
@@ -43,15 +45,31 @@ import {
   UserAccountState,
 } from "./types/interview";
 
-const APP_VERSION = "1.2";
+const APP_VERSION = "1.3";
 
 type ActiveTab =
   | "teleprompter"
   | "profiles"
+  | "practice"
   | "history"
   | "guide"
   | "pricing"
   | "help";
+
+// Batas jumlah profil CV per paket. null berarti tanpa batas.
+const PROFILE_LIMIT_BY_PLAN: Record<PlanTier, number | null> = {
+  basic: 3,
+  go: 5,
+  profesional: null,
+};
+
+// Mode Kilat hanya untuk paket berbayar. Akun Basic yang tersimpan "fast" dipakai sebagai "balanced".
+function effectiveResponseSpeed(
+  speed: AppSettings["responseSpeed"],
+  planTier: PlanTier
+): AppSettings["responseSpeed"] {
+  return planTier === "basic" && speed === "fast" ? "balanced" : speed;
+}
 
 interface DocumentPictureInPictureApi {
   requestWindow: (options?: {
@@ -330,8 +348,17 @@ export default function App() {
     [firebaseUser]
   );
 
+  const planTier: PlanTier = accountState?.planTier ?? "basic";
+  const effectiveSettings = useMemo<AppSettings>(
+    () => ({
+      ...settings,
+      responseSpeed: effectiveResponseSpeed(settings.responseSpeed, planTier),
+    }),
+    [settings, planTier]
+  );
+
   const audio = useAudioInterview({
-    settings,
+    settings: effectiveSettings,
     activeProfile,
     recentHistory: history,
     onSaveQA: (item) => {
@@ -490,22 +517,6 @@ export default function App() {
       handleFirestoreError(err, OperationType.DELETE, `users/${uid}/history`);
     }
   }, [firebaseUser, history]);
-
-  const handleSelectPlan = useCallback(
-    async (tier: PlanTier) => {
-      if (!firebaseUser) return;
-      const uid = firebaseUser.uid;
-      try {
-        await updateDoc(doc(db, "users", uid), {
-          planTier: tier,
-          updatedAt: serverTimestamp(),
-        });
-      } catch (err) {
-        handleFirestoreError(err, OperationType.UPDATE, `users/${uid}`);
-      }
-    },
-    [firebaseUser]
-  );
 
   const handleSubmitSupportReport = useCallback(
     async (payload: {
@@ -729,6 +740,7 @@ export default function App() {
   const navItems: Array<{ id: ActiveTab; label: string }> = [
     { id: "teleprompter", label: "Mulai" },
     { id: "profiles", label: "Profil CV" },
+    { id: "practice", label: "Latihan" },
     { id: "history", label: "Riwayat" },
     { id: "guide", label: "Panduan" },
     { id: "pricing", label: "Paket Harga" },
@@ -744,18 +756,21 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab("teleprompter")}
-            className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            LayarKata{" "}
-            <span className="font-mono text-xs font-medium text-slate-500 tabular-nums ml-1">
-              {APP_VERSION}
+            <LayarKataLogo size={28} />
+            <span>
+              LayarKata{" "}
+              <span className="font-mono text-xs font-medium text-slate-500 tabular-nums ml-1">
+                {APP_VERSION}
+              </span>
             </span>
           </button>
 
           {/* Zone 2: 5 Concise Single-Line Nav Links */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-7 text-sm font-medium h-full"
+            className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium h-full"
           >
             {navItems.map((nav) => {
               const active = activeTab === nav.id;
@@ -849,7 +864,7 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-4">
               <AudioControlPanel
-                settings={settings}
+                settings={effectiveSettings}
                 stage={audio.stage}
                 isStreamConnected={audio.isStreamConnected}
                 connectedSourceLabel={audio.connectedSourceLabel}
@@ -857,7 +872,14 @@ export default function App() {
                 availableMics={audio.availableMics}
                 volumeLevel={audio.volumeLevel}
                 waveformBars={audio.waveformBars}
+                planTier={planTier}
+                activeProfile={activeProfile}
                 onUpdateSettings={handleUpdateSettings}
+                onChangeSpeakingTone={(tone) => {
+                  if (!activeProfile) return;
+                  void handleSaveProfile({ ...activeProfile, speakingTone: tone });
+                }}
+                onOpenPricing={() => setActiveTab("pricing")}
                 onRefreshMics={() => void audio.refreshMics()}
                 onConnectAudio={(mode) => void audio.connectAndListen(mode)}
                 onDisconnectAudio={audio.disconnectAudio}
@@ -894,12 +916,23 @@ export default function App() {
           <ProfileManagerView
             userEmail={firebaseUser.email || ""}
             userName={firebaseUser.displayName || ""}
+            planTier={planTier}
+            profileLimit={PROFILE_LIMIT_BY_PLAN[planTier]}
             profiles={profiles}
             activeProfileId={activeProfileId}
             onSelectProfile={(id) => void handleSelectProfile(id)}
             onSaveProfile={handleSaveProfile}
             onDeleteProfile={handleDeleteProfile}
+            onOpenPricing={() => setActiveTab("pricing")}
             onSignOut={() => void handleSignOut()}
+          />
+        )}
+
+        {activeTab === "practice" && (
+          <PracticeInterviewView
+            planTier={planTier}
+            activeProfile={activeProfile}
+            onOpenPricing={() => setActiveTab("pricing")}
           />
         )}
 
@@ -921,7 +954,6 @@ export default function App() {
           <SubscriptionView
             currentPlan={accountState?.planTier ?? "basic"}
             weeklyUsedSeconds={accountState?.weeklyUsedSeconds ?? 0}
-            onSelectPlan={handleSelectPlan}
           />
         )}
 

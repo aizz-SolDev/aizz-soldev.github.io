@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { signInWithPopup } from "firebase/auth";
 import { ArrowRight, FileCheck2, Mic, PictureInPicture2 } from "lucide-react";
 import { auth, googleProvider } from "../lib/firebase";
+import { LayarKataLogo } from "./LayarKataLogo";
 
 export const LoginGate: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -32,11 +33,12 @@ export const LoginGate: React.FC = () => {
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
-          <span className="text-lg font-bold tracking-tight text-slate-900">
-            LayarKata
+          <span className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900">
+            <LayarKataLogo size={28} />
+            <span>LayarKata</span>
           </span>
           <span className="text-xs text-slate-500">
-            Uji Coba Gratis 1 Bulan Penuh
+            Asisten Teleprompter Interview
           </span>
         </div>
       </header>
@@ -123,9 +125,13 @@ export const LoginGate: React.FC = () => {
                 {!loading && <ArrowRight className="w-4 h-4" />}
               </button>
 
+              <p className="text-[11px] text-slate-500 leading-relaxed text-center">
+                Dengan masuk, Anda menyetujui Syarat &amp; Ketentuan serta
+                Kebijakan Privasi LayarKata.
+              </p>
+
               <div className="pt-3 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
-                Promo rilis pengembang: semua paket (Basic, Go, dan Profesional)
-                aktif dalam masa uji coba gratis selama 1 bulan penuh.
+                Punya kode promo? Masukkan di tab Paket Harga setelah masuk.
               </div>
             </div>
           </div>

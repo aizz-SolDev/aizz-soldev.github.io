@@ -206,8 +206,6 @@ service cloud.firestore {
         && (
           // Action: Select active profile
           incoming().diff(existing()).affectedKeys().hasOnly(['activeProfileId', 'updatedAt'])
-          // Action: Switch plan during free trial
-          || incoming().diff(existing()).affectedKeys().hasOnly(['planTier', 'updatedAt'])
           // Action: Update weekly usage seconds or reset weekly window
           || incoming().diff(existing()).affectedKeys().hasOnly(['weeklyUsedSeconds', 'weekWindowStartAt', 'updatedAt'])
           // Action: Update display name / email sync

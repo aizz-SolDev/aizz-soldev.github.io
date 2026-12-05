@@ -2,22 +2,13 @@ import { AppSettings, InterviewProfile } from "../types/interview";
 
 const SETTINGS_KEY = "layarkata_settings_v2";
 
+// Profil kosong untuk akun baru. Jangan isi dengan data pribadi pengembang.
 export const DEFAULT_PROFILES: InterviewProfile[] = [
   {
-    id: "industrial-engineering",
-    name: "Teknik Industri — Time Study",
-    targetRole: "Industrial Engineer / Process Improvement",
-    backgroundSummary:
-      "Berpengalaman dalam pengukuran waktu kerja (Time & Motion Study), menghitung waktu siklus rata-rata (observed time), menentukan performance rating, menghitung normal time serta allowance (kelonggaran kelelahan dan kebutuhan pribadi) hingga menghasilkan standard time untuk line balancing produksi.",
-    speakingTone: "santai-profesional",
-    sourceFileName: "",
-  },
-  {
-    id: "software-engineer",
-    name: "Software Engineer",
-    targetRole: "Full-Stack Web Engineer",
-    backgroundSummary:
-      "Berpengalaman membangun aplikasi web dengan React, TypeScript, Node.js, dan arsitektur API real-time. Terbiasa mengoptimalkan performa frontend, menjaga keandalan backend, serta berkolaborasi lintas tim produk.",
+    id: "default-profile",
+    name: "Profil Saya",
+    targetRole: "",
+    backgroundSummary: "",
     speakingTone: "santai-profesional",
     sourceFileName: "",
   },
@@ -28,7 +19,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   preferredTabApp: "meet",
   selectedMicDeviceId: "",
   triggerMode: "auto-and-manual",
-  responseSpeed: "fast",
+  responseSpeed: "balanced",
   silenceDurationMs: 1500,
   vadThreshold: 14,
   fontSizePx: 24,
