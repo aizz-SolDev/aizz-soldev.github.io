@@ -89,7 +89,10 @@ function toMillis(val: unknown): number {
 }
 
 export default function App() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  // Ref so the bootstrap effect (deps: authReady, firebaseUser) reads the current language without re-running.
+  const langRef = useRef(lang);
+  langRef.current = lang;
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [accountState, setAccountState] = useState<UserAccountState | null>(null);
@@ -150,7 +153,8 @@ export default function App() {
             0,
             254
           );
-          const displayName = (firebaseUser.displayName || "Pengguna LayarKata").slice(
+          const fallbackName = langRef.current === "en" ? "LayarKata User" : "Pengguna LayarKata";
+          const displayName = (firebaseUser.displayName || fallbackName).slice(
             0,
             120
           );
