@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   ExternalLink,
   Laptop,
+  Lock,
   Mic,
   MicOff,
   RefreshCw,
@@ -10,7 +11,11 @@ import {
 import {
   AppSettings,
   AudioSourceMode,
+  InterviewProfile,
+  PlanTier,
+  ResponseSpeedMode,
   SessionStage,
+  SpeakingTone,
   TabAppTarget,
 } from "../types/interview";
 
@@ -23,11 +28,37 @@ interface AudioControlPanelProps {
   availableMics: MediaDeviceInfo[];
   volumeLevel: number;
   waveformBars: number[];
+  planTier: PlanTier;
+  activeProfile?: InterviewProfile;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
+  onChangeSpeakingTone: (tone: SpeakingTone) => void;
+  onOpenPricing: () => void;
   onRefreshMics: () => void;
   onConnectAudio: (mode: AudioSourceMode) => void;
   onDisconnectAudio: () => void;
 }
+
+const SPEAKING_TONE_OPTIONS: Array<{ id: SpeakingTone; label: string }> = [
+  { id: "santai-profesional", label: "Santai namun Profesional" },
+  { id: "formal-eksekutif", label: "Formal & Terstruktur" },
+  { id: "ringkas-poin", label: "Ringkas & Langsung ke Inti" },
+];
+
+const SPEED_OPTIONS: Array<{
+  id: ResponseSpeedMode;
+  label: string;
+  caption: string;
+}> = [
+  { id: "fast", label: "Kilat", caption: "Tercepat" },
+  { id: "balanced", label: "Seimbang", caption: "Kecepatan & kualitas" },
+  { id: "slow", label: "Lambat", caption: "Lebih lengkap & mendalam" },
+];
+
+const SPEED_DESCRIPTIONS: Record<ResponseSpeedMode, string> = {
+  fast: "Jawaban paling cepat, cocok untuk pertanyaan singkat.",
+  balanced: "Keseimbangan antara kecepatan dan kedalaman jawaban.",
+  slow: "Jawaban lebih lama muncul, tetapi lebih lengkap dan terstruktur.",
+};
 
 const TAB_APP_OPTIONS: Array<{ id: TabAppTarget; label: string; tip: string }> = [
   {
@@ -61,7 +92,11 @@ export const AudioControlPanel: React.FC<AudioControlPanelProps> = ({
   availableMics,
   volumeLevel,
   waveformBars,
+  planTier,
+  activeProfile,
   onUpdateSettings,
+  onChangeSpeakingTone,
+  onOpenPricing,
   onRefreshMics,
   onConnectAudio,
   onDisconnectAudio,
@@ -72,6 +107,23 @@ export const AudioControlPanel: React.FC<AudioControlPanelProps> = ({
 
   const isInIframe =
     typeof window !== "undefined" && window.self !== window.top;
+
+  const [showFastLockNotice, setShowFastLockNotice] = useState(false);
+  const canUseFast = planTier !== "basic";
+  // Akun Basic yang sebelumnya menyimpan "Kilat" otomatis memakai "Seimbang".
+  const effectiveSpeed: ResponseSpeedMode =
+    !canUseFast && settings.responseSpeed === "fast"
+      ? "balanced"
+      : settings.responseSpeed;
+
+  const handleSelectSpeed = (speed: ResponseSpeedMode) => {
+    if (speed === "fast" && !canUseFast) {
+      setShowFastLockNotice(true);
+      return;
+    }
+    setShowFastLockNotice(false);
+    onUpdateSettings({ responseSpeed: speed });
+  };
 
   return (
     <aside className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
@@ -340,32 +392,81 @@ export const AudioControlPanel: React.FC<AudioControlPanelProps> = ({
 
         <div className="space-y-1.5 pt-2 border-t border-slate-100">
           <span className="block text-xs font-medium text-slate-700">
+            Gaya Bahasa Jawaban Teleprompter
+          </span>
+          <select
+            aria-label="Gaya bahasa jawaban teleprompter"
+            value={activeProfile?.speakingTone ?? "santai-profesional"}
+            disabled={!activeProfile}
+            onChange={(e) =>
+              onChangeSpeakingTone(e.target.value as SpeakingTone)
+            }
+            className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 disabled:opacity-60"
+          >
+            {SPEAKING_TONE_OPTIONS.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          <p className="text-[11px] leading-snug text-slate-500">
+            Sama dengan pengaturan di profil CV aktif. Perubahan di sini ikut
+            tersimpan ke profil.
+          </p>
+        </div>
+
+        <div className="space-y-1.5 pt-2 border-t border-slate-100">
+          <span className="block text-xs font-medium text-slate-700">
             Kecepatan Respons AI
           </span>
-          <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
-            <button
-              type="button"
-              onClick={() => onUpdateSettings({ responseSpeed: "fast" })}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                settings.responseSpeed === "fast"
-                  ? "bg-white text-slate-900 shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Kilat (Tercepat)
-            </button>
-            <button
-              type="button"
-              onClick={() => onUpdateSettings({ responseSpeed: "balanced" })}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                settings.responseSpeed === "balanced"
-                  ? "bg-white text-slate-900 shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Seimbang
-            </button>
+          <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-lg">
+            {SPEED_OPTIONS.map((opt) => {
+              const locked = opt.id === "fast" && !canUseFast;
+              const active = effectiveSpeed === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => handleSelectSpeed(opt.id)}
+                  aria-disabled={locked}
+                  title={locked ? "Tersedia di paket Go & Profesional" : opt.caption}
+                  className={`flex flex-col items-center justify-center px-2 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                    active
+                      ? "bg-white text-slate-900 shadow-sm"
+                      : locked
+                        ? "text-slate-400 cursor-not-allowed"
+                        : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1">
+                    {locked && <Lock className="w-3 h-3 shrink-0" />}
+                    <span>{opt.label}</span>
+                  </span>
+                  <span className="text-[10px] font-normal text-slate-500">
+                    {opt.caption}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+          {showFastLockNotice && !canUseFast ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200">
+              <p className="text-[11px] leading-snug text-amber-900">
+                Mode Kilat tersedia di paket Go & Profesional.
+              </p>
+              <button
+                type="button"
+                onClick={onOpenPricing}
+                className="text-[11px] font-medium text-blue-700 hover:underline whitespace-nowrap"
+              >
+                Lihat Paket Harga
+              </button>
+            </div>
+          ) : (
+            <p className="text-[11px] leading-snug text-slate-500">
+              {SPEED_DESCRIPTIONS[effectiveSpeed]}
+            </p>
+          )}
         </div>
       </div>
     </aside>

@@ -1,16 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Check, FileUp, LogOut, Plus, Sparkles, Trash2 } from "lucide-react";
 import { blobToBase64 } from "../lib/sseClient";
-import { InterviewProfile, SpeakingTone } from "../types/interview";
+import { auth } from "../lib/firebase";
+import { InterviewProfile, PlanTier, SpeakingTone } from "../types/interview";
 
 interface ProfileManagerViewProps {
   userEmail: string;
   userName: string;
+  planTier: PlanTier;
+  // null berarti tanpa batas (paket Profesional).
+  profileLimit: number | null;
   profiles: InterviewProfile[];
   activeProfileId: string;
   onSelectProfile: (id: string) => void;
   onSaveProfile: (profile: InterviewProfile) => Promise<void>;
   onDeleteProfile: (id: string) => Promise<void>;
+  onOpenPricing: () => void;
   onSignOut: () => void;
 }
 
@@ -23,15 +28,23 @@ const TONE_LABELS: Record<SpeakingTone, string> = {
 export const ProfileManagerView: React.FC<ProfileManagerViewProps> = ({
   userEmail,
   userName,
+  planTier,
+  profileLimit,
   profiles,
   activeProfileId,
   onSelectProfile,
   onSaveProfile,
   onDeleteProfile,
+  onOpenPricing,
   onSignOut,
 }) => {
   const active =
     profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
+  const isAtLimit = profileLimit !== null && profiles.length >= profileLimit;
+  const quotaLabel =
+    profileLimit === null
+      ? `${profiles.length} profil · Tanpa batas`
+      : `${profiles.length} / ${profileLimit} profil`;
 
   const [editingId, setEditingId] = useState<string>(active?.id ?? "");
   const [name, setName] = useState(active?.name ?? "");
@@ -76,6 +89,7 @@ export const ProfileManagerView: React.FC<ProfileManagerViewProps> = ({
   };
 
   const handleCreateNew = async () => {
+    if (isAtLimit) return;
     const newId = `profile-${Date.now()}`;
     const fresh: InterviewProfile = {
       id: newId,
@@ -96,6 +110,14 @@ export const ProfileManagerView: React.FC<ProfileManagerViewProps> = ({
 
     if (file.size > 10 * 1024 * 1024) {
       setExtractError("Ukuran file CV maksimal 10 MB.");
+      return;
+    }
+
+    const isNewProfile = !profiles.some((p) => p.id === editingId);
+    if (isNewProfile && isAtLimit) {
+      setExtractError(
+        `Batas ${profileLimit} profil sudah tercapai. Hapus profil lama atau naik paket dulu.`
+      );
       return;
     }
 
@@ -137,9 +159,16 @@ export const ProfileManagerView: React.FC<ProfileManagerViewProps> = ({
         payload.mimeType = cleanMime;
       }
 
+      const user = auth.currentUser;
+      if (!user) throw new Error("Silakan masuk dengan Google untuk menggunakan fitur AI.");
+      const idToken = await user.getIdToken();
+
       const resp = await fetch("/api/cv/extract", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${idToken}`,
+        },
         body: JSON.stringify(payload),
       });
 
@@ -240,19 +269,37 @@ export const ProfileManagerView: React.FC<ProfileManagerViewProps> = ({
               <h2 className="text-sm font-semibold text-slate-900">
                 Daftar Profil CV
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Tersinkronisasi otomatis ke akun Google Anda
+              <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                {quotaLabel}
               </p>
             </div>
             <button
               type="button"
               onClick={() => void handleCreateNew()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+              disabled={isAtLimit}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-medium transition-colors whitespace-nowrap shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Buat Profil</span>
             </button>
           </div>
+
+          {isAtLimit && (
+            <div className="px-5 py-3 bg-amber-50 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[11px] leading-snug text-amber-900">
+                Batas {profileLimit} profil di paket{" "}
+                {planTier === "basic" ? "Basic" : "Go"} sudah tercapai.
+                Hapus profil lama atau naik paket untuk menambah profil.
+              </p>
+              <button
+                type="button"
+                onClick={onOpenPricing}
+                className="text-[11px] font-medium text-blue-700 hover:underline whitespace-nowrap"
+              >
+                Lihat Paket Harga
+              </button>
+            </div>
+          )}
 
           <div className="divide-y divide-slate-200">
             {profiles.map((profile) => {

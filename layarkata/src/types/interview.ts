@@ -31,7 +31,16 @@ export interface InterviewProfile {
   sourceFileName?: string;
 }
 
-export type ResponseSpeedMode = "fast" | "balanced";
+export type ResponseSpeedMode = "fast" | "balanced" | "slow";
+
+export type PracticeRole = "hr" | "user" | "bod";
+
+export type PracticeLanguage = "id" | "en";
+
+export interface PracticeMessage {
+  role: "interviewer" | "candidate";
+  text: string;
+}
 
 export interface AppSettings {
   sourceMode: AudioSourceMode;
