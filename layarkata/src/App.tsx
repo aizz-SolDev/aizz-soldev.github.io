@@ -24,6 +24,7 @@ import { HistoryView } from "./components/HistoryView";
 import { LangThemeToggle } from "./components/LangThemeToggle";
 import { LayarKataLogo } from "./components/LayarKataLogo";
 import { useI18n } from "./lib/i18n";
+import { useOnlineCount } from "./lib/presence";
 import { LoginGate } from "./components/LoginGate";
 import { PracticeInterviewView } from "./components/PracticeInterviewView";
 import { ProfileManagerView } from "./components/ProfileManagerView";
@@ -95,6 +96,7 @@ export default function App() {
   langRef.current = lang;
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const onlineCount = useOnlineCount(firebaseUser?.uid ?? null);
   const [accountState, setAccountState] = useState<UserAccountState | null>(null);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("teleprompter");
@@ -797,6 +799,18 @@ export default function App() {
           {/* Zone 3: Language, Theme, and Single Primary Action */}
           <div className="flex items-center gap-3 shrink-0">
             <LangThemeToggle />
+            {onlineCount !== null && (
+              <span
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 whitespace-nowrap"
+                title="User yang aktif dalam 3 menit terakhir"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+                </span>
+                {onlineCount} online
+              </span>
+            )}
             <button
               type="button"
               onClick={openFloatingTeleprompter}

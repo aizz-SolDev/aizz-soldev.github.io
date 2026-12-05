@@ -143,14 +143,39 @@ function isFallbackError(status: number): boolean {
   return status === 404 || status === 429 || status === 503 || status >= 500;
 }
 
-function buildSystemInstruction(profile?: ProfilePayload, shortMode = false): string {
-  const tone = profile?.speakingTone ?? "santai-profesional";
-  const toneGuidance =
-    tone === "formal-eksekutif"
-      ? "Gunakan gaya bicara formal, terstruktur, elegan, dan berwibawa sesuai standar wawancara level manajerial atau korporat."
-      : tone === "ringkas-poin"
-        ? "Gunakan gaya bicara padat, langsung ke inti pembahasan, dan alirkan poin-poin utama secara natural."
-        : "Gunakan gaya bicara santai namun tetap profesional, hangat, percaya diri, dan terasa seperti jawaban lisan kandidat yang berpengalaman.";
+// Setiap gaya bicara punya panjang, susunan, dan batas token sendiri.
+// Sebelumnya panjang dikunci 90-160 kata untuk semua gaya, sehingga pilihan "Ringkas" tidak terasa.
+const TONE_RULES = {
+  "santai-profesional": {
+    opener: "Awali dengan satu kalimat pembuka yang hangat dan sopan.",
+    length: "sekitar 90 sampai 130 kata, dalam 2 sampai 3 paragraf pendek.",
+    style: "Gaya santai namun profesional, hangat, percaya diri, seperti jawaban lisan kandidat yang berpengalaman.",
+    maxOutputTokens: 800,
+  },
+  "formal-eksekutif": {
+    opener: "Awali dengan kalimat pembuka formal yang singkat.",
+    length: "sekitar 110 sampai 150 kata, terstruktur: pembuka singkat, 2 sampai 3 poin utama yang dijelaskan dalam kalimat, lalu penutup.",
+    style: "Gaya formal, elegan, dan berwibawa sesuai standar wawancara manajerial atau korporat. Hindari bahasa gaul.",
+    maxOutputTokens: 800,
+  },
+  "ringkas-poin": {
+    opener: "Jangan memakai kalimat pembuka atau basa-basi. Langsung masuk ke jawaban.",
+    length: "maksimal 40 sampai 55 kata, satu paragraf saja, hanya poin yang paling penting.",
+    style: "Gaya padat dan to-the-point. Setiap kalimat harus membawa informasi baru.",
+    maxOutputTokens: 450,
+  },
+} as const;
+
+type ToneKey = keyof typeof TONE_RULES;
+
+function resolveTone(profile?: ProfilePayload): ToneKey {
+  const tone = profile?.speakingTone;
+  return tone === "formal-eksekutif" || tone === "ringkas-poin" ? tone : "santai-profesional";
+}
+
+function buildAnswerSettings(profile?: ProfilePayload, shortMode = false): { instruction: string; maxOutputTokens: number } {
+  const tone = resolveTone(profile);
+  const rules = TONE_RULES[tone];
   const role = profile?.targetRole?.trim()
     ? `Posisi yang dilamar kandidat: ${profile.targetRole.trim()}.`
     : "Posisi yang dilamar kandidat: Umum / Profesional.";
@@ -158,22 +183,26 @@ function buildSystemInstruction(profile?: ProfilePayload, shortMode = false): st
     ? `Latar belakang & pengalaman kandidat (gunakan jika relevan untuk memberi contoh nyata):\n${profile.backgroundSummary.trim()}`
     : "Belum ada ringkasan CV spesifik; berikan jawaban profesional yang solid dan mudah diadaptasi.";
 
-  return [
+  // Mode singkat (paket gratis, setelah periode tertentu) menimpa panjang gaya bicara.
+  const lengthRule = shortMode
+    ? "SINGKAT: sekitar 30 sampai 45 kata, satu paragraf, langsung ke inti tanpa contoh panjang."
+    : rules.length;
+  const instruction = [
     "Anda adalah asisten teleprompter wawancara kerja real-time bernama LayarKata.",
     "Tugas Anda adalah menyusun jawaban LISAN yang siap langsung dibaca oleh kandidat di layar teleprompter.",
     "ATURAN WAJIB:",
     "1. Deteksi bahasa pertanyaan. Jawab dalam Bahasa Indonesia untuk pertanyaan Indonesia (termasuk istilah teknis campuran), dan bahasa Inggris untuk pertanyaan berbahasa Inggris penuh.",
-    "2. Awali dengan kalimat pembuka yang luwes dan sopan.",
-    shortMode
-      ? "3. Jangan gunakan markdown, bullet, atau simbol #, *, -; tulis satu paragraf pendek."
-      : "3. Jangan gunakan markdown, bullet kaku, atau simbol #, *, -; gunakan 2 sampai 4 paragraf pendek.",
-    shortMode
-      ? "4. Jawaban SINGKAT: sekitar 30 hingga 45 kata, langsung ke inti, tanpa contoh panjang."
-      : "4. Jawaban ideal sekitar 90 hingga 160 kata, jelas dan tidak bertele-tele.",
-    `5. GAYA BICARA: ${toneGuidance}`,
+    `2. ${rules.opener}`,
+    "3. Jangan gunakan markdown, bullet, atau simbol #, *, -. Tulis dalam kalimat utuh yang enak dibaca lisan.",
+    `4. PANJANG JAWABAN: ${lengthRule} Ikuti panjang ini dengan ketat.`,
+    `5. GAYA BICARA: ${rules.style}`,
     role,
     background,
   ].join("\n");
+  return {
+    instruction,
+    maxOutputTokens: shortMode ? 250 : rules.maxOutputTokens,
+  };
 }
 
 function detectLanguage(text: string): "id" | "en" {
@@ -295,7 +324,7 @@ function isPaidTier(tier: PlanTierValue | null): boolean {
 
 // Helipod AI Gateway (OpenAI-compatible). Dipakai untuk jawaban teks saja.
 // Audio tetap lewat Gemini karena Helipod tidak menyebut dukungan input audio.
-async function helipodAnswer(apiKey: string, model: string, system: string, user: string): Promise<string> {
+async function helipodAnswer(apiKey: string, model: string, system: string, user: string, maxTokens: number): Promise<string> {
   const response = await fetch("https://ai.helipod.io/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -309,7 +338,10 @@ async function helipodAnswer(apiKey: string, model: string, system: string, user
         { role: "user", content: user },
       ],
       stream: false,
+      max_tokens: maxTokens,
     }),
+    // Batasi waktu tunggu supaya kalau Helipod lambat, jalur Gemini cepat dipakai sebagai cadangan.
+    signal: AbortSignal.timeout(6000),
   });
   if (!response.ok) {
     throw new Error(`Helipod ${response.status}`);
@@ -335,7 +367,7 @@ function streamInterview(
       };
       const fail = (error: unknown) => send("error", { message: formatGeminiErrorMessage(error, true) });
       const history = buildHistoryContext(body.recentHistory);
-      const instruction = buildSystemInstruction(body.profile, shortMode);
+      const { instruction, maxOutputTokens } = buildAnswerSettings(body.profile, shortMode);
       let question = body.manualQuestionText?.trim() ?? "";
       let inputParts: GeminiPart[];
 
@@ -366,7 +398,7 @@ function streamInterview(
         // Jalur teks (pertanyaan manual): coba Helipod dulu, kalau gagal lanjut ke Gemini.
         if (question && helipod?.apiKey) {
           try {
-            const answer = await helipodAnswer(helipod.apiKey, helipod.model, instruction, inputParts[0]?.text ?? question);
+            const answer = await helipodAnswer(helipod.apiKey, helipod.model, instruction, inputParts[0]?.text ?? question, maxOutputTokens);
             send("chunk", { text: answer });
             send("done", { question, answer, detectedLanguage: detectLanguage(answer || question) });
             controller.close();
@@ -382,6 +414,7 @@ function streamInterview(
           const response = await geminiGenerate(apiKey, model, [{ role: "user", parts: inputParts }], {
             systemInstruction: { parts: [{ text: instruction }] },
             thinkingConfig: { thinkingLevel: thinkingLevelFor(speed) },
+            maxOutputTokens,
           }, true);
           if (!response.ok) {
             const message = geminiErrorMessage(await response.json().catch(() => null));

@@ -285,6 +285,17 @@ service cloud.firestore {
       }
     }
 
+    // Presence: heartbeat online. Hanya berisi uid dan waktu terakhir; hanya akun login yang bisa membaca.
+    match /presence/{uid} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'lastSeen'])
+        && request.resource.data.uid == uid
+        && request.resource.data.lastSeen == request.time;
+      allow delete: if false;
+    }
+
     // Admin: baca semua laporan support lintas user (untuk halaman /admin).
     match /{path=**}/supportReports/{reportId} {
       allow read: if isAdmin();
