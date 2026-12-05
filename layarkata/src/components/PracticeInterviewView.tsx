@@ -4,7 +4,6 @@ import {
   Building2,
   Lock,
   Mic,
-  MicOff,
   RotateCcw,
   Send,
   Sparkles,
@@ -50,6 +49,7 @@ const TEXT = {
     thinking: "Pewawancara sedang menyusun respons...",
     evalTitle: "Hasil Evaluasi",
     stopRec: "Berhenti merekam",
+    listeningLabel: "Mendengarkan",
     speakAnswer: "Jawab dengan suara",
     placeholder: "Ketik jawaban Anda di sini. Enter untuk kirim, Shift+Enter untuk baris baru.",
     send: "Kirim",
@@ -78,6 +78,7 @@ const TEXT = {
     thinking: "The interviewer is preparing a response...",
     evalTitle: "Evaluation Result",
     stopRec: "Stop recording",
+    listeningLabel: "Listening",
     speakAnswer: "Answer by voice",
     placeholder: "Type your answer here. Enter to send, Shift+Enter for a new line.",
     send: "Send",
@@ -377,11 +378,24 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
             onClick={toggleListening}
             disabled={busy}
             title={listening ? tx.stopRec : tx.speakAnswer}
-            className={`p-2.5 rounded-lg border transition-colors shrink-0 ${
-              listening ? "border-red-300 bg-red-50 text-red-600" : "border-slate-300 text-slate-600 hover:bg-slate-50"
+            className={`flex items-center gap-1.5 px-2.5 py-2.5 rounded-lg border transition-colors shrink-0 text-xs font-semibold ${
+              listening
+                ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                : "border-slate-300 text-slate-600 hover:bg-slate-50"
             }`}
           >
-            {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+            {listening ? (
+              <>
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+                </span>
+                <Mic className="w-4 h-4" />
+                <span>{tx.listeningLabel}</span>
+              </>
+            ) : (
+              <Mic className="w-4 h-4" />
+            )}
           </button>
         )}
         <textarea
