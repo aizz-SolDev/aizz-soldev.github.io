@@ -54,13 +54,21 @@ const assets = {
 const workerModule = await import(pathToFileURL(path.join(here, "dist-node", "worker.mjs")).href);
 const worker = workerModule.default;
 
+// Kunci akun layanan dibaca dari file di folder secrets/ (di luar dist/, jadi tidak bisa diakses dari web).
+// Env variable tetap dipakai sebagai cadangan. Format JSON tidak aman di environment cPanel karena spasi dan tanda kutipnya terpotong.
+async function loadServiceAccountJson() {
+  const secretFile = path.join(here, "secrets", "firebase-service-account.json");
+  if (existsSync(secretFile)) return readFile(secretFile, "utf8");
+  return process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+}
+
 const env = {
   ASSETS: assets,
   GEMINI_API_KEY: process.env.GEMINI_API_KEY,
   HELIPOD_API_KEY: process.env.HELIPOD_API_KEY,
   HELIPOD_MODEL: process.env.HELIPOD_MODEL || "deepseek-v4.1-flash",
   FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID || "layarkata-34da0",
-  FIREBASE_SERVICE_ACCOUNT_JSON: process.env.FIREBASE_SERVICE_ACCOUNT_JSON,
+  FIREBASE_SERVICE_ACCOUNT_JSON: await loadServiceAccountJson(),
 };
 
 function readBody(req) {
