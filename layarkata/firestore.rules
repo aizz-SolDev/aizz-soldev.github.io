@@ -26,6 +26,12 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    // Admin: hanya email di daftar ini yang boleh membaca semua laporan support.
+    // Ganti REPLACE_WITH_ADMIN_EMAIL dengan email admin sebenarnya (sama dengan ADMIN_EMAILS di src/AdminReportsPage.tsx).
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email in ['REPLACE_WITH_ADMIN_EMAIL'];
+    }
+
     function isValidPlanTier(tier) {
       return tier in ['basic', 'go', 'profesional'];
     }
@@ -276,6 +282,11 @@ service cloud.firestore {
         allow update: if false;
 
         allow delete: if isOwner(userId) && isValidId(userId) && isValidId(reportId);
+      }
+
+      // Admin: baca semua laporan support lintas user (untuk halaman /admin).
+      match /{path=**}/supportReports/{reportId} {
+        allow read: if isAdmin();
       }
     }
   }
