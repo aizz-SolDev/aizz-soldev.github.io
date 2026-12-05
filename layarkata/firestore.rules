@@ -283,11 +283,11 @@ service cloud.firestore {
 
         allow delete: if isOwner(userId) && isValidId(userId) && isValidId(reportId);
       }
+    }
 
-      // Admin: baca semua laporan support lintas user (untuk halaman /admin).
-      match /{path=**}/supportReports/{reportId} {
-        allow read: if isAdmin();
-      }
+    // Admin: baca semua laporan support lintas user (untuk halaman /admin).
+    match /{path=**}/supportReports/{reportId} {
+      allow read: if isAdmin();
     }
   }
 }
