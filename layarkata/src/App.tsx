@@ -21,7 +21,9 @@ import { AudioControlPanel } from "./components/AudioControlPanel";
 import { GuideView } from "./components/GuideView";
 import { HelpView } from "./components/HelpView";
 import { HistoryView } from "./components/HistoryView";
+import { LangThemeToggle } from "./components/LangThemeToggle";
 import { LayarKataLogo } from "./components/LayarKataLogo";
+import { useI18n } from "./lib/i18n";
 import { LoginGate } from "./components/LoginGate";
 import { PracticeInterviewView } from "./components/PracticeInterviewView";
 import { ProfileManagerView } from "./components/ProfileManagerView";
@@ -87,6 +89,7 @@ function toMillis(val: unknown): number {
 }
 
 export default function App() {
+  const { t } = useI18n();
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [accountState, setAccountState] = useState<UserAccountState | null>(null);
@@ -738,13 +741,13 @@ export default function App() {
   };
 
   const navItems: Array<{ id: ActiveTab; label: string }> = [
-    { id: "teleprompter", label: "Mulai" },
-    { id: "profiles", label: "Profil CV" },
-    { id: "practice", label: "Latihan" },
-    { id: "history", label: "Riwayat" },
-    { id: "guide", label: "Panduan" },
-    { id: "pricing", label: "Paket Harga" },
-    { id: "help", label: "Bantuan" },
+    { id: "teleprompter", label: "nav.start" },
+    { id: "profiles", label: "nav.profiles" },
+    { id: "practice", label: "nav.practice" },
+    { id: "history", label: "nav.history" },
+    { id: "guide", label: "nav.guide" },
+    { id: "pricing", label: "nav.pricing" },
+    { id: "help", label: "nav.help" },
   ];
 
   return (
@@ -785,14 +788,15 @@ export default function App() {
                       : "border-transparent text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  {nav.label}
+                  {t(nav.label)}
                 </button>
               );
             })}
           </nav>
 
-          {/* Zone 3: Single Primary Action */}
-          <div className="flex items-center shrink-0">
+          {/* Zone 3: Language, Theme, and Single Primary Action */}
+          <div className="flex items-center gap-3 shrink-0">
+            <LangThemeToggle />
             <button
               type="button"
               onClick={openFloatingTeleprompter}
@@ -804,9 +808,7 @@ export default function App() {
             >
               <PictureInPicture2 className="w-3.5 h-3.5" />
               <span>
-                {isFloatingActive
-                  ? "Tutup Teleprompter Mengambang"
-                  : "Buka Pop-up Teleprompter"}
+                {isFloatingActive ? t("header.popupClose") : t("header.popupOpen")}
               </span>
             </button>
           </div>
@@ -827,7 +829,7 @@ export default function App() {
                     : "border-transparent text-slate-600"
                 }`}
               >
-                {nav.label}
+                {t(nav.label)}
               </button>
             );
           })}

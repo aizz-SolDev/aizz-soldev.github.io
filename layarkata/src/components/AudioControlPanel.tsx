@@ -50,8 +50,8 @@ const SPEED_OPTIONS: Array<{
   caption: string;
 }> = [
   { id: "fast", label: "Kilat", caption: "Tercepat" },
-  { id: "balanced", label: "Seimbang", caption: "Kecepatan & kualitas" },
-  { id: "slow", label: "Lambat", caption: "Lebih lengkap & mendalam" },
+  { id: "balanced", label: "Seimbang", caption: "Sedang" },
+  { id: "slow", label: "Lambat", caption: "Lengkap" },
 ];
 
 const SPEED_DESCRIPTIONS: Record<ResponseSpeedMode, string> = {

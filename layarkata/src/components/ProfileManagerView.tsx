@@ -446,28 +446,6 @@ export const ProfileManagerView: React.FC<ProfileManagerViewProps> = ({
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-slate-700 mb-1.5">
-                Gaya Bahasa Jawaban Teleprompter
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {(Object.keys(TONE_LABELS) as SpeakingTone[]).map((tone) => (
-                  <button
-                    key={tone}
-                    type="button"
-                    onClick={() => setSpeakingTone(tone)}
-                    className={`px-3 py-2 text-xs font-medium rounded-lg border text-left transition-colors ${
-                      speakingTone === tone
-                        ? "border-blue-600 bg-blue-50/70 text-blue-900"
-                        : "border-slate-200 hover:bg-slate-50 text-slate-700"
-                    }`}
-                  >
-                    {TONE_LABELS[tone]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
               <label
                 htmlFor="profile-summary"
                 className="block text-xs font-medium text-slate-700 mb-1.5"

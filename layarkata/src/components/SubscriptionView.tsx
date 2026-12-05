@@ -40,7 +40,7 @@ export const PLANS: PlanDefinition[] = [
   {
     id: "go",
     name: "Go",
-    price: "$1",
+    price: "$0.99",
     priceNote: "Aktif dengan kode promo",
     idrEstimate: "Sekitar Rp 16.000 / bulan",
     weeklyQuotaLabel: "2 jam interview / minggu",

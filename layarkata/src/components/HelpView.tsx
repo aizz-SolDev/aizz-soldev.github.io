@@ -9,7 +9,6 @@ import {
   Trash2,
 } from "lucide-react";
 import { SupportReport, SupportReportCategory } from "../types/interview";
-import { PLANS } from "./SubscriptionView";
 
 interface HelpViewProps {
   appVersion: string;
@@ -55,7 +54,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Apakah ada pembayaran di dalam aplikasi?",
-    a: "Belum. Paket Go dan Profesional saat ini diaktifkan lewat kode promo dari pengembang. Daftar harga di bawah ini adalah harga yang berlaku.",
+    a: "Belum. Paket Go dan Profesional saat ini diaktifkan lewat kode promo dari pengembang. Daftar harga yang berlaku ada di tab Paket Harga.",
   },
   {
     q: "Apakah jawaban AI selalu benar?",
@@ -63,7 +62,7 @@ const FAQ_ITEMS = [
   },
 ];
 
-const LEGAL_SECTIONS: Array<{ title: string; body: string }> = [
+export const LEGAL_SECTIONS: Array<{ title: string; body: string }> = [
   {
     title: "1. Persetujuan",
     body: "Dengan mendaftar, masuk, atau menggunakan LayarKata, Anda menyetujui seluruh Syarat & Ketentuan ini.",
@@ -343,34 +342,6 @@ export const HelpView: React.FC<HelpViewProps> = ({
             <span className="font-mono font-medium text-slate-900 tabular-nums">
               LayarKata {appVersion}
             </span>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200">
-            <h2 className="text-sm font-semibold text-slate-900">
-              Daftar Harga
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Paket berbayar dibuka dengan kode promo di tab Paket Harga.
-            </p>
-          </div>
-          <div className="divide-y divide-slate-200">
-            {PLANS.map((plan) => (
-              <div key={plan.id} className="px-6 py-3.5 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900">{plan.name}</p>
-                  <p className="text-xs text-slate-500">{plan.weeklyQuotaLabel}</p>
-                </div>
-                <div className="text-right shrink-0">
-                  <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
-                    {plan.price}
-                    {plan.id !== "basic" && <span className="font-sans font-normal text-slate-500"> / bulan</span>}
-                  </p>
-                  <p className="text-[11px] text-slate-500">{plan.priceNote}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
 
