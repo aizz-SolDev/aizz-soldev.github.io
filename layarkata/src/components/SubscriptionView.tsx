@@ -41,8 +41,8 @@ export const PLANS: PlanDefinition[] = [
     id: "go",
     name: "Go",
     price: "$1",
-    priceNote: "Aktif dengan kode redeem",
-    idrEstimate: "Sekitar Rp 16.000",
+    priceNote: "Aktif dengan kode promo",
+    idrEstimate: "Sekitar Rp 16.000 / bulan",
     weeklyQuotaLabel: "2 jam interview / minggu",
     description: "Untuk kandidat yang menjalani beberapa ronde interview setiap minggu.",
     features: [
@@ -57,8 +57,8 @@ export const PLANS: PlanDefinition[] = [
     id: "profesional",
     name: "Profesional",
     price: "$1.99",
-    priceNote: "Aktif dengan kode redeem",
-    idrEstimate: "Sekitar Rp 32.000",
+    priceNote: "Aktif dengan kode promo",
+    idrEstimate: "Sekitar Rp 32.000 / bulan",
     weeklyQuotaLabel: "Unlimited / Tanpa batas waktu",
     description: "Untuk simulasi intensif dan sesi panel panjang tanpa batas kuota.",
     features: [
@@ -186,6 +186,9 @@ export const SubscriptionView: React.FC<SubscriptionViewProps> = ({
                     <span className="font-mono text-3xl font-bold text-slate-900 tabular-nums">
                       {plan.price}
                     </span>
+                    {plan.id !== "basic" && (
+                      <span className="text-xs font-medium text-slate-500">/ bulan</span>
+                    )}
                     <span className="text-xs text-slate-500">{plan.priceNote}</span>
                   </div>
                   <p className="text-xs text-slate-500 mt-1">{plan.idrEstimate}</p>

@@ -363,7 +363,10 @@ export const HelpView: React.FC<HelpViewProps> = ({
                   <p className="text-xs text-slate-500">{plan.weeklyQuotaLabel}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums">{plan.price}</p>
+                  <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                    {plan.price}
+                    {plan.id !== "basic" && <span className="font-sans font-normal text-slate-500"> / bulan</span>}
+                  </p>
                   <p className="text-[11px] text-slate-500">{plan.priceNote}</p>
                 </div>
               </div>
