@@ -43,7 +43,7 @@ import {
   UserAccountState,
 } from "./types/interview";
 
-const APP_VERSION = "1.0";
+const APP_VERSION = "1.2";
 
 type ActiveTab =
   | "teleprompter"
@@ -920,7 +920,6 @@ export default function App() {
         {activeTab === "pricing" && (
           <SubscriptionView
             currentPlan={accountState?.planTier ?? "basic"}
-            trialStartedAtMs={accountState?.trialStartedAtMs ?? Date.now()}
             weeklyUsedSeconds={accountState?.weeklyUsedSeconds ?? 0}
             onSelectPlan={handleSelectPlan}
           />
