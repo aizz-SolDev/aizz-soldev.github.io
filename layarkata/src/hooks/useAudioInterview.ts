@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { blobToBase64, streamInterviewAnswer } from "../lib/sseClient";
+import { tr } from "../lib/i18n";
 import {
   AppSettings,
   InterviewProfile,
@@ -49,8 +50,11 @@ export function useAudioInterview({
   const [currentQuestion, setCurrentQuestion] = useState("");
   const [currentAnswer, setCurrentAnswer] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [statusNote, setStatusNote] = useState<string>(
-    "Pilih sumber audio untuk mulai menangkap suara pewawancara."
+  const [statusNote, setStatusNote] = useState<string>(() =>
+    tr(
+      "Pilih sumber audio untuk mulai menangkap suara pewawancara.",
+      "Choose an audio source to start capturing the interviewer's voice."
+    )
   );
   const [availableMics, setAvailableMics] = useState<MediaDeviceInfo[]>([]);
 
@@ -144,7 +148,7 @@ export function useAudioInterview({
   const processRecordedBlob = useCallback(
     async (audioBlob: Blob, mimeType: string) => {
       if (audioBlob.size < 1200) {
-        setStatusNote("Potongan suara terlalu singkat. Kembali mendengarkan...");
+        setStatusNote(tr("Potongan suara terlalu singkat. Kembali mendengarkan...", "Audio clip too short. Listening again..."));
         if (streamRef.current) {
           startRecorderCycleRef.current?.();
         } else {
@@ -160,7 +164,7 @@ export function useAudioInterview({
       setErrorMessage(null);
       setCurrentAnswer("");
       setStageSync("transcribing");
-      setStatusNote("Mengenali pertanyaan pewawancara...");
+      setStatusNote(tr("Mengenali pertanyaan pewawancara...", "Recognizing the interviewer's question..."));
 
       try {
         const base64 = await blobToBase64(audioBlob);
@@ -179,10 +183,10 @@ export function useAudioInterview({
           onStatus: (serverStage) => {
             if (serverStage === "transcribing") {
               setStageSync("transcribing");
-              setStatusNote("Mengenali pertanyaan pewawancara...");
+              setStatusNote(tr("Mengenali pertanyaan pewawancara...", "Recognizing the interviewer's question..."));
             } else if (serverStage === "answering") {
               setStageSync("streaming-answer");
-              setStatusNote("Menyusun jawaban natural untuk teleprompter...");
+              setStatusNote(tr("Menyusun jawaban natural untuk teleprompter...", "Writing a natural answer for the teleprompter..."));
             }
           },
           onTranscript: (text) => {
@@ -193,7 +197,9 @@ export function useAudioInterview({
             setCurrentAnswer(streamedText);
           },
           onSilent: (msg) => {
-            setStatusNote(msg || "Tidak terdengar ucapan jelas. Tetap mendengarkan...");
+            setStatusNote(
+              msg || tr("Tidak terdengar ucapan jelas. Tetap mendengarkan...", "No clear speech heard. Still listening...")
+            );
             if (streamRef.current) {
               startRecorderCycleRef.current?.();
             } else {
@@ -205,7 +211,10 @@ export function useAudioInterview({
             setCurrentAnswer(answer);
             setStageSync("ready");
             setStatusNote(
-              "Jawaban siap dibaca. Klik 'Dengarkan Lagi' setelah Anda selesai menjawab."
+              tr(
+                "Jawaban siap dibaca. Klik 'Dengarkan Lagi' setelah Anda selesai menjawab.",
+                "Answer ready to read. Click 'Listen Again' after you finish answering."
+              )
             );
             onSaveQARef.current({
               id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -219,13 +228,16 @@ export function useAudioInterview({
           onError: (msg) => {
             setErrorMessage(msg);
             setStageSync("error");
-            setStatusNote("Pemrosesan terhenti. Anda bisa coba dengarkan lagi.");
+            setStatusNote(tr("Pemrosesan terhenti. Anda bisa coba dengarkan lagi.", "Processing stopped. You can try listening again."));
           },
         });
       } catch (err) {
         if ((err as Error)?.name === "AbortError") return;
         setErrorMessage(
-          "Koneksi terputus saat memproses audio. Pastikan server berjalan dan coba lagi."
+          tr(
+            "Koneksi terputus saat memproses audio. Pastikan server berjalan dan coba lagi.",
+            "The connection dropped while processing audio. Make sure the server is running and try again."
+          )
         );
         setStageSync("error");
       }
@@ -239,7 +251,7 @@ export function useAudioInterview({
 
     const audioOnlyStream = new MediaStream(stream.getAudioTracks());
     if (audioOnlyStream.getAudioTracks().length === 0) {
-      setErrorMessage("Track audio tidak ditemukan pada sumber yang dipilih.");
+      setErrorMessage(tr("Track audio tidak ditemukan pada sumber yang dipilih.", "No audio track was found on the selected source."));
       setStageSync("error");
       return;
     }
@@ -299,7 +311,7 @@ export function useAudioInterview({
     recorder.start(250);
     recorderRef.current = recorder;
     setStageSync("listening");
-    setStatusNote("Sedang mendengarkan suara pewawancara...");
+    setStatusNote(tr("Sedang mendengarkan suara pewawancara...", "Listening to the interviewer's voice..."));
   }, [processRecordedBlob, setStageSync, stopRecorderSilently]);
 
   useEffect(() => {
@@ -330,7 +342,7 @@ export function useAudioInterview({
     setSilenceProgress(0);
     setRecordingSeconds(0);
     setStageSync("idle");
-    setStatusNote("Sumber audio terputus. Hubungkan kembali untuk mulai mendengarkan.");
+    setStatusNote(tr("Sumber audio terputus. Hubungkan kembali untuk mulai mendengarkan.", "Audio source disconnected. Reconnect to start listening."));
   }, [setStageSync, stopRecorderSilently]);
 
   const runMeterLoop = useCallback(() => {
@@ -372,7 +384,7 @@ export function useAudioInterview({
             hasSpeechStartedRef.current = true;
             speechStartTimeRef.current = now;
             setStageSync("speech-detected");
-            setStatusNote("Pertanyaan terdeteksi... terus merekam.");
+            setStatusNote(tr("Pertanyaan terdeteksi... terus merekam.", "Question detected... still recording."));
           }
           lastSpeechTimeRef.current = now;
           setSilenceProgress(0);
@@ -455,7 +467,9 @@ export function useAudioInterview({
 
           stream = displayStream;
           const trackLabel = displayStream.getAudioTracks()[0]?.label;
-          label = trackLabel ? `Tab Audio (${trackLabel})` : "Audio Tab Browser";
+          label = trackLabel
+            ? `Tab Audio (${trackLabel})`
+            : tr("Audio Tab Browser", "Browser Tab Audio");
         } else {
           const selectedId = settingsRef.current.selectedMicDeviceId;
           const micStream = await navigator.mediaDevices.getUserMedia({
@@ -468,7 +482,9 @@ export function useAudioInterview({
           });
           stream = micStream;
           const trackLabel = micStream.getAudioTracks()[0]?.label;
-          label = trackLabel ? `Mikrofon (${trackLabel})` : "Mikrofon Perangkat";
+          label = trackLabel
+            ? `${tr("Mikrofon", "Microphone")} (${trackLabel})`
+            : tr("Mikrofon Perangkat", "Device Microphone");
           void refreshMics();
         }
 
@@ -505,7 +521,10 @@ export function useAudioInterview({
         const inIframe = typeof window !== "undefined" && window.self !== window.top;
         if (msg === "NO_TAB_AUDIO") {
           setErrorMessage(
-            "Audio tab tidak ikut dibagikan. Saat memilih tab Google Meet atau Zoom, pastikan kotak 'Share tab audio' / 'Bagikan audio tab' dicentang."
+            tr(
+              "Audio tab tidak ikut dibagikan. Saat memilih tab Google Meet atau Zoom, pastikan kotak 'Share tab audio' / 'Bagikan audio tab' dicentang.",
+              "Tab audio was not shared. When you pick the Google Meet or Zoom tab, make sure the 'Share tab audio' box is ticked."
+            )
           );
         } else if (
           mode === "tab" &&
@@ -514,17 +533,29 @@ export function useAudioInterview({
             (inIframe && msg.includes("NotAllowedError")))
         ) {
           setErrorMessage(
-            "Berbagi Audio Tab dibatasi oleh bingkai pratinjau. Klik 'Buka di Tab Baru' di bawah untuk memilih tab Google Meet/Zoom/Teams langsung, atau pilih mode Mikrofon."
+            tr(
+              "Berbagi Audio Tab dibatasi oleh bingkai pratinjau. Klik 'Buka di Tab Baru' di bawah untuk memilih tab Google Meet/Zoom/Teams langsung, atau pilih mode Mikrofon.",
+              "Tab audio sharing is blocked inside the preview frame. Click 'Open in New Tab' below to pick your Google Meet/Zoom/Teams tab directly, or use Microphone mode."
+            )
           );
         } else if (msg.includes("Permission denied") || msg.includes("NotAllowedError")) {
           setErrorMessage(
             mode === "tab"
-              ? "Pemilihan tab dibatalkan atau izin berbagi audio tidak diberikan."
-              : "Izin mikrofon ditolak browser. Aktifkan izin mikrofon di bilah alamat browser lalu coba lagi."
+              ? tr(
+                  "Pemilihan tab dibatalkan atau izin berbagi audio tidak diberikan.",
+                  "Tab selection was cancelled or audio sharing permission was not granted."
+                )
+              : tr(
+                  "Izin mikrofon ditolak browser. Aktifkan izin mikrofon di bilah alamat browser lalu coba lagi.",
+                  "The browser denied microphone permission. Enable it in the address bar, then try again."
+                )
           );
         } else {
           setErrorMessage(
-            "Tidak dapat mengakses sumber audio. Periksa perangkat Anda atau coba buka di tab browser baru."
+            tr(
+              "Tidak dapat mengakses sumber audio. Periksa perangkat Anda atau coba buka di tab browser baru.",
+              "Could not access the audio source. Check your device or try opening the app in a new browser tab."
+            )
           );
         }
         setStageSync("error");
@@ -538,7 +569,7 @@ export function useAudioInterview({
     if (rec && rec.state === "recording") {
       if (!hasSpeechStartedRef.current) {
         setStatusNote(
-          "Belum terdengar suara pertanyaan. Tetap mendengarkan..."
+          tr("Belum terdengar suara pertanyaan. Tetap mendengarkan...", "No question heard yet. Still listening...")
         );
         return;
       }
@@ -548,7 +579,9 @@ export function useAudioInterview({
       }
       rec.stop();
     } else if (!isStreamConnected) {
-      setErrorMessage("Hubungkan audio terlebih dahulu sebelum memproses suara.");
+      setErrorMessage(
+        tr("Hubungkan audio terlebih dahulu sebelum memproses suara.", "Connect audio first before processing speech.")
+      );
     }
   }, [isStreamConnected]);
 
@@ -575,7 +608,7 @@ export function useAudioInterview({
     ) {
       stopRecorderSilently();
       setStageSync("paused");
-      setStatusNote("Pendengaran dijeda sementara.");
+      setStatusNote(tr("Pendengaran dijeda sementara.", "Listening is paused for now."));
     }
   }, [isStreamConnected, setStageSync, startRecorderCycle, stopRecorderSilently]);
 
@@ -593,7 +626,7 @@ export function useAudioInterview({
       setCurrentQuestion(trimmed);
       setCurrentAnswer("");
       setStageSync("streaming-answer");
-      setStatusNote("Menyusun jawaban natural untuk teleprompter...");
+      setStatusNote(tr("Menyusun jawaban natural untuk teleprompter...", "Writing a natural answer for the teleprompter..."));
 
       try {
         let streamedText = "";
@@ -615,7 +648,10 @@ export function useAudioInterview({
             setCurrentAnswer(answer);
             setStageSync("ready");
             setStatusNote(
-              "Jawaban siap dibaca. Klik 'Dengarkan Lagi' untuk kembali menangkap suara."
+              tr(
+                "Jawaban siap dibaca. Klik 'Dengarkan Lagi' untuk kembali menangkap suara.",
+                "Answer ready to read. Click 'Listen Again' to start capturing audio again."
+              )
             );
             onSaveQARef.current({
               id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -633,7 +669,7 @@ export function useAudioInterview({
         });
       } catch (err) {
         if ((err as Error)?.name === "AbortError") return;
-        setErrorMessage("Gagal memproses pertanyaan. Silakan coba lagi.");
+        setErrorMessage(tr("Gagal memproses pertanyaan. Silakan coba lagi.", "Failed to process the question. Please try again."));
         setStageSync("error");
       }
     },

@@ -18,6 +18,7 @@ import {
   PracticeRole,
 } from "../types/interview";
 import { PracticeAction, requestPractice } from "../lib/practiceClient";
+import { useI18n } from "../lib/i18n";
 
 interface PracticeInterviewViewProps {
   planTier: PlanTier;
@@ -25,36 +26,68 @@ interface PracticeInterviewViewProps {
   onOpenPricing: () => void;
 }
 
-const ROLE_OPTIONS: Array<{
-  id: PracticeRole;
-  title: string;
-  focus: string;
-  icon: typeof Users;
-}> = [
-  {
-    id: "hr",
-    title: "HR / Recruiter",
-    focus: "Perkenalan diri, pengalaman kerja, budaya kerja, motivasi, dan ekspektasi.",
-    icon: Users,
+const TEXT = {
+  id: {
+    roles: {
+      hr: { title: "HR / Recruiter", focus: "Perkenalan diri, pengalaman kerja, budaya kerja, motivasi, dan ekspektasi." },
+      user: { title: "User / Hiring Manager", focus: "Keahlian teknis, studi kasus, dan pengalaman proyek sesuai profil CV aktif." },
+      bod: { title: "BOD / Direksi", focus: "Pola pikir strategis, kepemimpinan, pengambilan keputusan, dan dampak bisnis." },
+    },
+    languages: { id: "Bahasa Indonesia", en: "Bahasa Inggris" },
+    basicTitle: "Latihan Interview AI",
+    basicBody:
+      "Simulasi wawancara dengan AI sebagai pewawancara HR, User, atau BOD. Setiap jawaban Anda ditanggapi dengan pertanyaan lanjutan, lalu diakhiri dengan evaluasi. Fitur ini tersedia di paket Go dan Profesional.",
+    basicCta: "Lihat Paket Go & Profesional",
+    greeting: "Halo! Simulasi wawancara apa yang ingin kamu lakukan hari ini?",
+    setupBody: (profileName: string | null) =>
+      `AI berperan sebagai pewawancara. Pertanyaan disesuaikan dengan profil CV aktif${profileName ? `: ${profileName}` : ""}.`,
+    pickInterviewer: "Pilih pewawancara",
+    practiceLang: "Bahasa latihan",
+    start: "Mulai Sesi Latihan",
+    headerTitle: "Latihan Interview AI",
+    evaluate: "Akhiri & Evaluasi Latihan",
+    restartTitle: "Mulai ulang dari awal",
+    thinking: "Pewawancara sedang menyusun respons...",
+    evalTitle: "Hasil Evaluasi",
+    stopRec: "Berhenti merekam",
+    speakAnswer: "Jawab dengan suara",
+    placeholder: "Ketik jawaban Anda di sini. Enter untuk kirim, Shift+Enter untuk baris baru.",
+    send: "Kirim",
+    genericError: "Terjadi kendala saat memproses simulasi.",
   },
-  {
-    id: "user",
-    title: "User / Hiring Manager",
-    focus: "Keahlian teknis, studi kasus, dan pengalaman proyek sesuai profil CV aktif.",
-    icon: Briefcase,
+  en: {
+    roles: {
+      hr: { title: "HR / Recruiter", focus: "Self-introduction, work experience, work culture, motivation, and expectations." },
+      user: { title: "User / Hiring Manager", focus: "Technical skills, case studies, and project experience matching your active CV profile." },
+      bod: { title: "BOD / Executive Board", focus: "Strategic thinking, leadership, decision-making, and business impact." },
+    },
+    languages: { id: "Indonesian", en: "English" },
+    basicTitle: "AI Interview Practice",
+    basicBody:
+      "Mock interviews with AI as an HR, User, or BOD interviewer. Each answer you give is followed by a follow-up question, and the session ends with an evaluation. This feature is available in the Go and Professional plans.",
+    basicCta: "See the Go & Professional Plans",
+    greeting: "Hi! Which mock interview would you like to do today?",
+    setupBody: (profileName: string | null) =>
+      `The AI plays the interviewer. Questions are tailored to the active CV profile${profileName ? `: ${profileName}` : ""}.`,
+    pickInterviewer: "Choose an interviewer",
+    practiceLang: "Practice language",
+    start: "Start Practice Session",
+    headerTitle: "AI Interview Practice",
+    evaluate: "End & Evaluate Practice",
+    restartTitle: "Start over from the beginning",
+    thinking: "The interviewer is preparing a response...",
+    evalTitle: "Evaluation Result",
+    stopRec: "Stop recording",
+    speakAnswer: "Answer by voice",
+    placeholder: "Type your answer here. Enter to send, Shift+Enter for a new line.",
+    send: "Send",
+    genericError: "Something went wrong while processing the simulation.",
   },
-  {
-    id: "bod",
-    title: "BOD / Direksi",
-    focus: "Pola pikir strategis, kepemimpinan, pengambilan keputusan, dan dampak bisnis.",
-    icon: Building2,
-  },
-];
+} as const;
 
-const LANGUAGE_OPTIONS: Array<{ id: PracticeLanguage; label: string }> = [
-  { id: "id", label: "Bahasa Indonesia" },
-  { id: "en", label: "Bahasa Inggris" },
-];
+const ROLE_IDS: PracticeRole[] = ["hr", "user", "bod"];
+const ROLE_ICONS: Record<PracticeRole, typeof Users> = { hr: Users, user: Briefcase, bod: Building2 };
+const LANGUAGE_IDS: PracticeLanguage[] = ["id", "en"];
 
 // Tipe minimal untuk Web Speech API, karena tidak semua browser menyediakannya di lib TypeScript.
 interface SpeechRecognitionLike {
@@ -81,6 +114,8 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
   activeProfile,
   onOpenPricing,
 }) => {
+  const { lang } = useI18n();
+  const tx = TEXT[lang];
   const [role, setRole] = useState<PracticeRole>("hr");
   const [language, setLanguage] = useState<PracticeLanguage>("id");
   const [phase, setPhase] = useState<"setup" | "chat">("setup");
@@ -111,21 +146,14 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
           <Lock className="w-5 h-5 text-slate-500" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-lg font-semibold text-slate-900">
-            Latihan Interview AI
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Simulasi wawancara dengan AI sebagai pewawancara HR, User, atau BOD.
-            Setiap jawaban Anda ditanggapi dengan pertanyaan lanjutan, lalu
-            diakhiri dengan evaluasi. Fitur ini tersedia di paket Go dan
-            Profesional.
-          </p>
+          <h2 className="text-lg font-semibold text-slate-900">{tx.basicTitle}</h2>
+          <p className="text-sm text-slate-600 leading-relaxed">{tx.basicBody}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-          {ROLE_OPTIONS.map((opt) => (
-            <div key={opt.id} className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-              <p className="text-xs font-semibold text-slate-900">{opt.title}</p>
-              <p className="text-[11px] text-slate-500 leading-snug">{opt.focus}</p>
+          {ROLE_IDS.map((id) => (
+            <div key={id} className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+              <p className="text-xs font-semibold text-slate-900">{tx.roles[id].title}</p>
+              <p className="text-[11px] text-slate-500 leading-snug">{tx.roles[id].focus}</p>
             </div>
           ))}
         </div>
@@ -134,7 +162,7 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
           onClick={onOpenPricing}
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors whitespace-nowrap"
         >
-          <span>Lihat Paket Go & Profesional</span>
+          <span>{tx.basicCta}</span>
         </button>
       </div>
     );
@@ -152,7 +180,7 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
         messages: history,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kendala saat memproses simulasi.");
+      setError(err instanceof Error ? err.message : tx.genericError);
       return null;
     } finally {
       setBusy(false);
@@ -225,38 +253,33 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
         <div className="space-y-2">
           <p className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Latihan Interview AI</span>
+            <span>{tx.basicTitle}</span>
           </p>
-          <h2 className="text-xl font-semibold text-slate-900">
-            Halo! Simulasi wawancara apa yang ingin kamu lakukan hari ini?
-          </h2>
+          <h2 className="text-xl font-semibold text-slate-900">{tx.greeting}</h2>
           <p className="text-sm text-slate-500 leading-relaxed">
-            AI berperan sebagai pewawancara. Pertanyaan disesuaikan dengan profil CV aktif
-            {activeProfile ? `: ${activeProfile.name}` : ""}.
+            {tx.setupBody(activeProfile ? activeProfile.name : null)}
           </p>
         </div>
 
         <div className="space-y-2.5">
-          <span className="block text-xs font-medium text-slate-700">Pilih pewawancara</span>
+          <span className="block text-xs font-medium text-slate-700">{tx.pickInterviewer}</span>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {ROLE_OPTIONS.map((opt) => {
-              const Icon = opt.icon;
-              const selected = role === opt.id;
+            {ROLE_IDS.map((id) => {
+              const Icon = ROLE_ICONS[id];
+              const selected = role === id;
               return (
                 <button
-                  key={opt.id}
+                  key={id}
                   type="button"
-                  onClick={() => setRole(opt.id)}
+                  onClick={() => setRole(id)}
                   aria-pressed={selected}
                   className={`text-left p-4 rounded-xl border transition-colors space-y-2 ${
-                    selected
-                      ? "border-blue-600 bg-blue-50/70"
-                      : "border-slate-200 hover:bg-slate-50"
+                    selected ? "border-blue-600 bg-blue-50/70" : "border-slate-200 hover:bg-slate-50"
                   }`}
                 >
                   <Icon className={`w-4 h-4 ${selected ? "text-blue-700" : "text-slate-500"}`} />
-                  <p className="text-sm font-semibold text-slate-900">{opt.title}</p>
-                  <p className="text-xs text-slate-500 leading-relaxed">{opt.focus}</p>
+                  <p className="text-sm font-semibold text-slate-900">{tx.roles[id].title}</p>
+                  <p className="text-xs text-slate-500 leading-relaxed">{tx.roles[id].focus}</p>
                 </button>
               );
             })}
@@ -264,20 +287,18 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
         </div>
 
         <div className="space-y-2.5">
-          <span className="block text-xs font-medium text-slate-700">Bahasa latihan</span>
+          <span className="block text-xs font-medium text-slate-700">{tx.practiceLang}</span>
           <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg max-w-sm">
-            {LANGUAGE_OPTIONS.map((opt) => (
+            {LANGUAGE_IDS.map((id) => (
               <button
-                key={opt.id}
+                key={id}
                 type="button"
-                onClick={() => setLanguage(opt.id)}
+                onClick={() => setLanguage(id)}
                 className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  language === opt.id
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                  language === id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                {opt.label}
+                {tx.languages[id]}
               </button>
             ))}
           </div>
@@ -289,7 +310,7 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
             onClick={() => void handleStart()}
             className="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors whitespace-nowrap"
           >
-            Mulai Sesi Latihan
+            {tx.start}
           </button>
         </div>
       </div>
@@ -300,12 +321,8 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
     <div className="bg-white border border-slate-200 rounded-xl flex flex-col max-w-3xl mx-auto h-[min(72vh,640px)]">
       <div className="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-900 truncate">
-            {ROLE_OPTIONS.find((r) => r.id === role)?.title}
-          </p>
-          <p className="text-xs text-slate-500">
-            {LANGUAGE_OPTIONS.find((l) => l.id === language)?.label}
-          </p>
+          <p className="text-sm font-semibold text-slate-900 truncate">{tx.roles[role].title}</p>
+          <p className="text-xs text-slate-500">{tx.languages[language]}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <button
@@ -314,12 +331,12 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
             disabled={busy || messages.length === 0}
             className="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 disabled:opacity-50 text-xs font-medium text-slate-700 whitespace-nowrap"
           >
-            Akhiri & Evaluasi Latihan
+            {tx.evaluate}
           </button>
           <button
             type="button"
             onClick={handleReset}
-            title="Mulai ulang dari awal"
+            title={tx.restartTitle}
             className="p-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-600"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -329,15 +346,10 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
 
       <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
         {messages.map((msg, idx) => (
-          <div
-            key={idx}
-            className={`flex ${msg.role === "candidate" ? "justify-end" : "justify-start"}`}
-          >
+          <div key={idx} className={`flex ${msg.role === "candidate" ? "justify-end" : "justify-start"}`}>
             <div
               className={`max-w-[85%] px-3.5 py-2.5 rounded-xl text-sm leading-relaxed whitespace-pre-line ${
-                msg.role === "candidate"
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-100 text-slate-900"
+                msg.role === "candidate" ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-900"
               }`}
             >
               {msg.text}
@@ -345,22 +357,16 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
           </div>
         ))}
 
-        {busy && (
-          <p className="text-xs text-slate-500 italic">Pewawancara sedang menyusun respons...</p>
-        )}
+        {busy && <p className="text-xs text-slate-500 italic">{tx.thinking}</p>}
 
         {evaluation && (
           <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
-            <p className="text-sm font-semibold text-emerald-900">Hasil Evaluasi</p>
-            <p className="text-sm text-emerald-900 leading-relaxed whitespace-pre-line">
-              {evaluation}
-            </p>
+            <p className="text-sm font-semibold text-emerald-900">{tx.evalTitle}</p>
+            <p className="text-sm text-emerald-900 leading-relaxed whitespace-pre-line">{evaluation}</p>
           </div>
         )}
 
-        {error && (
-          <p className="text-xs font-medium text-red-600">{error}</p>
-        )}
+        {error && <p className="text-xs font-medium text-red-600">{error}</p>}
         <div ref={chatEndRef} />
       </div>
 
@@ -370,11 +376,9 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
             type="button"
             onClick={toggleListening}
             disabled={busy}
-            title={listening ? "Berhenti merekam" : "Jawab dengan suara"}
+            title={listening ? tx.stopRec : tx.speakAnswer}
             className={`p-2.5 rounded-lg border transition-colors shrink-0 ${
-              listening
-                ? "border-red-300 bg-red-50 text-red-600"
-                : "border-slate-300 text-slate-600 hover:bg-slate-50"
+              listening ? "border-red-300 bg-red-50 text-red-600" : "border-slate-300 text-slate-600 hover:bg-slate-50"
             }`}
           >
             {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -391,7 +395,7 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
             }
           }}
           disabled={busy}
-          placeholder="Ketik jawaban Anda di sini. Enter untuk kirim, Shift+Enter untuk baris baru."
+          placeholder={tx.placeholder}
           className="flex-1 px-3.5 py-2 text-sm border border-slate-300 rounded-lg text-slate-900 leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 disabled:opacity-60"
         />
         <button
@@ -401,7 +405,7 @@ export const PracticeInterviewView: React.FC<PracticeInterviewViewProps> = ({
           className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
         >
           <Send className="w-3.5 h-3.5" />
-          <span>Kirim</span>
+          <span>{tx.send}</span>
         </button>
       </div>
     </div>

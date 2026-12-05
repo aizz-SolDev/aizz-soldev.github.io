@@ -49,10 +49,36 @@ const DICT: Record<Lang, Record<string, string>> = {
     "login.errorGeneric": "Gagal masuk dengan Google. Silakan coba beberapa saat lagi.",
     "legal.title": "Syarat & Ketentuan dan Kebijakan Privasi",
     "common.close": "Tutup",
+    "app.loading": "Menyiapkan sesi LayarKata...",
+    "app.navLabel": "Navigasi utama",
+    "app.closeNotice": "Tutup pemberitahuan",
+    "app.dragTitle": "Geser posisi teleprompter",
+    "app.pipTitle": "LayarKata — Teleprompter Mengambang",
+    "app.pipFallback": "Mode jendela selalu-di-atas browser dibatasi di bingkai pratinjau, dialihkan ke mode teleprompter tengah-atas layar.",
+    "app.pipUnsupported": "Browser ini menggunakan mode teleprompter mengambang di tengah atas layar.",
+    "app.openNewTabPopup": "Buka di Tab Baru untuk Pop-up Selalu-di-Atas",
+    "app.sampleQuestion": "Oke, menurutmu apa aja sih perhitungan di time study ini?",
+    "app.pipActiveTitle": "Teleprompter sedang aktif di jendela mengambang",
+    "app.pipActiveBody":
+      "Geser jendela teleprompter ke tengah atas layar tepat di bawah kamera webcam Anda agar kontak mata tetap terjaga selama panggilan berlangsung.",
+    "app.backToWorkspace": "Kembalikan ke Workspace Utama",
   },
   en: {
     "legal.title": "Terms of Service & Privacy Policy",
     "common.close": "Close",
+    "app.loading": "Preparing your LayarKata session...",
+    "app.navLabel": "Main navigation",
+    "app.closeNotice": "Close notice",
+    "app.dragTitle": "Drag to move the teleprompter",
+    "app.pipTitle": "LayarKata — Floating Teleprompter",
+    "app.pipFallback": "Always-on-top browser windows are restricted inside the preview frame, so the app switched to a teleprompter placed at the top center of the screen.",
+    "app.pipUnsupported": "This browser uses a floating teleprompter placed at the top center of the screen.",
+    "app.openNewTabPopup": "Open in a New Tab for an Always-on-Top Pop-up",
+    "app.sampleQuestion": "Okay, what calculations do you think are involved in this time study?",
+    "app.pipActiveTitle": "The teleprompter is active in the floating window",
+    "app.pipActiveBody":
+      "Move the teleprompter window to the top center of your screen, right below your webcam, so you keep eye contact throughout the call.",
+    "app.backToWorkspace": "Return to Main Workspace",
     "nav.start": "Start",
     "nav.profiles": "CV Profiles",
     "nav.practice": "Practice",
@@ -160,6 +186,11 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 };
+
+// Untuk kode non-React (hook status audio, klien API). Membaca bahasa aktif dari <html lang>.
+export function tr(id: string, en: string): string {
+  return typeof document !== "undefined" && document.documentElement.lang === "en" ? en : id;
+}
 
 export function useI18n(): I18nValue {
   const ctx = useContext(I18nContext);

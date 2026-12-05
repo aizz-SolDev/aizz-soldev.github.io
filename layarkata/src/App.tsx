@@ -613,7 +613,7 @@ export default function App() {
             pipWin.document.head.appendChild(node.cloneNode(true));
           });
 
-        pipWin.document.title = "LayarKata — Teleprompter Mengambang";
+        pipWin.document.title = t("app.pipTitle");
         pipWin.document.body.style.margin = "0";
         pipWin.document.body.style.backgroundColor = "#0B0F17";
         pipWin.document.body.style.overflow = "hidden";
@@ -632,19 +632,15 @@ export default function App() {
         setPipContainer(mount);
         return;
       } catch {
-        setFloatingNotice(
-          "Mode jendela selalu-di-atas browser dibatasi di bingkai pratinjau, dialihkan ke mode teleprompter tengah-atas layar."
-        );
+        setFloatingNotice(t("app.pipFallback"));
       }
     } else {
-      setFloatingNotice(
-        "Browser ini menggunakan mode teleprompter mengambang di tengah atas layar."
-      );
+      setFloatingNotice(t("app.pipUnsupported"));
     }
 
     setDragOffset({ x: 0, y: 0 });
     setIsInlineFloatingOpen(true);
-  }, [closeFloatingTeleprompter, isInlineFloatingOpen, pipContainer]);
+  }, [closeFloatingTeleprompter, isInlineFloatingOpen, pipContainer, t]);
 
   useEffect(() => {
     return () => {
@@ -656,10 +652,8 @@ export default function App() {
 
   const handleTestSample = useCallback(() => {
     setLoadedHistoryPreview(null);
-    void audio.submitManualQuestion(
-      "Oke, menurutmu apa aja sih perhitungan di time study ini?"
-    );
-  }, [audio]);
+    void audio.submitManualQuestion(t("app.sampleQuestion"));
+  }, [audio, t]);
 
   const handleListenAgainWithClear = useCallback(() => {
     setLoadedHistoryPreview(null);
@@ -677,7 +671,7 @@ export default function App() {
   if (!authReady) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
-        <p className="text-sm text-slate-600">Menyiapkan sesi LayarKata...</p>
+        <p className="text-sm text-slate-600">{t("app.loading")}</p>
       </div>
     );
   }
@@ -772,7 +766,7 @@ export default function App() {
 
           {/* Zone 2: 5 Concise Single-Line Nav Links */}
           <nav
-            aria-label="Navigasi utama"
+            aria-label={t("app.navLabel")}
             className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium h-full"
           >
             {navItems.map((nav) => {
@@ -848,14 +842,14 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="font-medium text-blue-700 hover:underline whitespace-nowrap"
               >
-                Buka di Tab Baru untuk Pop-up Selalu-di-Atas
+                {t("app.openNewTabPopup")}
               </a>
             </div>
             <button
               type="button"
               onClick={() => setFloatingNotice(null)}
               className="text-slate-500 hover:text-slate-900 shrink-0"
-              aria-label="Tutup pemberitahuan"
+              aria-label={t("app.closeNotice")}
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -891,20 +885,14 @@ export default function App() {
             <div className="lg:col-span-8">
               {pipContainer ? (
                 <div className="h-full min-h-[540px] rounded-xl border border-slate-200 bg-white flex flex-col items-center justify-center p-8 text-center">
-                  <p className="text-base font-semibold text-slate-900 mb-2">
-                    Teleprompter sedang aktif di jendela mengambang
-                  </p>
-                  <p className="text-sm text-slate-500 max-w-md leading-relaxed mb-5">
-                    Geser jendela teleprompter ke tengah atas layar tepat di
-                    bawah kamera webcam Anda agar kontak mata tetap terjaga
-                    selama panggilan berlangsung.
-                  </p>
+                  <p className="text-base font-semibold text-slate-900 mb-2">{t("app.pipActiveTitle")}</p>
+                  <p className="text-sm text-slate-500 max-w-md leading-relaxed mb-5">{t("app.pipActiveBody")}</p>
                   <button
                     type="button"
                     onClick={closeFloatingTeleprompter}
                     className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium transition-colors"
                   >
-                    Kembalikan ke Workspace Utama
+                    {t("app.backToWorkspace")}
                   </button>
                 </div>
               ) : (
@@ -984,7 +972,7 @@ export default function App() {
             onPointerDown={handleOverlayDragStart}
             onPointerMove={handleOverlayDragMove}
             onPointerUp={handleOverlayDragEnd}
-            title="Geser posisi teleprompter"
+            title={t("app.dragTitle")}
             className="h-full w-full cursor-move"
           >
             {teleprompterElement(true)}

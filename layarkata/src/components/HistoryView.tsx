@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Check, Copy, Search, Trash2 } from "lucide-react";
 import { SessionQAItem } from "../types/interview";
+import { Lang, useI18n } from "../lib/i18n";
 
 interface HistoryViewProps {
   history: SessionQAItem[];
@@ -9,12 +10,55 @@ interface HistoryViewProps {
   onClearAll: () => void;
 }
 
+const TEXT = {
+  id: {
+    search: "Cari pertanyaan atau isi jawaban...",
+    all: "Semua",
+    indonesian: "Indonesia",
+    english: "Inggris",
+    clearAll: "Bersihkan Semua",
+    emptyTitle: "Belum ada riwayat tanya-jawab",
+    emptyBody:
+      "Setiap pertanyaan pewawancara yang berhasil diproses akan otomatis tersimpan di browser Anda untuk bahan evaluasi setelah sesi selesai.",
+    noMatch: "Tidak ada riwayat yang cocok dengan kata kunci pencarian Anda.",
+    langEn: "Bahasa Inggris",
+    langId: "Bahasa Indonesia",
+    openPrompter: "Buka di Teleprompter",
+    copied: "Tersalin",
+    copy: "Salin",
+    deleteEntry: "Hapus entri",
+    question: "Pertanyaan",
+    answer: "Jawaban",
+  },
+  en: {
+    search: "Search questions or answer text...",
+    all: "All",
+    indonesian: "Indonesian",
+    english: "English",
+    clearAll: "Clear All",
+    emptyTitle: "No question history yet",
+    emptyBody:
+      "Every interviewer question that is processed successfully is saved automatically in your browser for review after the session.",
+    noMatch: "No history matches your search keywords.",
+    langEn: "English",
+    langId: "Indonesian",
+    openPrompter: "Open in Teleprompter",
+    copied: "Copied",
+    copy: "Copy",
+    deleteEntry: "Delete entry",
+    question: "Question",
+    answer: "Answer",
+  },
+} as const;
+
 export const HistoryView: React.FC<HistoryViewProps> = ({
   history,
   onLoadToPrompter,
   onDeleteItem,
   onClearAll,
 }) => {
+  const { lang } = useI18n();
+  const tx = TEXT[lang];
   const [query, setQuery] = useState("");
   const [langFilter, setLangFilter] = useState<"all" | "id" | "en">("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -35,18 +79,18 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
   }, [history, query, langFilter]);
 
   const handleCopy = async (item: SessionQAItem) => {
-    const content = `Pertanyaan: ${item.questionTranscript}\n\nJawaban:\n${item.answerText}`;
+    const content = `${tx.question}: ${item.questionTranscript}\n\n${tx.answer}:\n${item.answerText}`;
     try {
       await navigator.clipboard.writeText(content);
       setCopiedId(item.id);
       window.setTimeout(() => setCopiedId(null), 1800);
     } catch {
-      // Ignore clipboard failure
+      // Abaikan kegagalan clipboard
     }
   };
 
-  const formatTime = (ts: number) => {
-    return new Intl.DateTimeFormat("id-ID", {
+  const formatTime = (ts: number, l: Lang) => {
+    return new Intl.DateTimeFormat(l === "en" ? "en-US" : "id-ID", {
       day: "2-digit",
       month: "short",
       hour: "2-digit",
@@ -65,7 +109,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cari pertanyaan atau isi jawaban..."
+              placeholder={tx.search}
               className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
             />
           </div>
@@ -73,9 +117,9 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
             {(
               [
-                { id: "all", label: "Semua" },
-                { id: "id", label: "Indonesia" },
-                { id: "en", label: "Inggris" },
+                { id: "all", label: tx.all },
+                { id: "id", label: tx.indonesian },
+                { id: "en", label: tx.english },
               ] as const
             ).map((tab) => (
               <button
@@ -101,7 +145,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-xs font-medium text-slate-600 transition-colors whitespace-nowrap shrink-0"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            <span>Bersihkan Semua</span>
+            <span>{tx.clearAll}</span>
           </button>
         )}
       </div>
@@ -109,19 +153,12 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
       {/* List */}
       {history.length === 0 ? (
         <div className="py-16 px-6 text-center max-w-md mx-auto">
-          <p className="text-sm font-semibold text-slate-900 mb-1">
-            Belum ada riwayat tanya-jawab
-          </p>
-          <p className="text-sm text-slate-500 leading-relaxed">
-            Setiap pertanyaan pewawancara yang berhasil diproses akan otomatis
-            tersimpan di browser Anda untuk bahan evaluasi setelah sesi selesai.
-          </p>
+          <p className="text-sm font-semibold text-slate-900 mb-1">{tx.emptyTitle}</p>
+          <p className="text-sm text-slate-500 leading-relaxed">{tx.emptyBody}</p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="py-14 px-6 text-center">
-          <p className="text-sm text-slate-500">
-            Tidak ada riwayat yang cocok dengan kata kunci pencarian Anda.
-          </p>
+          <p className="text-sm text-slate-500">{tx.noMatch}</p>
         </div>
       ) : (
         <div className="divide-y divide-slate-200">
@@ -129,15 +166,9 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
             <div key={item.id} className="p-5 space-y-3 hover:bg-slate-50/50">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <span className="font-mono tabular-nums">
-                    {formatTime(item.timestamp)}
-                  </span>
+                  <span className="font-mono tabular-nums">{formatTime(item.timestamp, lang)}</span>
                   <span aria-hidden="true">·</span>
-                  <span>
-                    {item.detectedLanguage === "en"
-                      ? "Bahasa Inggris"
-                      : "Bahasa Indonesia"}
-                  </span>
+                  <span>{item.detectedLanguage === "en" ? tx.langEn : tx.langId}</span>
                   <span aria-hidden="true">·</span>
                   <span>{item.profileName}</span>
                 </div>
@@ -148,7 +179,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                     onClick={() => onLoadToPrompter(item)}
                     className="px-2.5 py-1 rounded-md border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 transition-colors whitespace-nowrap"
                   >
-                    Buka di Teleprompter
+                    {tx.openPrompter}
                   </button>
                   <button
                     type="button"
@@ -158,19 +189,19 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                     {copiedId === item.id ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Tersalin</span>
+                        <span>{tx.copied}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Salin</span>
+                        <span>{tx.copy}</span>
                       </>
                     )}
                   </button>
                   <button
                     type="button"
                     onClick={() => onDeleteItem(item.id)}
-                    title="Hapus entri"
+                    title={tx.deleteEntry}
                     className="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -178,13 +209,9 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                 </div>
               </div>
 
-              <p className="text-sm font-semibold text-slate-900 leading-snug">
-                {item.questionTranscript}
-              </p>
+              <p className="text-sm font-semibold text-slate-900 leading-snug">{item.questionTranscript}</p>
 
-              <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
-                {item.answerText}
-              </p>
+              <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{item.answerText}</p>
             </div>
           ))}
         </div>

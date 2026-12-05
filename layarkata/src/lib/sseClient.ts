@@ -1,5 +1,6 @@
 import { InterviewProfile, ResponseSpeedMode } from "../types/interview";
 import { auth } from "./firebase";
+import { tr } from "./i18n";
 
 export interface StreamInterviewParams {
   audioBase64?: string;
@@ -29,7 +30,7 @@ export function blobToBase64(blob: Blob): Promise<string> {
       const commaIndex = result.indexOf(",");
       resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
     };
-    reader.onerror = () => reject(new Error("Gagal membaca rekaman audio."));
+    reader.onerror = () => reject(new Error(tr("Gagal membaca rekaman audio.", "Failed to read the audio recording.")));
     reader.readAsDataURL(blob);
   });
 }
@@ -39,7 +40,7 @@ export async function streamInterviewAnswer(
 ): Promise<void> {
   const user = auth.currentUser;
   if (!user) {
-    params.onError?.("Silakan masuk dengan Google untuk menggunakan fitur AI.");
+    params.onError?.(tr("Silakan masuk dengan Google untuk menggunakan fitur AI.", "Please sign in with Google to use the AI features."));
     return;
   }
   const idToken = await user.getIdToken();
@@ -63,7 +64,10 @@ export async function streamInterviewAnswer(
 
   if (!response.ok || !response.body) {
     params.onError?.(
-      "Gagal terhubung ke server AI. Pastikan koneksi internet stabil dan coba lagi."
+      tr(
+        "Gagal terhubung ke server AI. Pastikan koneksi internet stabil dan coba lagi.",
+        "Could not connect to the AI server. Make sure your internet connection is stable and try again."
+      )
     );
     return;
   }
@@ -107,7 +111,7 @@ export async function streamInterviewAnswer(
         });
       } else if (eventName === "error") {
         params.onError?.(
-          String(payload.message ?? "Terjadi kesalahan saat memproses jawaban.")
+          String(payload.message ?? tr("Terjadi kesalahan saat memproses jawaban.", "An error occurred while processing the answer."))
         );
       }
     } catch {
