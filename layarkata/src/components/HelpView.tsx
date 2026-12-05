@@ -44,9 +44,40 @@ const FAQ_ITEMS = [
     q: "Format file CV apa saja yang bisa dibaca otomatis oleh AI?",
     a: "Anda dapat mengunggah CV berformat PDF, gambar (PNG/JPG/WEBP), atau teks (.txt/.md) dengan ukuran maksimal 10 MB melalui tab Profil CV.",
   },
+  {
+    q: "Apakah CV dan data saya aman?",
+    a: "CV, profil, dan riwayat sesi disimpan di akun Google Anda dan hanya dipakai untuk menjalankan layanan. Data tidak dijual kepada pihak ketiga. Detail lengkapnya ada di Kebijakan Privasi di bawah.",
+  },
+  {
+    q: "Apakah jawaban AI selalu benar?",
+    a: "Tidak selalu. Jawaban AI adalah bahan referensi, bukan jaminan hasil wawancara. Baca ulang, sesuaikan dengan pengalaman Anda sendiri, dan jangan membacanya mentah-mentah tanpa memahami isinya.",
+  },
 ];
 
-const DEVELOPER_EMAIL = "diofaizrizqullah@gmail.com";
+const LEGAL_SECTIONS: Array<{ title: string; body: string }> = [
+  {
+    title: "1. Persetujuan",
+    body: "Dengan mendaftar, masuk, atau menggunakan LayarKata, Anda menyetujui seluruh Syarat & Ketentuan ini.",
+  },
+  {
+    title: "2. Kepatuhan dan tanggung jawab pengguna",
+    body: "Anda bertanggung jawab penuh atas cara Anda memakai LayarKata. Pastikan penggunaannya sesuai aturan yang ditetapkan penyelenggara wawancara serta ketentuan hukum yang berlaku di wilayah Anda, termasuk aturan perekaman dan pemrosesan suara.",
+  },
+  {
+    title: "3. Sifat jawaban AI",
+    body: "Semua jawaban, transkrip, dan hasil latihan dihasilkan oleh AI sebagai referensi. LayarKata tidak menjamin akurasi mutlak maupun hasil akhir wawancara Anda.",
+  },
+  {
+    title: "4. Batasan tanggung jawab",
+    body: "LayarKata disediakan apa adanya (as-is). Pengembang tidak bertanggung jawab atas kerugian langsung maupun tidak langsung, termasuk pembatalan wawancara atau keputusan pihak ketiga yang terjadi akibat penggunaan aplikasi ini.",
+  },
+  {
+    title: "5. Privasi dan keamanan data",
+    body: "Data profil CV, riwayat sesi, dan laporan bantuan disimpan di akun Anda untuk menjalankan layanan. Data tersebut tidak diperjualbelikan kepada pihak ketiga. Anda dapat menghapus profil, riwayat, dan laporan kapan saja dari aplikasi.",
+  },
+];
+
+const DEVELOPER_EMAIL = "asdbusiness.official@gmail.com";
 
 export const HelpView: React.FC<HelpViewProps> = ({
   appVersion,
@@ -340,6 +371,31 @@ export const HelpView: React.FC<HelpViewProps> = ({
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-200">
+            <h2 className="text-sm font-semibold text-slate-900">
+              Syarat &amp; Ketentuan Layanan
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Berlaku sejak 5 Desember 2026. Ketuk setiap bagian untuk
+              membacanya.
+            </p>
+          </div>
+          <div className="divide-y divide-slate-200">
+            {LEGAL_SECTIONS.map((section) => (
+              <details key={section.title} className="group">
+                <summary className="px-6 py-3.5 cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-medium text-slate-900 hover:bg-slate-50">
+                  <span>{section.title}</span>
+                  <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                  {section.body}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </div>

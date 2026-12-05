@@ -2,9 +2,13 @@ import React, { useState } from "react";
 import { Check } from "lucide-react";
 import { PlanTier } from "../types/interview";
 
+// Uji coba berlaku untuk semua akun sampai akhir 3 Januari 2027 (WIB),
+// yaitu 30 hari dari pengumuman 4 Desember 2026. Tidak dihitung per akun.
+const TRIAL_ENDS_AT_MS = new Date("2027-01-04T00:00:00+07:00").getTime();
+const DAY_MS = 1000 * 60 * 60 * 24;
+
 interface SubscriptionViewProps {
   currentPlan: PlanTier;
-  trialStartedAtMs: number;
   weeklyUsedSeconds: number;
   onSelectPlan: (tier: PlanTier) => Promise<void>;
 }
@@ -27,9 +31,11 @@ const PLANS: PlanDefinition[] = [
     idrEstimate: "Rp 0 / minggu",
     weeklyQuotaLabel: "30 menit interview / minggu",
     description:
-      "Cocok untuk mencoba sesi wawancara singkat atau latihan tanya-jawab mingguan.",
+      "Untuk mencoba teleprompter dan latihan singkat setiap minggu.",
     features: [
       "Kuota 30 menit durasi bicara per minggu",
+      "Maksimal 3 profil CV tersimpan",
+      "Kecepatan respons AI Seimbang & Lambat",
       "Tangkap suara Audio Tab & Mikrofon",
       "Auto-deteksi CV / Resume dengan AI",
       "Teleprompter mengambang & riwayat sesi",
@@ -42,44 +48,44 @@ const PLANS: PlanDefinition[] = [
     idrEstimate: "Sekitar Rp 16.000 / minggu setelah uji coba",
     weeklyQuotaLabel: "2 jam interview / minggu",
     description:
-      "Untuk kandidat aktif yang menjalani beberapa ronde interview HR dan user setiap minggu.",
+      "Untuk kandidat yang menjalani beberapa ronde interview setiap minggu.",
     features: [
       "Kuota 2 jam durasi bicara per minggu",
+      "Maksimal 5 profil CV tersimpan",
+      "Akses kecepatan respons AI Kilat (Tercepat)",
+      "Fitur Latihan Interview AI (HR, User, BOD)",
       "Semua fitur lengkap paket Basic",
-      "Multi-profil CV untuk beberapa posisi sekaligus",
-      "Prioritas respons streaming teleprompter",
     ],
   },
   {
     id: "profesional",
     name: "Profesional",
-    originalPriceUsd: "$5",
+    originalPriceUsd: "$3",
     idrEstimate: "Sekitar Rp 80.000 / minggu setelah uji coba",
     weeklyQuotaLabel: "Unlimited / Tanpa batas waktu",
     description:
-      "Bebas berbicara dan berlatih wawancara selama apa pun tanpa batas kuota mingguan.",
+      "Untuk simulasi intensif dan sesi panel panjang tanpa batas kuota.",
     features: [
-      "Durasi bicara Unlimited setiap minggu",
-      "Cocok untuk simulasi intensif & sesi panel panjang",
+      "Kuota tidak terbatas durasi bicara per minggu",
+      "Jumlah profil CV tidak terbatas",
+      "Akses kecepatan respons AI Kilat (Tercepat)",
+      "Fitur Latihan Interview AI (HR, User, BOD)",
       "Semua fitur lengkap paket Basic & Go",
-      "Akses penuh tanpa batasan sesi",
     ],
   },
 ];
 
 export const SubscriptionView: React.FC<SubscriptionViewProps> = ({
   currentPlan,
-  trialStartedAtMs,
   weeklyUsedSeconds,
   onSelectPlan,
 }) => {
   const [updatingTier, setUpdatingTier] = useState<PlanTier | null>(null);
 
-  const daysElapsed = Math.max(
+  const trialDaysLeft = Math.max(
     0,
-    Math.floor((Date.now() - trialStartedAtMs) / (1000 * 60 * 60 * 24))
+    Math.ceil((TRIAL_ENDS_AT_MS - Date.now()) / DAY_MS)
   );
-  const trialDaysLeft = Math.max(0, 30 - daysElapsed);
   const usedMinutes = Math.floor(weeklyUsedSeconds / 60);
 
   const handleChoose = async (tier: PlanTier) => {

@@ -3,6 +3,12 @@ import express, { Request, Response } from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
+import {
+  buildPracticeInstruction,
+  PRACTICE_ACTIONS,
+  PRACTICE_ROLE_FOCUS,
+  sanitizePracticeMessages,
+} from "./worker/index";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,9 +41,34 @@ interface StreamAnswerRequestBody {
   audioBase64?: string;
   mimeType?: string;
   manualQuestionText?: string;
-  responseSpeed?: "fast" | "balanced";
+  responseSpeed?: ResponseSpeed;
   profile?: ProfilePayload;
   recentHistory?: RecentQA[];
+}
+
+type ResponseSpeed = "fast" | "balanced" | "slow";
+
+interface PracticeRequestBody {
+  role?: string;
+  language?: string;
+  action?: string;
+  profile?: ProfilePayload;
+  messages?: unknown;
+}
+
+// Kilat: model tercepat dan thinking minimal. Seimbang & Lambat: model utama, Lambat memakai thinking lebih dalam.
+function speedAttempts(speed: ResponseSpeed): Array<{ model: string; thinkingLevel: ThinkingLevel }> {
+  if (speed === "fast") {
+    return [
+      { model: "gemini-3.1-flash-lite", thinkingLevel: ThinkingLevel.MINIMAL },
+      { model: "gemini-4-hydrogen", thinkingLevel: ThinkingLevel.LOW },
+    ];
+  }
+  const level = speed === "slow" ? ThinkingLevel.HIGH : ThinkingLevel.LOW;
+  return [
+    { model: "gemini-4-hydrogen", thinkingLevel: level },
+    { model: "gemini-3.1-flash-lite", thinkingLevel: ThinkingLevel.MINIMAL },
+  ];
 }
 
 function normalizeAudioMimeType(rawMime?: string): string {
@@ -149,19 +180,10 @@ function formatGeminiErrorMessage(err: unknown): string {
 async function streamAnswerWithFallback(
   prompt: string,
   systemInstruction: string,
-  responseSpeed: "fast" | "balanced",
+  responseSpeed: ResponseSpeed,
   onChunk: (piece: string) => void
 ): Promise<string> {
-  const attempts: Array<{ model: string; thinkingLevel: ThinkingLevel }> =
-    responseSpeed === "fast"
-      ? [
-          { model: "gemini-3.1-flash-lite", thinkingLevel: ThinkingLevel.MINIMAL },
-          { model: "gemini-4-hydrogen", thinkingLevel: ThinkingLevel.LOW },
-        ]
-      : [
-          { model: "gemini-4-hydrogen", thinkingLevel: ThinkingLevel.LOW },
-          { model: "gemini-3.1-flash-lite", thinkingLevel: ThinkingLevel.MINIMAL },
-        ];
+  const attempts = speedAttempts(responseSpeed);
 
   let lastErr: unknown;
   for (const attempt of attempts) {
@@ -199,22 +221,13 @@ async function streamSinglePassAudioToAnswer(params: {
   cleanMime: string;
   historyContext: string;
   systemInstruction: string;
-  responseSpeed: "fast" | "balanced";
+  responseSpeed: ResponseSpeed;
   onTranscript: (text: string) => void;
   onAnsweringStart: () => void;
   onChunk: (piece: string) => void;
   onSilent: () => void;
 }): Promise<{ question: string; answer: string; isSilent: boolean }> {
-  const attempts: Array<{ model: string; thinkingLevel: ThinkingLevel }> =
-    params.responseSpeed === "fast"
-      ? [
-          { model: "gemini-3.1-flash-lite", thinkingLevel: ThinkingLevel.MINIMAL },
-          { model: "gemini-4-hydrogen", thinkingLevel: ThinkingLevel.LOW },
-        ]
-      : [
-          { model: "gemini-4-hydrogen", thinkingLevel: ThinkingLevel.LOW },
-          { model: "gemini-3.1-flash-lite", thinkingLevel: ThinkingLevel.MINIMAL },
-        ];
+  const attempts = speedAttempts(params.responseSpeed);
 
   const promptText = [
     params.historyContext,
@@ -463,6 +476,73 @@ async function startServer() {
     }
   });
 
+  app.post("/api/interview/practice", async (req: Request, res: Response) => {
+    if (!process.env.GEMINI_API_KEY) {
+      res.status(503).json({ error: "GEMINI_API_KEY belum tersedia di server." });
+      return;
+    }
+    const body = (req.body ?? {}) as PracticeRequestBody;
+    const role = typeof body.role === "string" ? body.role : "";
+    const action = typeof body.action === "string" ? body.action : "";
+    const language: "id" | "en" = body.language === "en" ? "en" : "id";
+    if (!(role in PRACTICE_ROLE_FOCUS) || !PRACTICE_ACTIONS.includes(action)) {
+      res.status(400).json({ error: "Permintaan latihan tidak valid." });
+      return;
+    }
+    const messages = sanitizePracticeMessages(body.messages);
+    if (action !== "start" && messages.length === 0) {
+      res.status(400).json({ error: "Belum ada percakapan untuk dilanjutkan." });
+      return;
+    }
+
+    const contents = messages.map((message) => ({
+      role: message.role === "interviewer" ? "model" : "user",
+      parts: [{ text: message.text }],
+    }));
+    if (contents.length === 0 || contents[0].role !== "user") {
+      contents.unshift({
+        role: "user",
+        parts: [{ text: language === "en" ? "Let's begin the interview." : "Mulai wawancaranya sekarang." }],
+      });
+    }
+    if (action === "evaluate") {
+      contents.push({
+        role: "user",
+        parts: [{ text: language === "en" ? "Please give the evaluation now." : "Berikan evaluasi sekarang." }],
+      });
+    }
+
+    const systemInstruction = buildPracticeInstruction(role, language, action, body.profile);
+    try {
+      let lastError: unknown = new Error("Gemini request failed");
+      for (const model of ["gemini-4-hydrogen", "gemini-3.1-flash-lite"]) {
+        try {
+          const response = await ai.models.generateContent({
+            model,
+            contents,
+            config: {
+              systemInstruction,
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            },
+          });
+          const reply = (response.text ?? "").trim();
+          if (reply) {
+            res.json({ reply });
+            return;
+          }
+          lastError = new Error("Gemini returned an empty reply");
+        } catch (err) {
+          lastError = err;
+          if (!isTransientOrNotFoundError(err)) throw err;
+        }
+      }
+      throw lastError;
+    } catch (error) {
+      console.error("Error in /api/interview/practice", error);
+      res.status(500).json({ error: formatGeminiErrorMessage(error) });
+    }
+  });
+
   app.post("/api/interview/stream-answer", async (req: Request, res: Response) => {
     res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, no-transform");
@@ -486,8 +566,11 @@ async function startServer() {
       }
 
       const body = (req.body ?? {}) as StreamAnswerRequestBody;
-      const responseSpeed =
-        body.responseSpeed === "balanced" ? "balanced" : "fast";
+      // Server dev ini tidak memverifikasi login, jadi pembatasan paket Kilat hanya ada di worker produksi.
+      const responseSpeed: ResponseSpeed =
+        body.responseSpeed === "slow" || body.responseSpeed === "fast"
+          ? body.responseSpeed
+          : "balanced";
       const systemInstruction = buildSystemInstruction(body.profile);
 
       const historyContext =
