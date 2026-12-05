@@ -38,7 +38,7 @@ export const LoginGate: React.FC = () => {
             <span>LayarKata</span>
           </span>
           <span className="text-xs text-slate-500">
-            Uji Coba Gratis 1 Bulan Penuh
+            Asisten Teleprompter Interview
           </span>
         </div>
       </header>
@@ -131,8 +131,7 @@ export const LoginGate: React.FC = () => {
               </p>
 
               <div className="pt-3 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
-                Semua paket (Basic, Go, dan Profesional) aktif selama masa uji
-                coba gratis 1 bulan penuh.
+                Punya kode promo? Masukkan di tab Paket Harga setelah masuk.
               </div>
             </div>
           </div>

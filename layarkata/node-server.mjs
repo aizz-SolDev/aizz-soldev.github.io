@@ -60,6 +60,7 @@ const env = {
   HELIPOD_API_KEY: process.env.HELIPOD_API_KEY,
   HELIPOD_MODEL: process.env.HELIPOD_MODEL || "deepseek-v4.1-flash",
   FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID || "layarkata-34da0",
+  FIREBASE_SERVICE_ACCOUNT_JSON: process.env.FIREBASE_SERVICE_ACCOUNT_JSON,
 };
 
 function readBody(req) {

@@ -1,9 +1,13 @@
+import { RedeemError, redeemCode } from "./redeem";
+
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   GEMINI_API_KEY?: string;
   HELIPOD_API_KEY?: string;
   HELIPOD_MODEL?: string;
   FIREBASE_PROJECT_ID: string;
+  // JSON akun layanan Firebase (secret). Dipakai hanya untuk menukar kode redeem.
+  FIREBASE_SERVICE_ACCOUNT_JSON?: string;
 }
 
 interface ProfilePayload {
@@ -265,7 +269,7 @@ async function verifyFirebaseToken(
 }
 
 // Mulai 3 Januari 2027 (WIB), paket Basic hanya dapat jawaban singkat.
-// Selama trial semua paket terbuka, jadi tidak ada pembatasan sebelum tanggal ini.
+// Uji coba gratis sudah dihapus. Paket Go dan Profesional kini hanya aktif lewat kode redeem.
 const SHORT_ANSWER_START_MS = new Date("2027-01-03T00:00:00+07:00").getTime();
 
 // Membaca paket akun dari Firestore. Null jika gagal dibaca, sehingga diperlakukan sebagai Basic.
@@ -640,7 +644,8 @@ export default {
     if (
       url.pathname !== "/api/cv/extract" &&
       url.pathname !== "/api/interview/stream-answer" &&
-      url.pathname !== "/api/interview/practice"
+      url.pathname !== "/api/interview/practice" &&
+      url.pathname !== "/api/plan/redeem"
     ) {
       return jsonResponse({ error: "Not found" }, 404);
     }
@@ -650,6 +655,23 @@ export default {
     const auth = await verifyFirebaseToken(request, env.FIREBASE_PROJECT_ID);
     if (!auth) {
       return jsonResponse({ error: "Sesi login tidak valid. Silakan masuk kembali." }, 401);
+    }
+    if (url.pathname === "/api/plan/redeem") {
+      let code = "";
+      try {
+        const body = (await request.json()) as { code?: unknown };
+        code = typeof body.code === "string" ? body.code : "";
+      } catch {
+        return jsonResponse({ error: "Request body tidak valid." }, 400);
+      }
+      try {
+        const result = await redeemCode(env, auth.uid, code);
+        return jsonResponse({ ok: true, planTier: result.planTier });
+      } catch (error) {
+        if (error instanceof RedeemError) return jsonResponse({ error: error.message }, error.status);
+        console.error("Error in /api/plan/redeem", error);
+        return jsonResponse({ error: "Kode belum bisa diproses. Coba lagi sebentar." }, 500);
+      }
     }
     if (!env.GEMINI_API_KEY) {
       const message = "GEMINI_API_KEY belum dikonfigurasi di Cloudflare Worker.";

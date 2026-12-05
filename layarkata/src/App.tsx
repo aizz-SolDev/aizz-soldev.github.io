@@ -518,22 +518,6 @@ export default function App() {
     }
   }, [firebaseUser, history]);
 
-  const handleSelectPlan = useCallback(
-    async (tier: PlanTier) => {
-      if (!firebaseUser) return;
-      const uid = firebaseUser.uid;
-      try {
-        await updateDoc(doc(db, "users", uid), {
-          planTier: tier,
-          updatedAt: serverTimestamp(),
-        });
-      } catch (err) {
-        handleFirestoreError(err, OperationType.UPDATE, `users/${uid}`);
-      }
-    },
-    [firebaseUser]
-  );
-
   const handleSubmitSupportReport = useCallback(
     async (payload: {
       category: SupportReportCategory;
@@ -970,7 +954,6 @@ export default function App() {
           <SubscriptionView
             currentPlan={accountState?.planTier ?? "basic"}
             weeklyUsedSeconds={accountState?.weeklyUsedSeconds ?? 0}
-            onSelectPlan={handleSelectPlan}
           />
         )}
 
