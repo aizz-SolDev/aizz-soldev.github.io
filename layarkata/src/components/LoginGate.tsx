@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { signInWithPopup } from "firebase/auth";
-import { ArrowRight, FileCheck2, Mic, PictureInPicture2, X } from "lucide-react";
+import { ArrowRight, FileCheck2, Mic, PictureInPicture2 } from "lucide-react";
 import { auth, googleProvider } from "../lib/firebase";
 import { useI18n } from "../lib/i18n";
 import { LayarKataLogo } from "./LayarKataLogo";
 import { LangThemeToggle } from "./LangThemeToggle";
-import { LEGAL_SECTIONS } from "./HelpView";
+import { LegalModal } from "./LegalModal";
 
 export const LoginGate: React.FC = () => {
   const { t } = useI18n();
@@ -43,6 +43,11 @@ export const LoginGate: React.FC = () => {
     { icon: FileCheck2, title: "login.feature2Title", body: "login.feature2Body" },
     { icon: PictureInPicture2, title: "login.feature3Title", body: "login.feature3Body" },
   ];
+
+  const openTerms = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setShowTerms(true);
+  };
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
@@ -112,25 +117,11 @@ export const LoginGate: React.FC = () => {
                 />
                 <span className="text-xs text-slate-700 leading-relaxed">
                   {t("login.agreePrefix")}{" "}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setShowTerms(true);
-                    }}
-                    className="font-medium text-blue-700 hover:underline"
-                  >
+                  <button type="button" onClick={openTerms} className="font-medium text-blue-700 hover:underline">
                     {t("login.terms")}
                   </button>{" "}
                   {t("login.and")}{" "}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setShowTerms(true);
-                    }}
-                    className="font-medium text-blue-700 hover:underline"
-                  >
+                  <button type="button" onClick={openTerms} className="font-medium text-blue-700 hover:underline">
                     {t("login.privacy")}
                   </button>{" "}
                   {t("login.agreeSuffix")}
@@ -143,9 +134,7 @@ export const LoginGate: React.FC = () => {
                 disabled={loading}
                 aria-disabled={!agreed}
                 className={`w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-lg disabled:opacity-60 text-white text-sm font-medium transition-colors cursor-pointer ${
-                  agreed
-                    ? "bg-blue-600 hover:bg-blue-700"
-                    : "bg-red-600 hover:bg-red-700"
+                  agreed ? "bg-blue-600 hover:bg-blue-700" : "bg-red-600 hover:bg-red-700"
                 }`}
               >
                 <span>{loading ? t("login.buttonLoading") : t("login.button")}</span>
@@ -166,51 +155,7 @@ export const LoginGate: React.FC = () => {
         </div>
       </main>
 
-      {showTerms && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="terms-title"
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
-          onClick={() => setShowTerms(false)}
-        >
-          <div
-            className="bg-white rounded-xl border border-slate-200 max-w-xl w-full max-h-[85vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
-              <h2 id="terms-title" className="text-sm font-semibold text-slate-900">
-                {t("login.modalTitle")}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setShowTerms(false)}
-                aria-label={t("login.modalClose")}
-                className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="overflow-y-auto px-6 py-4 space-y-4">
-              {LEGAL_SECTIONS.map((section) => (
-                <div key={section.title} className="space-y-1">
-                  <p className="text-sm font-semibold text-slate-900">{section.title}</p>
-                  <p className="text-sm text-slate-600 leading-relaxed">{section.body}</p>
-                </div>
-              ))}
-            </div>
-            <div className="px-6 py-3 border-t border-slate-200 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setShowTerms(false)}
-                className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium"
-              >
-                {t("login.modalClose")}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {showTerms && <LegalModal onClose={() => setShowTerms(false)} />}
     </div>
   );
 };

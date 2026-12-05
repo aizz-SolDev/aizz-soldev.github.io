@@ -47,8 +47,12 @@ const DICT: Record<Lang, Record<string, string>> = {
     "login.errorPopupClosed": "Jendela login Google ditutup sebelum selesai.",
     "login.errorPopupBlocked": "Popup login diblokir oleh browser. Izinkan popup lalu coba lagi.",
     "login.errorGeneric": "Gagal masuk dengan Google. Silakan coba beberapa saat lagi.",
+    "legal.title": "Syarat & Ketentuan dan Kebijakan Privasi",
+    "common.close": "Tutup",
   },
   en: {
+    "legal.title": "Terms of Service & Privacy Policy",
+    "common.close": "Close",
     "nav.start": "Start",
     "nav.profiles": "CV Profiles",
     "nav.practice": "Practice",
