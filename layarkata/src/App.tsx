@@ -297,6 +297,8 @@ export default function App() {
               message: String(data.message ?? ""),
               appVersion: String(data.appVersion ?? APP_VERSION),
               timestamp: toMillis(data.createdAt),
+              adminReply: typeof data.adminReply === "string" ? data.adminReply : undefined,
+              adminRepliedAt: data.adminRepliedAt ? toMillis(data.adminRepliedAt) : undefined,
             };
           })
           .sort((a, b) => b.timestamp - a.timestamp);

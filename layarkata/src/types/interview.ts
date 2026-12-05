@@ -84,4 +84,6 @@ export interface SupportReport {
   message: string;
   appVersion: string;
   timestamp: number;
+  adminReply?: string;
+  adminRepliedAt?: number;
 }

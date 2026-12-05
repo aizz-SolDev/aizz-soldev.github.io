@@ -288,6 +288,14 @@ service cloud.firestore {
     // Admin: baca semua laporan support lintas user (untuk halaman /admin).
     match /{path=**}/supportReports/{reportId} {
       allow read: if isAdmin();
+
+      // Admin hanya boleh menulis balasan; isi laporan user tidak boleh diubah.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['adminReply', 'adminRepliedAt'])
+        && request.resource.data.adminReply is string
+        && request.resource.data.adminReply.size() >= 1
+        && request.resource.data.adminReply.size() <= 2000
+        && request.resource.data.adminRepliedAt == request.time;
     }
   }
 }

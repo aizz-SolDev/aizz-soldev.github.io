@@ -34,6 +34,7 @@ const TEXT = {
     send: "Kirim Laporan",
     historyTitle: "Riwayat Laporan Anda",
     deleteReport: "Hapus laporan",
+    replyTitle: "Balasan dari tim LayarKata",
     contactTitle: "Kontak Pengembang",
     contactIntro: "Butuh bantuan langsung terkait integrasi, kerja sama, atau kendala akun? Hubungi kami melalui email di bawah ini.",
     copy: "Salin",
@@ -61,6 +62,7 @@ const TEXT = {
     send: "Send Report",
     historyTitle: "Your Reports",
     deleteReport: "Delete report",
+    replyTitle: "Reply from the LayarKata team",
     contactTitle: "Contact the Developer",
     contactIntro: "Need direct help with integrations, partnerships, or account issues? Reach us by email below.",
     copy: "Copy",
@@ -312,6 +314,15 @@ export const HelpView: React.FC<HelpViewProps> = ({ appVersion, reports, onSubmi
                   </div>
                   <p className="text-sm font-semibold text-slate-900">{rep.subject}</p>
                   <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{rep.message}</p>
+                  {rep.adminReply && (
+                    <div className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 space-y-1">
+                      <p className="text-xs font-semibold text-emerald-800">
+                        {tx.replyTitle}
+                        {rep.adminRepliedAt ? ` · ${formatDate(rep.adminRepliedAt)}` : ""}
+                      </p>
+                      <p className="text-sm text-emerald-900 leading-relaxed whitespace-pre-line">{rep.adminReply}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
