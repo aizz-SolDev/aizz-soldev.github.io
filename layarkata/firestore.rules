@@ -27,9 +27,9 @@ service cloud.firestore {
     }
 
     // Admin: hanya email di daftar ini yang boleh membaca semua laporan support.
-    // Ganti REPLACE_WITH_ADMIN_EMAIL dengan email admin sebenarnya (sama dengan ADMIN_EMAILS di src/AdminReportsPage.tsx).
+    // Ganti asdbusiness.official@gmail.com dengan email admin sebenarnya (sama dengan ADMIN_EMAILS di src/AdminReportsPage.tsx).
     function isAdmin() {
-      return isSignedIn() && request.auth.token.email in ['REPLACE_WITH_ADMIN_EMAIL'];
+      return isSignedIn() && request.auth.token.email in ['asdbusiness.official@gmail.com'];
     }
 
     function isValidPlanTier(tier) {

@@ -5,7 +5,7 @@ import { auth, db, googleProvider } from "./lib/firebase";
 
 // Daftar email admin untuk UI. Keamanan yang sebenarnya ada di firestore.rules (isAdmin);
 // daftar ini harus sama dengan yang ada di sana.
-const ADMIN_EMAILS = ["REPLACE_WITH_ADMIN_EMAIL"];
+const ADMIN_EMAILS = ["asdbusiness.official@gmail.com"];
 
 interface AdminReport {
   path: string;
